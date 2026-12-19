@@ -16,7 +16,7 @@ Research notebooks for retrospective daily solar irradiation forecasting at 24 E
 | [notebooks/external_classification](notebooks/external_classification/) | External Köppen–Geiger climate classification |
 | [notebooks/ontology_integration](notebooks/ontology_integration/) | Ontology development, graph learning, forecasting experiments and statistical analysis |
 | [docs/notebook_source_provenance.csv](docs/notebook_source_provenance.csv) | Archived and distributed source identities, original execution paths and SHA-256 digests |
-| [tools/verify_evidence.py](tools/verify_evidence.py) | Companion archive integrity verification |
+| [tools/verify_dataset.py](tools/verify_dataset.py) | Dataset archive integrity verification |
 | [tools/prepare_notebooks.py](tools/prepare_notebooks.py) | Copy verified notebooks to the original project-relative execution paths |
 
 The public notebook filenames use descriptive names. The original numbered notebook identifiers and paths remain in the source-provenance table and in the experiment specifications.
@@ -30,46 +30,46 @@ The public notebook filenames use descriptive names. The original numbered noteb
 | 22 | Consolidated analysis and ontology workflow evaluation |
 | 23 | Exploratory residual-weight sensitivity |
 
-The archived sensitivity experiment is version 1.0; its distributed notebook version 1.1 is a separately versioned source distribution with the same scientific configuration and a smoke-test default. The consolidated analysis notebook version 1.1 corrects a stored sensitivity table export; the corrected notebook was not fully rerun. No archived result is replaced by these distributions.
+The archived sensitivity experiment is version 1.0; its distributed notebook version 1.1 is a separately versioned source distribution with the same scientific configuration and a smoke-test default. The consolidated analysis notebook version 1.1 corrects a stored sensitivity table export; the corrected notebook was not fully rerun. The notebooks retain their documented experimental specifications.
 
-## Inspecting the evidence and preparing execution
+## Data sources and access
 
-The companion evidence archive contains data, graph/ontology assets, frozen predictions, revision checkpoints and statistical outputs. It is maintained separately from this source repository.
+Daily weather and solar irradiation data for 24 Indonesian locations are derived from ERA5 using the Open-Meteo Historical Weather API.
 
-Companion archive SHA-256: `85f91a8e402d598699b0751e49834cdeb973bab53027c6fddaaf9f1b67a9567b`
+- Historical raw data (2022–2024): [Zenodo dataset, DOI 10.5281/zenodo.23410974](https://doi.org/10.5281/zenodo.23410974).
+- Prepared historical input tables and additional 2025 daily weather records: dataset archive `ERA5_Solar_Irradiation_24_Indonesian_Locations_2022_2025_v1.0.zip`.
 
-1. Verify the companion archive before extraction (Python 3.9+):
+Dataset archive SHA-256: `abf2267ca2d2db0f6779b1c8dac1972f45c4675880d6489a289983bf6e44d6ce`
 
-   ```bash
-   python tools/verify_evidence.py /path/to/evidence.zip
-   ```
+To check the archive after obtaining it (Python 3.9+):
 
-2. Extract the verified archive into a new project directory. Preserve its original data, ontology and experiment paths.
-3. Stage the notebooks using the verified source-provenance mapping (Python 3.9+):
+```bash
+python tools/verify_dataset.py /path/to/ERA5_Solar_Irradiation_24_Indonesian_Locations_2022_2025_v1.0.zip
+```
 
-   ```bash
-   python tools/prepare_notebooks.py /path/to/extracted-project
-   ```
+The dataset contains meteorological input data and acquisition metadata. The repository contains source notebooks rather than trained models or archived experimental outputs.
 
-   The staging tool validates distributed notebook hashes, uses their exact original filenames under `03_Notebooks/`, and refuses to overwrite any different existing notebook. It does not modify notebook content or experiment artifacts. Launch the staged copies for execution rather than the renamed repository copies.
+## Notebook execution
 
-4. Configure the `SOLAR_PROJECT_ROOT` environment variable to point to the extracted project directory, with `01_Data/`, `02_Ontology/`, `03_Notebooks/` and `04_Experiments/` at that root. For archived input layouts, `SOLAR_ARCHIVE_ROOT` can be set where supported.
+The notebooks document the software dependencies and project-relative paths. Where original numbered notebook paths are required, copy the distributed notebooks to an existing project directory (Python 3.9+):
 
-Existing forecasts and result tables can be inspected without new training. The paired statistical analysis and consolidated analysis notebooks use frozen experimental results. The 2025 holdout files, original input manifests and frozen checkpoint hashes must not be altered.
+```bash
+python tools/prepare_notebooks.py /path/to/project
+```
 
-## Execution and scope
+The staging tool validates distributed notebook hashes, preserves the original filenames under `03_Notebooks/`, and refuses to overwrite different existing notebooks. It does not modify notebook content. Configure `SOLAR_PROJECT_ROOT` to point to the working project directory and use `SOLAR_ARCHIVE_ROOT` where supported.
 
-The notebooks document software dependencies and fixed experimental configurations. Full neural training uses a GPU; statistical analysis and archive integrity checks can use CPU. Use an isolated run directory and preserve evidence identifiers.
+The data archive uses a data-oriented directory layout rather than the complete experiment layout. Some downstream notebooks require separately generated ontology, graph, checkpoint or analysis inputs and cannot run end-to-end from the data archive alone. Full neural training uses a GPU; standard data inspection can use CPU.
 
-The evidence archive includes revised checkpoints and stored forecasts; historical training checkpoints and external climate rasters are not included. Complete clean-environment execution and reconstruction of all historical training runs have not been demonstrated. Archive integrity verification does not establish independent replication of the findings. Results concern fixed sites and retrospective weather records, not real-time PV generation or independent geographic validation.
+Results concern fixed sites and retrospective weather records, not real-time PV generation or independent geographic validation.
 
 ## License
 
-Original author-owned source code and associated repository documentation are released under the [MIT License](LICENSE). The license does not grant rights over third-party materials, external dependencies, datasets, archived experimental artifacts or model checkpoints that are governed by separate terms.
+Original author-owned source code and associated repository documentation are released under the [MIT License](LICENSE). Third-party software and data retain their respective source terms.
 
 ## Third-party software and data
 
 - **TimeXer**: [official upstream repository](https://github.com/thuml/TimeXer), pinned commit `76011909357972bd55a27adba2e1be994d81b327`. The notebooks retrieve TimeXer externally; the upstream repository is not bundled here. Credit the original authors of *TimeXer: Empowering Transformers for Time Series Forecasting with Exogenous Variables* (NeurIPS 2024). The applicable upstream licensing terms at the pinned revision have not been confirmed; use or redistribution requires compliance with the applicable terms and permissions. The MIT License in this repository does not license upstream TimeXer code.
 - **ERA5 and Open-Meteo**: ERA5-derived weather records were acquired through the [Open-Meteo Historical Weather API](https://open-meteo.com/en/docs/historical-weather-api). Consult the [Open-Meteo data license](https://open-meteo.com/en/license) and [ERA5 dataset terms](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels) and retain relevant attribution.
 - **Köppen–Geiger climate classification**: Beck et al. (2018), [publication](https://doi.org/10.1038/sdata.2018.214), [Figshare dataset](https://figshare.com/articles/dataset/Present_and_future_K_ppen-Geiger_climate_classification_maps_at_1-km_resolution/6396959). The original climate raster is retrieved separately; follow its applicable data terms and attribution requirements.
-- Other Python libraries and external software are identified in the notebooks and retain their respective licenses. Scientific evidence is distributed separately and is not relicensed by this repository.
+- Other Python libraries and external software are identified in the notebooks and retain their respective licenses.

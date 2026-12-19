@@ -53,7 +53,7 @@ def prepare(root):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("project_root", type=Path, help="Existing extracted evidence directory")
+    parser.add_argument("project_root", type=Path, help="Existing project directory")
     args = parser.parse_args()
     total, created = prepare(args.project_root)
     print(f"Verified {total} notebooks; created {created}; {total-created} already identical.")
