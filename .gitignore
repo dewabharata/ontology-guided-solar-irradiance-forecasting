@@ -1,0 +1,18 @@
+# Generated data and experiment outputs
+01_Data/
+02_Ontology/
+03_Notebooks/
+04_Experiments/
+*.pt
+*.pth
+*.ckpt
+*.zip
+*.npz
+*.log
+# Runtime and local configuration
+.ipynb_checkpoints/
+__pycache__/
+.venv/
+.env
+.env.*
+.DS_Store
