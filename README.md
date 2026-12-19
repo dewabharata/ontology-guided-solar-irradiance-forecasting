@@ -37,7 +37,7 @@ The archived sensitivity experiment is version 1.0; its distributed notebook ver
 Daily weather and solar irradiation data for 24 Indonesian locations are derived from ERA5 using the Open-Meteo Historical Weather API.
 
 - Historical raw data (2022–2024): [Zenodo dataset, DOI 10.5281/zenodo.23410974](https://doi.org/10.5281/zenodo.23410974).
-- Prepared historical input tables and additional 2025 daily weather records: dataset archive `ERA5_Solar_Irradiation_24_Indonesian_Locations_2022_2025_v1.0.zip`.
+- Prepared historical input tables and additional 2025 daily weather records: [Zenodo Version 2, DOI 10.5281/zenodo.25410352](https://doi.org/10.5281/zenodo.25410352), dataset archive `ERA5_Solar_Irradiation_24_Indonesian_Locations_2022_2025_v1.0.zip`.
 
 Dataset archive SHA-256: `abf2267ca2d2db0f6779b1c8dac1972f45c4675880d6489a289983bf6e44d6ce`
 
