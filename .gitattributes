@@ -1,0 +1,2 @@
+# Preserve exact archived evidence bytes (including text and binary artifacts).
+evidence/** -text -filter -ident !working-tree-encoding
