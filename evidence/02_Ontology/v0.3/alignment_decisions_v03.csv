@@ -1,0 +1,11 @@
+local_term,standard,target_term,status,axiom,notes
+Location,GeoSPARQL 1.1,http://www.opengis.net/ont/geosparql#Feature,IMPLEMENTED,rdfs:subClassOf,Local concept narrower than standard concept; no equivalentClass asserted
+GeographicRegion,GeoSPARQL 1.1,http://www.opengis.net/ont/geosparql#Feature,IMPLEMENTED,rdfs:subClassOf,Local concept narrower than standard concept; no equivalentClass asserted
+ERA5GridPoint,GeoSPARQL 1.1,http://www.opengis.net/ont/geosparql#Feature,IMPLEMENTED,rdfs:subClassOf,Local concept narrower than standard concept; no equivalentClass asserted
+ERA5GridPoint,SOSA/SSN 2017,http://www.w3.org/ns/sosa/FeatureOfInterest,IMPLEMENTED,rdfs:subClassOf,Local concept narrower than standard concept; no equivalentClass asserted
+MeteorologicalVariable,SOSA/SSN 2017,http://www.w3.org/ns/sosa/ObservableProperty,IMPLEMENTED,rdfs:subClassOf,Local concept narrower than standard concept; no equivalentClass asserted
+SolarRadiationVariable,SOSA/SSN 2017,http://www.w3.org/ns/sosa/ObservableProperty,IMPLEMENTED,rdfs:subClassOf,Local concept narrower than standard concept; no equivalentClass asserted
+DerivedVariableObservation,SOSA/SSN 2017,http://www.w3.org/ns/sosa/Observation,IMPLEMENTED,rdfs:subClassOf,Local concept narrower than standard concept; no equivalentClass asserted
+Candidate,SWEET,Meteorological/climate concepts,PENDING,none,No exact authoritative OWL class URI verified; avoid fictitious mappings
+Candidate,ENVO,Topographic / environment classifications,PENDING,none,No exact authoritative OWL class URI verified; avoid fictitious mappings
+Candidate,SF-ONT,Forecasting concepts,PENDING,none,No exact authoritative OWL class URI verified; avoid fictitious mappings

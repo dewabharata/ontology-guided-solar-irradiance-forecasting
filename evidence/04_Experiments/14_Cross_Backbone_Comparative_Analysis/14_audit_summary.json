@@ -1,0 +1,178 @@
+{
+  "generated_utc": "2026-10-14T10:23:39.398340+00:00",
+  "dataset": "ERA5-derived daily shortwave_radiation_sum; 24 sites, 30-day lookback, t+1",
+  "splits": {
+    "train": "2022-01-01 through 2023-12-31",
+    "validation": "2024-01-01 through 2024-06-30",
+    "test": "2024-07-01 through 2024-12-31"
+  },
+  "random_seeds": [
+    42,
+    7,
+    123,
+    2024,
+    99
+  ],
+  "sources": [
+    {
+      "experiment": "10",
+      "source": "/content/drive/MyDrive/Colab Notebooks/Solar_Irradiance_Ontology_Forecasting/04_Experiments/10_GNN_Robustness_Analysis",
+      "type": "folder",
+      "zip_sha256": null
+    },
+    {
+      "experiment": "10b",
+      "source": "/content/drive/MyDrive/Colab Notebooks/Solar_Irradiance_Ontology_Forecasting/04_Experiments/10b_Ontology_Relation_Ablation",
+      "type": "folder",
+      "zip_sha256": null
+    },
+    {
+      "experiment": "11",
+      "source": "/content/drive/MyDrive/Colab Notebooks/Solar_Irradiance_Ontology_Forecasting/04_Experiments/11_Final_Single_Horizon_Test",
+      "type": "folder",
+      "zip_sha256": null
+    },
+    {
+      "experiment": "12",
+      "source": "/content/drive/MyDrive/Colab Notebooks/Solar_Irradiance_Ontology_Forecasting/04_Experiments/12_Multi_Relation_GCN_Ablation",
+      "type": "folder",
+      "zip_sha256": null
+    },
+    {
+      "experiment": "13",
+      "source": "/content/drive/MyDrive/Colab Notebooks/Solar_Irradiance_Ontology_Forecasting/04_Experiments/13_Cross_Backbone_Ontology_GCN",
+      "type": "folder",
+      "zip_sha256": null
+    }
+  ],
+  "prediction_files_audited": 180,
+  "integrity": "PASS",
+  "reconciled_mean_metrics": 70,
+  "test_interpretation": "Notebook 11 preregistered; newer model families post-hoc exploratory",
+  "causal_warning": "Capacity differs in standalone vs graph; no isolated ontology-causality claim",
+  "findings_spatial_validation": [
+    {
+      "backbone": "LSTM",
+      "metric": "MAE",
+      "error_reduction_pct": 2.3873816422527274,
+      "better_seeds": 5,
+      "better_mean": true
+    },
+    {
+      "backbone": "LSTM",
+      "metric": "RMSE",
+      "error_reduction_pct": 2.348742108873028,
+      "better_seeds": 5,
+      "better_mean": true
+    },
+    {
+      "backbone": "BiLSTM",
+      "metric": "MAE",
+      "error_reduction_pct": 2.610604131911319,
+      "better_seeds": 5,
+      "better_mean": true
+    },
+    {
+      "backbone": "BiLSTM",
+      "metric": "RMSE",
+      "error_reduction_pct": 2.3103767936817907,
+      "better_seeds": 5,
+      "better_mean": true
+    },
+    {
+      "backbone": "iTransformer-style",
+      "metric": "MAE",
+      "error_reduction_pct": 3.4194575626254347,
+      "better_seeds": 5,
+      "better_mean": true
+    },
+    {
+      "backbone": "iTransformer-style",
+      "metric": "RMSE",
+      "error_reduction_pct": 4.219876029213325,
+      "better_seeds": 5,
+      "better_mean": true
+    },
+    {
+      "backbone": "TimeXer",
+      "metric": "MAE",
+      "error_reduction_pct": 3.118422505340932,
+      "better_seeds": 5,
+      "better_mean": true
+    },
+    {
+      "backbone": "TimeXer",
+      "metric": "RMSE",
+      "error_reduction_pct": 2.8697959071388675,
+      "better_seeds": 5,
+      "better_mean": true
+    }
+  ],
+  "findings_spatial_test": [
+    {
+      "backbone": "LSTM",
+      "metric": "MAE",
+      "error_reduction_pct": 4.032588634441744,
+      "better_seeds": 5,
+      "better_mean": true
+    },
+    {
+      "backbone": "LSTM",
+      "metric": "RMSE",
+      "error_reduction_pct": 3.082297680601204,
+      "better_seeds": 5,
+      "better_mean": true
+    },
+    {
+      "backbone": "BiLSTM",
+      "metric": "MAE",
+      "error_reduction_pct": 2.4287786161879725,
+      "better_seeds": 5,
+      "better_mean": true
+    },
+    {
+      "backbone": "BiLSTM",
+      "metric": "RMSE",
+      "error_reduction_pct": 2.2511656940917355,
+      "better_seeds": 5,
+      "better_mean": true
+    },
+    {
+      "backbone": "iTransformer-style",
+      "metric": "MAE",
+      "error_reduction_pct": 5.3789934508964805,
+      "better_seeds": 5,
+      "better_mean": true
+    },
+    {
+      "backbone": "iTransformer-style",
+      "metric": "RMSE",
+      "error_reduction_pct": 5.963858851960598,
+      "better_seeds": 5,
+      "better_mean": true
+    },
+    {
+      "backbone": "TimeXer",
+      "metric": "MAE",
+      "error_reduction_pct": 6.182828916423871,
+      "better_seeds": 5,
+      "better_mean": true
+    },
+    {
+      "backbone": "TimeXer",
+      "metric": "RMSE",
+      "error_reduction_pct": 4.785314771589321,
+      "better_seeds": 5,
+      "better_mean": true
+    }
+  ],
+  "limitations": [
+    "The 2024 test was already examined in Notebook 11; later arms (G10/G11 and Notebook 13) are post-hoc exploratory.",
+    "Standalone backbone vs +GCN contrasts are not parameter-matched; improvements cannot be attributed solely to ontology semantics.",
+    "G2 uses a spatial-only one-branch GCN; G11/G10 use two-branch GCN; G7/G8 use GATv2.",
+    "The iTransformer-style implementation is a custom inverted-attention implementation, not official iTransformer.",
+    "Data represent ERA5-derived daily irradiation and are not independently measured station targets.",
+    "OWL2 DL consistency is shown for a derived normalized view, not the canonical RDF graph.",
+    "Fewer than five independent data splits; five seeds are correlated through the same calendar/location observations."
+  ]
+}

@@ -1,0 +1,1128 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sf: <https://example.org/indonesia-solar-forecast-ontology#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+sf:ClimateClassificationStatus a owl:Class .
+
+sf:Climate_Equatorial a sf:ClimateZone ;
+    rdfs:label "Equatorial" .
+
+sf:Climate_LocalClimateOther a sf:ClimateZone ;
+    rdfs:label "LocalClimateOther" .
+
+sf:Climate_Monsoonal a sf:ClimateZone ;
+    rdfs:label "Monsoonal" .
+
+sf:Climate_Unassigned a sf:ClimateZone ;
+    rdfs:label "Unassigned" .
+
+sf:ClimatologicalSimilarity a owl:Class ;
+    rdfs:label "Climatological similarity assertion" ;
+    rdfs:comment "Computed similarity must be time-split safe and carries method and evidence." .
+
+sf:DataExtractionProcess a owl:Class ;
+    rdfs:label "Data extraction process" ;
+    rdfs:comment "Open-Meteo/ERA5 extraction and processing provenance; avoid presenting as a physical sensor." .
+
+sf:DerivedVariableObservation a owl:Class ;
+    rdfs:label "Per-variable daily observation" ;
+    rdfs:comment "An optional per-property view of ERA5 reanalysis values; not a physical weather-station sensor." ;
+    rdfs:subClassOf sosa:Observation .
+
+sf:KnowledgeFeature a owl:Class ;
+    rdfs:label "Knowledge-derived ML feature" ;
+    rdfs:comment "Semantically motivated feature; method and temporal availability must be documented." .
+
+sf:LOC013 a geo:Feature,
+        sf:Location ;
+    rdfs:label "Pontianak" ;
+    geo:hasGeometry sf:LOC013_RequestedGeometry ;
+    rdfs:comment "BMKG rainfall regime assertion is an illustrative city archetype; not ERA5 pixel-level climate-zone validation." ;
+    sf:absoluteLatitude 0.0 ;
+    sf:belongsToRegion sf:Region_Kalimantan ;
+    sf:climateClassificationStatus "rainfall_archetype_bmkg_example_only" ;
+    sf:datasetRegion "Kalimantan" ;
+    sf:distanceToNearestGridKm 584.313 ;
+    sf:hasClimateEvidence sf:Source_BMKG_RainfallPattern ;
+    sf:hasGridPoint sf:LOC013_ERA5Grid ;
+    sf:hasLatitudeBand sf:LatitudeBand_EquatorialProximity ;
+    sf:hasRainfallPattern sf:Rainfall_Equatorial ;
+    sf:latitudeRequested -0.03 ;
+    sf:locationID "LOC013" ;
+    sf:longitudeRequested 109.33 ;
+    sf:nearestGridLocation sf:LOC004,
+        sf:LOC014,
+        sf:LOC015 ;
+    sf:nearestNeighborCount 3 ;
+    sf:patternAssignmentBasis "BMKG illustrative city example; rainfall-pattern archetype, not pixel-level Koppen climate class" .
+
+sf:MeanAirTemperature a sf:MeteorologicalVariable ;
+    rdfs:label "MeanAirTemperature" ;
+    rdfs:comment "daily mean 2 m temperature" ;
+    sf:datasetColumn "temperature_2m_mean" ;
+    sf:mayBeAssociatedWith sf:MeanRelativeHumidity ;
+    sf:unitText "°C" .
+
+sf:MeanWindSpeed a sf:MeteorologicalVariable ;
+    rdfs:label "MeanWindSpeed" ;
+    rdfs:comment "daily mean 10 m wind speed (unit confirm from request metadata)" ;
+    sf:datasetColumn "wind_speed_10m_mean" ;
+    sf:mayBeAssociatedWith sf:MeanCloudCover ;
+    sf:unitText "km/h" .
+
+sf:Ontology_v03 a owl:Ontology ;
+    dcterms:description "Experimental ontology: selective alignment to W3C SOSA 2017 and OGC GeoSPARQL 1.1. SWEET, ENVO, SF-ONT remain reviewed candidate mappings. example.org is a temporary namespace pending a persistent identifier." ;
+    dcterms:title "Indonesian Solar Forecasting Domain Ontology — standards-aligned v0.3"@en ;
+    owl:priorVersion sf:Ontology_v02 ;
+    owl:versionInfo "0.3.0" .
+
+sf:PrecipitationSum a sf:MeteorologicalVariable ;
+    rdfs:label "PrecipitationSum" ;
+    rdfs:comment "daily total precipitation" ;
+    sf:datasetColumn "precipitation_sum" ;
+    sf:mayBeAssociatedWith sf:MeanCloudCover ;
+    sf:unitText "mm/day" .
+
+sf:Source_Beck_Koppen a sf:EvidenceSource ;
+    dcterms:source "https://doi.org/10.1038/sdata.2018.214" .
+
+sf:SpatialNeighborhood a owl:Class .
+
+sf:WeatherCondition a owl:Class ;
+    rdfs:comment "Qualitative weather condition or regime." .
+
+sf:absoluteLatitude a owl:DatatypeProperty .
+
+sf:belongsToRegion a owl:ObjectProperty ;
+    rdfs:domain sf:Location ;
+    rdfs:range sf:GeographicRegion .
+
+sf:climateClassificationStatus a owl:DatatypeProperty .
+
+sf:datasetColumn a owl:DatatypeProperty ;
+    rdfs:domain sf:MeteorologicalVariable ;
+    rdfs:range xsd:string .
+
+sf:datasetRegion a owl:DatatypeProperty ;
+    rdfs:domain sf:Location ;
+    rdfs:range xsd:string .
+
+sf:distanceToNearestGridKm a owl:DatatypeProperty ;
+    rdfs:comment "Distance to another nearest location grid, not necessarily displacement between requested and ERA5 grid points." .
+
+sf:experiencesMonsoonRegime a owl:ObjectProperty ;
+    rdfs:domain sf:Location ;
+    rdfs:range sf:MonsoonRegime .
+
+sf:featureAvailabilityRule a owl:DatatypeProperty .
+
+sf:featureConstructionMethod a owl:DatatypeProperty .
+
+sf:geodesicDistanceKm a owl:DatatypeProperty .
+
+sf:gridProvenance a owl:DatatypeProperty ;
+    rdfs:domain sf:ERA5GridPoint ;
+    rdfs:range xsd:string .
+
+sf:hasClimateEvidence a owl:ObjectProperty .
+
+sf:hasClimateZone a owl:ObjectProperty ;
+    rdfs:domain sf:Location ;
+    rdfs:range sf:ClimateZone .
+
+sf:hasDerivedObservation a owl:ObjectProperty .
+
+sf:hasGridPoint a owl:ObjectProperty ;
+    rdfs:domain sf:Location ;
+    rdfs:range sf:ERA5GridPoint .
+
+sf:hasKnowledgeFeature a owl:ObjectProperty .
+
+sf:hasLatitudeBand a owl:ObjectProperty .
+
+sf:hasMeteorologicalVariable a owl:ObjectProperty ;
+    rdfs:domain sf:DailyObservationRecord ;
+    rdfs:range sf:MeteorologicalVariable .
+
+sf:hasRainfallPattern a owl:ObjectProperty .
+
+sf:hasSimilarityAssertion a owl:ObjectProperty .
+
+sf:hasStudyLocation a owl:ObjectProperty ;
+    rdfs:domain sf:ForecastingExperiment ;
+    rdfs:range sf:Location .
+
+sf:hasTopographicCharacteristic a owl:ObjectProperty ;
+    rdfs:domain sf:Location ;
+    rdfs:range sf:TopographicCharacteristic .
+
+sf:isDuplicateGrid a owl:DatatypeProperty ;
+    rdfs:domain sf:ERA5GridPoint ;
+    rdfs:range xsd:boolean .
+
+sf:latitudeGrid a owl:DatatypeProperty ;
+    rdfs:domain sf:ERA5GridPoint ;
+    rdfs:range xsd:decimal .
+
+sf:latitudeRequested a owl:DatatypeProperty ;
+    rdfs:domain sf:Location ;
+    rdfs:range xsd:decimal .
+
+sf:locationID a owl:DatatypeProperty ;
+    rdfs:domain sf:Location ;
+    rdfs:range xsd:string .
+
+sf:longitudeGrid a owl:DatatypeProperty ;
+    rdfs:domain sf:ERA5GridPoint ;
+    rdfs:range xsd:decimal .
+
+sf:longitudeRequested a owl:DatatypeProperty ;
+    rdfs:domain sf:Location ;
+    rdfs:range xsd:decimal .
+
+sf:mayBeAssociatedWith a owl:ObjectProperty ;
+    rdfs:comment "Domain-level possible association; not a measured correlation." ;
+    rdfs:domain sf:MeteorologicalVariable ;
+    rdfs:range sf:MeteorologicalVariable .
+
+sf:mayInfluence a owl:ObjectProperty ;
+    rdfs:comment "Domain-level hypothesized influence; not proven causal relation.",
+        "Domain-level qualitative possible influence; not an asserted causal magnitude, fixed sign, or time invariant effect." ;
+    rdfs:domain sf:MeteorologicalVariable ;
+    rdfs:range sf:MeteorologicalVariable .
+
+sf:nearestGridLocation a owl:ObjectProperty ;
+    rdfs:comment "Directed 3-nearest-neighbor relation; neither climate similarity nor topological adjacency." .
+
+sf:nearestNeighborCount a owl:DatatypeProperty .
+
+sf:neighborRank a owl:DatatypeProperty .
+
+sf:observationDate a owl:DatatypeProperty .
+
+sf:patternAssignmentBasis a owl:DatatypeProperty .
+
+sf:relationshipEvidence a owl:DatatypeProperty ;
+    rdfs:domain sf:KnowledgeAssertion ;
+    rdfs:range xsd:string .
+
+sf:sourceDatasetVersion a owl:DatatypeProperty .
+
+sf:unitText a owl:DatatypeProperty ;
+    rdfs:domain sf:MeteorologicalVariable ;
+    rdfs:range xsd:string .
+
+sf:DailyObservationRecord a owl:Class ;
+    rdfs:comment "A dataset row grouping several daily measured or reanalysis-estimated properties; not equivalent to a single sosa:Observation.",
+        "Row-based daily multivariate weather observation." .
+
+sf:ForecastingExperiment a owl:Class ;
+    rdfs:comment "Time series forecasting experiment and data split." .
+
+sf:KnowledgeAssertion a owl:Class ;
+    rdfs:comment "A provenance-aware scientific relationship hypothesis." .
+
+sf:LOC001 a geo:Feature,
+        sf:Location ;
+    rdfs:label "Banda Aceh" ;
+    geo:hasGeometry sf:LOC001_RequestedGeometry ;
+    sf:absoluteLatitude 5.5 ;
+    sf:belongsToRegion sf:Region_Sumatra ;
+    sf:climateClassificationStatus "unassigned_pending_geospatial_validation" ;
+    sf:datasetRegion "Sumatra" ;
+    sf:distanceToNearestGridKm 447.183 ;
+    sf:hasGridPoint sf:LOC001_ERA5Grid ;
+    sf:hasLatitudeBand sf:LatitudeBand_Outside5Degrees ;
+    sf:latitudeRequested 5.55 ;
+    sf:locationID "LOC001" ;
+    sf:longitudeRequested 95.32 ;
+    sf:nearestGridLocation sf:LOC002,
+        sf:LOC003,
+        sf:LOC004 ;
+    sf:nearestNeighborCount 3 .
+
+sf:LOC001_ERA5Grid a sosa:FeatureOfInterest,
+        sf:ERA5GridPoint ;
+    geo:asWKT "POINT (95.25 5.5)"^^geo:wktLiteral ;
+    geo:hasGeometry sf:LOC001_GridGeometry ;
+    sf:gridProvenance "download_manifest" ;
+    sf:isDuplicateGrid false ;
+    sf:latitudeGrid 5.5 ;
+    sf:longitudeGrid 95.25 .
+
+sf:LOC001_GridGeometry a geo:Geometry ;
+    geo:asWKT "POINT (95.250000 5.500000)"^^geo:wktLiteral .
+
+sf:LOC001_RequestedGeometry a geo:Geometry ;
+    geo:asWKT "POINT (95.320000 5.550000)"^^geo:wktLiteral .
+
+sf:LOC002_ERA5Grid a sosa:FeatureOfInterest,
+        sf:ERA5GridPoint ;
+    geo:asWKT "POINT (98.75 3.5)"^^geo:wktLiteral ;
+    geo:hasGeometry sf:LOC002_GridGeometry ;
+    sf:gridProvenance "download_manifest" ;
+    sf:isDuplicateGrid false ;
+    sf:latitudeGrid 3.5 ;
+    sf:longitudeGrid 98.75 .
+
+sf:LOC002_GridGeometry a geo:Geometry ;
+    geo:asWKT "POINT (98.750000 3.500000)"^^geo:wktLiteral .
+
+sf:LOC002_RequestedGeometry a geo:Geometry ;
+    geo:asWKT "POINT (98.670000 3.590000)"^^geo:wktLiteral .
+
+sf:LOC003_ERA5Grid a sosa:FeatureOfInterest,
+        sf:ERA5GridPoint ;
+    geo:asWKT "POINT (100.25 -1.0)"^^geo:wktLiteral ;
+    geo:hasGeometry sf:LOC003_GridGeometry ;
+    sf:gridProvenance "download_manifest" ;
+    sf:isDuplicateGrid false ;
+    sf:latitudeGrid -1.0 ;
+    sf:longitudeGrid 100.25 .
+
+sf:LOC003_GridGeometry a geo:Geometry ;
+    geo:asWKT "POINT (100.250000 -1.000000)"^^geo:wktLiteral .
+
+sf:LOC003_RequestedGeometry a geo:Geometry ;
+    geo:asWKT "POINT (100.350000 -0.950000)"^^geo:wktLiteral .
+
+sf:LOC004_ERA5Grid a sosa:FeatureOfInterest,
+        sf:ERA5GridPoint ;
+    geo:asWKT "POINT (104.75 -3.0)"^^geo:wktLiteral ;
+    geo:hasGeometry sf:LOC004_GridGeometry ;
+    sf:gridProvenance "download_manifest" ;
+    sf:isDuplicateGrid false ;
+    sf:latitudeGrid -3.0 ;
+    sf:longitudeGrid 104.75 .
+
+sf:LOC004_GridGeometry a geo:Geometry ;
+    geo:asWKT "POINT (104.750000 -3.000000)"^^geo:wktLiteral .
+
+sf:LOC004_RequestedGeometry a geo:Geometry ;
+    geo:asWKT "POINT (104.750000 -2.920000)"^^geo:wktLiteral .
+
+sf:LOC005_ERA5Grid a sosa:FeatureOfInterest,
+        sf:ERA5GridPoint ;
+    geo:asWKT "POINT (105.25 -5.5)"^^geo:wktLiteral ;
+    geo:hasGeometry sf:LOC005_GridGeometry ;
+    sf:gridProvenance "download_manifest" ;
+    sf:isDuplicateGrid false ;
+    sf:latitudeGrid -5.5 ;
+    sf:longitudeGrid 105.25 .
+
+sf:LOC005_GridGeometry a geo:Geometry ;
+    geo:asWKT "POINT (105.250000 -5.500000)"^^geo:wktLiteral .
+
+sf:LOC005_RequestedGeometry a geo:Geometry ;
+    geo:asWKT "POINT (105.260000 -5.430000)"^^geo:wktLiteral .
+
+sf:LOC006_ERA5Grid a sosa:FeatureOfInterest,
+        sf:ERA5GridPoint ;
+    geo:asWKT "POINT (106.75 -6.25)"^^geo:wktLiteral ;
+    geo:hasGeometry sf:LOC006_GridGeometry ;
+    sf:gridProvenance "download_manifest" ;
+    sf:isDuplicateGrid false ;
+    sf:latitudeGrid -6.25 ;
+    sf:longitudeGrid 106.75 .
+
+sf:LOC006_GridGeometry a geo:Geometry ;
+    geo:asWKT "POINT (106.750000 -6.250000)"^^geo:wktLiteral .
+
+sf:LOC006_RequestedGeometry a geo:Geometry ;
+    geo:asWKT "POINT (106.830000 -6.180000)"^^geo:wktLiteral .
+
+sf:LOC007_ERA5Grid a sosa:FeatureOfInterest,
+        sf:ERA5GridPoint ;
+    geo:asWKT "POINT (107.5 -7.0)"^^geo:wktLiteral ;
+    geo:hasGeometry sf:LOC007_GridGeometry ;
+    sf:gridProvenance "download_manifest" ;
+    sf:isDuplicateGrid false ;
+    sf:latitudeGrid -7.0 ;
+    sf:longitudeGrid 107.5 .
+
+sf:LOC007_GridGeometry a geo:Geometry ;
+    geo:asWKT "POINT (107.500000 -7.000000)"^^geo:wktLiteral .
+
+sf:LOC007_RequestedGeometry a geo:Geometry ;
+    geo:asWKT "POINT (107.610000 -6.920000)"^^geo:wktLiteral .
+
+sf:LOC008_ERA5Grid a sosa:FeatureOfInterest,
+        sf:ERA5GridPoint ;
+    geo:asWKT "POINT (110.5 -7.0)"^^geo:wktLiteral ;
+    geo:hasGeometry sf:LOC008_GridGeometry ;
+    sf:gridProvenance "download_manifest" ;
+    sf:isDuplicateGrid false ;
+    sf:latitudeGrid -7.0 ;
+    sf:longitudeGrid 110.5 .
+
+sf:LOC008_GridGeometry a geo:Geometry ;
+    geo:asWKT "POINT (110.500000 -7.000000)"^^geo:wktLiteral .
+
+sf:LOC008_RequestedGeometry a geo:Geometry ;
+    geo:asWKT "POINT (110.420000 -6.990000)"^^geo:wktLiteral .
+
+sf:LOC009_ERA5Grid a sosa:FeatureOfInterest,
+        sf:ERA5GridPoint ;
+    geo:asWKT "POINT (112.75 -7.25)"^^geo:wktLiteral ;
+    geo:hasGeometry sf:LOC009_GridGeometry ;
+    sf:gridProvenance "download_manifest" ;
+    sf:isDuplicateGrid false ;
+    sf:latitudeGrid -7.25 ;
+    sf:longitudeGrid 112.75 .
+
+sf:LOC009_GridGeometry a geo:Geometry ;
+    geo:asWKT "POINT (112.750000 -7.250000)"^^geo:wktLiteral .
+
+sf:LOC009_RequestedGeometry a geo:Geometry ;
+    geo:asWKT "POINT (112.750000 -7.250000)"^^geo:wktLiteral .
+
+sf:LOC010_ERA5Grid a sosa:FeatureOfInterest,
+        sf:ERA5GridPoint ;
+    geo:asWKT "POINT (115.25 -8.5)"^^geo:wktLiteral ;
+    geo:hasGeometry sf:LOC010_GridGeometry ;
+    sf:gridProvenance "download_manifest" ;
+    sf:isDuplicateGrid false ;
+    sf:latitudeGrid -8.5 ;
+    sf:longitudeGrid 115.25 .
+
+sf:LOC010_GridGeometry a geo:Geometry ;
+    geo:asWKT "POINT (115.250000 -8.500000)"^^geo:wktLiteral .
+
+sf:LOC010_RequestedGeometry a geo:Geometry ;
+    geo:asWKT "POINT (115.220000 -8.650000)"^^geo:wktLiteral .
+
+sf:LOC011_ERA5Grid a sosa:FeatureOfInterest,
+        sf:ERA5GridPoint ;
+    geo:asWKT "POINT (116.25 -8.5)"^^geo:wktLiteral ;
+    geo:hasGeometry sf:LOC011_GridGeometry ;
+    sf:gridProvenance "download_manifest" ;
+    sf:isDuplicateGrid false ;
+    sf:latitudeGrid -8.5 ;
+    sf:longitudeGrid 116.25 .
+
+sf:LOC011_GridGeometry a geo:Geometry ;
+    geo:asWKT "POINT (116.250000 -8.500000)"^^geo:wktLiteral .
+
+sf:LOC011_RequestedGeometry a geo:Geometry ;
+    geo:asWKT "POINT (116.140000 -8.580000)"^^geo:wktLiteral .
+
+sf:LOC012 a geo:Feature,
+        sf:Location ;
+    rdfs:label "Kupang" ;
+    geo:hasGeometry sf:LOC012_RequestedGeometry ;
+    sf:absoluteLatitude 10.25 ;
+    sf:belongsToRegion sf:Region_Bali_Nusa_Tenggara ;
+    sf:climateClassificationStatus "unassigned_pending_geospatial_validation" ;
+    sf:datasetRegion "Bali_Nusa_Tenggara" ;
+    sf:distanceToNearestGridKm 703.665 ;
+    sf:hasGridPoint sf:LOC012_ERA5Grid ;
+    sf:hasLatitudeBand sf:LatitudeBand_Outside5Degrees ;
+    sf:latitudeRequested -10.17 ;
+    sf:locationID "LOC012" ;
+    sf:longitudeRequested 123.58 ;
+    sf:nearestGridLocation sf:LOC011,
+        sf:LOC017,
+        sf:LOC020 ;
+    sf:nearestNeighborCount 3 .
+
+sf:LOC012_ERA5Grid a sosa:FeatureOfInterest,
+        sf:ERA5GridPoint ;
+    geo:asWKT "POINT (123.5 -10.25)"^^geo:wktLiteral ;
+    geo:hasGeometry sf:LOC012_GridGeometry ;
+    sf:gridProvenance "download_manifest" ;
+    sf:isDuplicateGrid false ;
+    sf:latitudeGrid -10.25 ;
+    sf:longitudeGrid 123.5 .
+
+sf:LOC012_GridGeometry a geo:Geometry ;
+    geo:asWKT "POINT (123.500000 -10.250000)"^^geo:wktLiteral .
+
+sf:LOC012_RequestedGeometry a geo:Geometry ;
+    geo:asWKT "POINT (123.580000 -10.170000)"^^geo:wktLiteral .
+
+sf:LOC013_ERA5Grid a sosa:FeatureOfInterest,
+        sf:ERA5GridPoint ;
+    geo:asWKT "POINT (109.25 0.0)"^^geo:wktLiteral ;
+    geo:hasGeometry sf:LOC013_GridGeometry ;
+    sf:gridProvenance "download_manifest" ;
+    sf:isDuplicateGrid false ;
+    sf:latitudeGrid 0.0 ;
+    sf:longitudeGrid 109.25 .
+
+sf:LOC013_GridGeometry a geo:Geometry ;
+    geo:asWKT "POINT (109.250000 0.000000)"^^geo:wktLiteral .
+
+sf:LOC013_RequestedGeometry a geo:Geometry ;
+    geo:asWKT "POINT (109.330000 -0.030000)"^^geo:wktLiteral .
+
+sf:LOC014_ERA5Grid a sosa:FeatureOfInterest,
+        sf:ERA5GridPoint ;
+    geo:asWKT "POINT (114.0 -2.25)"^^geo:wktLiteral ;
+    geo:hasGeometry sf:LOC014_GridGeometry ;
+    sf:gridProvenance "download_manifest" ;
+    sf:isDuplicateGrid false ;
+    sf:latitudeGrid -2.25 ;
+    sf:longitudeGrid 114.0 .
+
+sf:LOC014_GridGeometry a geo:Geometry ;
+    geo:asWKT "POINT (114.000000 -2.250000)"^^geo:wktLiteral .
+
+sf:LOC014_RequestedGeometry a geo:Geometry ;
+    geo:asWKT "POINT (113.910000 -2.200000)"^^geo:wktLiteral .
+
+sf:LOC015_ERA5Grid a sosa:FeatureOfInterest,
+        sf:ERA5GridPoint ;
+    geo:asWKT "POINT (114.5 -3.25)"^^geo:wktLiteral ;
+    geo:hasGeometry sf:LOC015_GridGeometry ;
+    sf:gridProvenance "download_manifest" ;
+    sf:isDuplicateGrid false ;
+    sf:latitudeGrid -3.25 ;
+    sf:longitudeGrid 114.5 .
+
+sf:LOC015_GridGeometry a geo:Geometry ;
+    geo:asWKT "POINT (114.500000 -3.250000)"^^geo:wktLiteral .
+
+sf:LOC015_RequestedGeometry a geo:Geometry ;
+    geo:asWKT "POINT (114.590000 -3.320000)"^^geo:wktLiteral .
+
+sf:LOC016_ERA5Grid a sosa:FeatureOfInterest,
+        sf:ERA5GridPoint ;
+    geo:asWKT "POINT (116.75 -1.25)"^^geo:wktLiteral ;
+    geo:hasGeometry sf:LOC016_GridGeometry ;
+    sf:gridProvenance "manual_retry_reported_api_grid" ;
+    sf:isDuplicateGrid false ;
+    sf:latitudeGrid -1.25 ;
+    sf:longitudeGrid 116.75 .
+
+sf:LOC016_GridGeometry a geo:Geometry ;
+    geo:asWKT "POINT (116.750000 -1.250000)"^^geo:wktLiteral .
+
+sf:LOC016_RequestedGeometry a geo:Geometry ;
+    geo:asWKT "POINT (116.830000 -1.270000)"^^geo:wktLiteral .
+
+sf:LOC017_ERA5Grid a sosa:FeatureOfInterest,
+        sf:ERA5GridPoint ;
+    geo:asWKT "POINT (119.5 -5.25)"^^geo:wktLiteral ;
+    geo:hasGeometry sf:LOC017_GridGeometry ;
+    sf:gridProvenance "download_manifest" ;
+    sf:isDuplicateGrid false ;
+    sf:latitudeGrid -5.25 ;
+    sf:longitudeGrid 119.5 .
+
+sf:LOC017_GridGeometry a geo:Geometry ;
+    geo:asWKT "POINT (119.500000 -5.250000)"^^geo:wktLiteral .
+
+sf:LOC017_RequestedGeometry a geo:Geometry ;
+    geo:asWKT "POINT (119.430000 -5.150000)"^^geo:wktLiteral .
+
+sf:LOC018_ERA5Grid a sosa:FeatureOfInterest,
+        sf:ERA5GridPoint ;
+    geo:asWKT "POINT (119.75 -1.0)"^^geo:wktLiteral ;
+    geo:hasGeometry sf:LOC018_GridGeometry ;
+    sf:gridProvenance "download_manifest" ;
+    sf:isDuplicateGrid false ;
+    sf:latitudeGrid -1.0 ;
+    sf:longitudeGrid 119.75 .
+
+sf:LOC018_GridGeometry a geo:Geometry ;
+    geo:asWKT "POINT (119.750000 -1.000000)"^^geo:wktLiteral .
+
+sf:LOC018_RequestedGeometry a geo:Geometry ;
+    geo:asWKT "POINT (119.870000 -0.900000)"^^geo:wktLiteral .
+
+sf:LOC019 a geo:Feature,
+        sf:Location ;
+    rdfs:label "Manado" ;
+    geo:hasGeometry sf:LOC019_RequestedGeometry ;
+    sf:absoluteLatitude 1.5 ;
+    sf:belongsToRegion sf:Region_Sulawesi ;
+    sf:climateClassificationStatus "unassigned_pending_geospatial_validation" ;
+    sf:datasetRegion "Sulawesi" ;
+    sf:distanceToNearestGridKm 646.536 ;
+    sf:hasGridPoint sf:LOC019_ERA5Grid ;
+    sf:hasLatitudeBand sf:LatitudeBand_EquatorialProximity ;
+    sf:latitudeRequested 1.48 ;
+    sf:locationID "LOC019" ;
+    sf:longitudeRequested 124.84 ;
+    sf:nearestGridLocation sf:LOC018,
+        sf:LOC020,
+        sf:LOC021 ;
+    sf:nearestNeighborCount 3 .
+
+sf:LOC019_ERA5Grid a sosa:FeatureOfInterest,
+        sf:ERA5GridPoint ;
+    geo:asWKT "POINT (125.0 1.5)"^^geo:wktLiteral ;
+    geo:hasGeometry sf:LOC019_GridGeometry ;
+    sf:gridProvenance "download_manifest" ;
+    sf:isDuplicateGrid false ;
+    sf:latitudeGrid 1.5 ;
+    sf:longitudeGrid 125.0 .
+
+sf:LOC019_GridGeometry a geo:Geometry ;
+    geo:asWKT "POINT (125.000000 1.500000)"^^geo:wktLiteral .
+
+sf:LOC019_RequestedGeometry a geo:Geometry ;
+    geo:asWKT "POINT (124.840000 1.480000)"^^geo:wktLiteral .
+
+sf:LOC020_ERA5Grid a sosa:FeatureOfInterest,
+        sf:ERA5GridPoint ;
+    geo:asWKT "POINT (122.5 -4.0)"^^geo:wktLiteral ;
+    geo:hasGeometry sf:LOC020_GridGeometry ;
+    sf:gridProvenance "download_manifest" ;
+    sf:isDuplicateGrid false ;
+    sf:latitudeGrid -4.0 ;
+    sf:longitudeGrid 122.5 .
+
+sf:LOC020_GridGeometry a geo:Geometry ;
+    geo:asWKT "POINT (122.500000 -4.000000)"^^geo:wktLiteral .
+
+sf:LOC020_RequestedGeometry a geo:Geometry ;
+    geo:asWKT "POINT (122.550000 -3.960000)"^^geo:wktLiteral .
+
+sf:LOC021_ERA5Grid a sosa:FeatureOfInterest,
+        sf:ERA5GridPoint ;
+    geo:asWKT "POINT (128.25 -3.75)"^^geo:wktLiteral ;
+    geo:hasGeometry sf:LOC021_GridGeometry ;
+    sf:gridProvenance "download_manifest" ;
+    sf:isDuplicateGrid false ;
+    sf:latitudeGrid -3.75 ;
+    sf:longitudeGrid 128.25 .
+
+sf:LOC021_GridGeometry a geo:Geometry ;
+    geo:asWKT "POINT (128.250000 -3.750000)"^^geo:wktLiteral .
+
+sf:LOC021_RequestedGeometry a geo:Geometry ;
+    geo:asWKT "POINT (128.160000 -3.700000)"^^geo:wktLiteral .
+
+sf:LOC022_ERA5Grid a sosa:FeatureOfInterest,
+        sf:ERA5GridPoint ;
+    geo:asWKT "POINT (140.75 -2.75)"^^geo:wktLiteral ;
+    geo:hasGeometry sf:LOC022_GridGeometry ;
+    sf:gridProvenance "download_manifest" ;
+    sf:isDuplicateGrid false ;
+    sf:latitudeGrid -2.75 ;
+    sf:longitudeGrid 140.75 .
+
+sf:LOC022_GridGeometry a geo:Geometry ;
+    geo:asWKT "POINT (140.750000 -2.750000)"^^geo:wktLiteral .
+
+sf:LOC022_RequestedGeometry a geo:Geometry ;
+    geo:asWKT "POINT (140.770000 -2.650000)"^^geo:wktLiteral .
+
+sf:LOC023_ERA5Grid a sosa:FeatureOfInterest,
+        sf:ERA5GridPoint ;
+    geo:asWKT "POINT (139.0 -4.0)"^^geo:wktLiteral ;
+    geo:hasGeometry sf:LOC023_GridGeometry ;
+    sf:gridProvenance "download_manifest" ;
+    sf:isDuplicateGrid false ;
+    sf:latitudeGrid -4.0 ;
+    sf:longitudeGrid 139.0 .
+
+sf:LOC023_GridGeometry a geo:Geometry ;
+    geo:asWKT "POINT (139.000000 -4.000000)"^^geo:wktLiteral .
+
+sf:LOC023_RequestedGeometry a geo:Geometry ;
+    geo:asWKT "POINT (138.950000 -4.100000)"^^geo:wktLiteral .
+
+sf:LOC024_ERA5Grid a sosa:FeatureOfInterest,
+        sf:ERA5GridPoint ;
+    geo:asWKT "POINT (140.5 -8.5)"^^geo:wktLiteral ;
+    geo:hasGeometry sf:LOC024_GridGeometry ;
+    sf:gridProvenance "download_manifest" ;
+    sf:isDuplicateGrid false ;
+    sf:latitudeGrid -8.5 ;
+    sf:longitudeGrid 140.5 .
+
+sf:LOC024_GridGeometry a geo:Geometry ;
+    geo:asWKT "POINT (140.500000 -8.500000)"^^geo:wktLiteral .
+
+sf:LOC024_RequestedGeometry a geo:Geometry ;
+    geo:asWKT "POINT (140.400000 -8.490000)"^^geo:wktLiteral .
+
+sf:MeanRelativeHumidity a sf:MeteorologicalVariable ;
+    rdfs:label "MeanRelativeHumidity" ;
+    rdfs:comment "daily mean relative humidity" ;
+    sf:datasetColumn "relative_humidity_2m_mean" ;
+    sf:mayBeAssociatedWith sf:MeanCloudCover ;
+    sf:unitText "%" .
+
+sf:MonsoonRegime a owl:Class ;
+    rdfs:comment "Climatological monsoon regime, assignment requires independent evidence." .
+
+sf:Rainfall_Equatorial a sf:RainfallPattern ;
+    rdfs:label "Equatorial rainfall pattern" .
+
+sf:Rainfall_Local a sf:RainfallPattern ;
+    rdfs:label "Local rainfall pattern" .
+
+sf:Rainfall_Monsoonal a sf:RainfallPattern ;
+    rdfs:label "Monsoonal rainfall pattern" .
+
+sf:Region_Maluku a sf:GeographicRegion ;
+    rdfs:label "Maluku" .
+
+sf:ShortwaveRadiationSum a sf:SolarRadiationVariable ;
+    rdfs:label "ShortwaveRadiationSum" ;
+    rdfs:comment "daily total downward shortwave radiation, forecasting target" ;
+    sf:datasetColumn "shortwave_radiation_sum" ;
+    sf:unitText "MJ/m²/day" .
+
+sf:SolarRadiationVariable a owl:Class ;
+    rdfs:comment "Solar radiation quantity used as target." ;
+    rdfs:subClassOf sosa:ObservableProperty,
+        sf:MeteorologicalVariable .
+
+sf:TopographicCharacteristic a owl:Class ;
+    rdfs:comment "Elevation, terrain, coastal/inland status, only when independently verified." .
+
+sf:EvidenceSource a owl:Class .
+
+sf:LOC002 a geo:Feature,
+        sf:Location ;
+    rdfs:label "Medan" ;
+    geo:hasGeometry sf:LOC002_RequestedGeometry ;
+    sf:absoluteLatitude 3.5 ;
+    sf:belongsToRegion sf:Region_Sumatra ;
+    sf:climateClassificationStatus "unassigned_pending_geospatial_validation" ;
+    sf:datasetRegion "Sumatra" ;
+    sf:distanceToNearestGridKm 447.183 ;
+    sf:hasGridPoint sf:LOC002_ERA5Grid ;
+    sf:hasLatitudeBand sf:LatitudeBand_EquatorialProximity ;
+    sf:latitudeRequested 3.59 ;
+    sf:locationID "LOC002" ;
+    sf:longitudeRequested 98.67 ;
+    sf:nearestGridLocation sf:LOC001,
+        sf:LOC003,
+        sf:LOC004 ;
+    sf:nearestNeighborCount 3 .
+
+sf:LOC003 a geo:Feature,
+        sf:Location ;
+    rdfs:label "Padang" ;
+    geo:hasGeometry sf:LOC003_RequestedGeometry ;
+    sf:absoluteLatitude 1.0 ;
+    sf:belongsToRegion sf:Region_Sumatra ;
+    sf:climateClassificationStatus "unassigned_pending_geospatial_validation" ;
+    sf:datasetRegion "Sumatra" ;
+    sf:distanceToNearestGridKm 527.418 ;
+    sf:hasGridPoint sf:LOC003_ERA5Grid ;
+    sf:hasLatitudeBand sf:LatitudeBand_EquatorialProximity ;
+    sf:latitudeRequested -0.95 ;
+    sf:locationID "LOC003" ;
+    sf:longitudeRequested 100.35 ;
+    sf:nearestGridLocation sf:LOC002,
+        sf:LOC004,
+        sf:LOC005 ;
+    sf:nearestNeighborCount 3 .
+
+sf:LOC010 a geo:Feature,
+        sf:Location ;
+    rdfs:label "Denpasar" ;
+    geo:hasGeometry sf:LOC010_RequestedGeometry ;
+    sf:absoluteLatitude 8.5 ;
+    sf:belongsToRegion sf:Region_Bali_Nusa_Tenggara ;
+    sf:climateClassificationStatus "unassigned_pending_geospatial_validation" ;
+    sf:datasetRegion "Bali_Nusa_Tenggara" ;
+    sf:distanceToNearestGridKm 109.974 ;
+    sf:hasGridPoint sf:LOC010_ERA5Grid ;
+    sf:hasLatitudeBand sf:LatitudeBand_Outside5Degrees ;
+    sf:latitudeRequested -8.65 ;
+    sf:locationID "LOC010" ;
+    sf:longitudeRequested 115.22 ;
+    sf:nearestGridLocation sf:LOC008,
+        sf:LOC009,
+        sf:LOC011 ;
+    sf:nearestNeighborCount 3 .
+
+sf:LOC022 a geo:Feature,
+        sf:Location ;
+    rdfs:label "Jayapura" ;
+    geo:hasGeometry sf:LOC022_RequestedGeometry ;
+    sf:absoluteLatitude 2.75 ;
+    sf:belongsToRegion sf:Region_Papua ;
+    sf:climateClassificationStatus "unassigned_pending_geospatial_validation" ;
+    sf:datasetRegion "Papua" ;
+    sf:distanceToNearestGridKm 238.856 ;
+    sf:hasGridPoint sf:LOC022_ERA5Grid ;
+    sf:hasLatitudeBand sf:LatitudeBand_EquatorialProximity ;
+    sf:latitudeRequested -2.65 ;
+    sf:locationID "LOC022" ;
+    sf:longitudeRequested 140.77 ;
+    sf:nearestGridLocation sf:LOC021,
+        sf:LOC023,
+        sf:LOC024 ;
+    sf:nearestNeighborCount 3 .
+
+sf:LOC023 a geo:Feature,
+        sf:Location ;
+    rdfs:label "Wamena" ;
+    geo:hasGeometry sf:LOC023_RequestedGeometry ;
+    sf:absoluteLatitude 4.0 ;
+    sf:belongsToRegion sf:Region_Papua ;
+    sf:climateClassificationStatus "unassigned_pending_geospatial_validation" ;
+    sf:datasetRegion "Papua" ;
+    sf:distanceToNearestGridKm 238.856 ;
+    sf:hasGridPoint sf:LOC023_ERA5Grid ;
+    sf:hasLatitudeBand sf:LatitudeBand_EquatorialProximity ;
+    sf:latitudeRequested -4.1 ;
+    sf:locationID "LOC023" ;
+    sf:longitudeRequested 138.95 ;
+    sf:nearestGridLocation sf:LOC021,
+        sf:LOC022,
+        sf:LOC024 ;
+    sf:nearestNeighborCount 3 .
+
+sf:LOC024 a geo:Feature,
+        sf:Location ;
+    rdfs:label "Merauke" ;
+    geo:hasGeometry sf:LOC024_RequestedGeometry ;
+    sf:absoluteLatitude 8.5 ;
+    sf:belongsToRegion sf:Region_Papua ;
+    sf:climateClassificationStatus "unassigned_pending_geospatial_validation" ;
+    sf:datasetRegion "Papua" ;
+    sf:distanceToNearestGridKm 527.118 ;
+    sf:hasGridPoint sf:LOC024_ERA5Grid ;
+    sf:hasLatitudeBand sf:LatitudeBand_Outside5Degrees ;
+    sf:latitudeRequested -8.49 ;
+    sf:locationID "LOC024" ;
+    sf:longitudeRequested 140.4 ;
+    sf:nearestGridLocation sf:LOC021,
+        sf:LOC022,
+        sf:LOC023 ;
+    sf:nearestNeighborCount 3 .
+
+sf:LatitudeBand a owl:Class .
+
+sf:LOC014 a geo:Feature,
+        sf:Location ;
+    rdfs:label "Palangka Raya" ;
+    geo:hasGeometry sf:LOC014_RequestedGeometry ;
+    sf:absoluteLatitude 2.25 ;
+    sf:belongsToRegion sf:Region_Kalimantan ;
+    sf:climateClassificationStatus "unassigned_pending_geospatial_validation" ;
+    sf:datasetRegion "Kalimantan" ;
+    sf:distanceToNearestGridKm 124.291 ;
+    sf:hasGridPoint sf:LOC014_ERA5Grid ;
+    sf:hasLatitudeBand sf:LatitudeBand_EquatorialProximity ;
+    sf:latitudeRequested -2.2 ;
+    sf:locationID "LOC014" ;
+    sf:longitudeRequested 113.91 ;
+    sf:nearestGridLocation sf:LOC009,
+        sf:LOC015,
+        sf:LOC016 ;
+    sf:nearestNeighborCount 3 .
+
+sf:LOC015 a geo:Feature,
+        sf:Location ;
+    rdfs:label "Banjarmasin" ;
+    geo:hasGeometry sf:LOC015_RequestedGeometry ;
+    sf:absoluteLatitude 3.25 ;
+    sf:belongsToRegion sf:Region_Kalimantan ;
+    sf:climateClassificationStatus "unassigned_pending_geospatial_validation" ;
+    sf:datasetRegion "Kalimantan" ;
+    sf:distanceToNearestGridKm 124.291 ;
+    sf:hasGridPoint sf:LOC015_ERA5Grid ;
+    sf:hasLatitudeBand sf:LatitudeBand_EquatorialProximity ;
+    sf:latitudeRequested -3.32 ;
+    sf:locationID "LOC015" ;
+    sf:longitudeRequested 114.59 ;
+    sf:nearestGridLocation sf:LOC009,
+        sf:LOC014,
+        sf:LOC016 ;
+    sf:nearestNeighborCount 3 .
+
+sf:LOC016 a geo:Feature,
+        sf:Location ;
+    rdfs:label "Balikpapan" ;
+    geo:hasGeometry sf:LOC016_RequestedGeometry ;
+    sf:absoluteLatitude 1.25 ;
+    sf:belongsToRegion sf:Region_Kalimantan ;
+    sf:climateClassificationStatus "unassigned_pending_geospatial_validation" ;
+    sf:datasetRegion "Kalimantan" ;
+    sf:distanceToNearestGridKm 325.239 ;
+    sf:hasGridPoint sf:LOC016_ERA5Grid ;
+    sf:hasLatitudeBand sf:LatitudeBand_EquatorialProximity ;
+    sf:latitudeRequested -1.27 ;
+    sf:locationID "LOC016" ;
+    sf:longitudeRequested 116.83 ;
+    sf:nearestGridLocation sf:LOC014,
+        sf:LOC015,
+        sf:LOC018 ;
+    sf:nearestNeighborCount 3 .
+
+sf:MeanCloudCover a sf:MeteorologicalVariable ;
+    rdfs:label "MeanCloudCover" ;
+    rdfs:comment "daily mean cloud cover" ;
+    sf:datasetColumn "cloud_cover_mean" ;
+    sf:mayInfluence sf:ShortwaveRadiationSum ;
+    sf:unitText "%" .
+
+sf:RainfallPattern a owl:Class .
+
+sf:Region_Bali_Nusa_Tenggara a sf:GeographicRegion ;
+    rdfs:label "Bali_Nusa_Tenggara" .
+
+sf:Region_Papua a sf:GeographicRegion ;
+    rdfs:label "Papua" .
+
+sf:Source_BMKG_RainfallPattern a sf:EvidenceSource ;
+    dcterms:source "https://iklim.bmkg.go.id/publikasi-klimat/ftp/brosur/LEAFLETINGGRISB.pdf" .
+
+sf:LOC005 a geo:Feature,
+        sf:Location ;
+    rdfs:label "Bandar Lampung" ;
+    geo:hasGeometry sf:LOC005_RequestedGeometry ;
+    sf:absoluteLatitude 5.5 ;
+    sf:belongsToRegion sf:Region_Sumatra ;
+    sf:climateClassificationStatus "unassigned_pending_geospatial_validation" ;
+    sf:datasetRegion "Sumatra" ;
+    sf:distanceToNearestGridKm 185.696 ;
+    sf:hasGridPoint sf:LOC005_ERA5Grid ;
+    sf:hasLatitudeBand sf:LatitudeBand_Outside5Degrees ;
+    sf:latitudeRequested -5.43 ;
+    sf:locationID "LOC005" ;
+    sf:longitudeRequested 105.26 ;
+    sf:nearestGridLocation sf:LOC004,
+        sf:LOC006,
+        sf:LOC007 ;
+    sf:nearestNeighborCount 3 .
+
+sf:LOC006 a geo:Feature,
+        sf:Location ;
+    rdfs:label "Jakarta" ;
+    geo:hasGeometry sf:LOC006_RequestedGeometry ;
+    sf:absoluteLatitude 6.25 ;
+    sf:belongsToRegion sf:Region_Java ;
+    sf:climateClassificationStatus "rainfall_archetype_bmkg_example_only" ;
+    sf:datasetRegion "Java" ;
+    sf:distanceToNearestGridKm 117.547 ;
+    sf:hasClimateEvidence sf:Source_BMKG_RainfallPattern ;
+    sf:hasGridPoint sf:LOC006_ERA5Grid ;
+    sf:hasLatitudeBand sf:LatitudeBand_Outside5Degrees ;
+    sf:hasRainfallPattern sf:Rainfall_Monsoonal ;
+    sf:latitudeRequested -6.18 ;
+    sf:locationID "LOC006" ;
+    sf:longitudeRequested 106.83 ;
+    sf:nearestGridLocation sf:LOC005,
+        sf:LOC007,
+        sf:LOC008 ;
+    sf:nearestNeighborCount 3 ;
+    sf:patternAssignmentBasis "BMKG illustrative city example; rainfall-pattern archetype, not pixel-level Koppen climate class" .
+
+sf:LOC007 a geo:Feature,
+        sf:Location ;
+    rdfs:label "Bandung" ;
+    geo:hasGeometry sf:LOC007_RequestedGeometry ;
+    sf:absoluteLatitude 7.0 ;
+    sf:belongsToRegion sf:Region_Java ;
+    sf:climateClassificationStatus "unassigned_pending_geospatial_validation" ;
+    sf:datasetRegion "Java" ;
+    sf:distanceToNearestGridKm 117.547 ;
+    sf:hasGridPoint sf:LOC007_ERA5Grid ;
+    sf:hasLatitudeBand sf:LatitudeBand_Outside5Degrees ;
+    sf:latitudeRequested -6.92 ;
+    sf:locationID "LOC007" ;
+    sf:longitudeRequested 107.61 ;
+    sf:nearestGridLocation sf:LOC005,
+        sf:LOC006,
+        sf:LOC008 ;
+    sf:nearestNeighborCount 3 .
+
+sf:LOC008 a geo:Feature,
+        sf:Location ;
+    rdfs:label "Semarang" ;
+    geo:hasGeometry sf:LOC008_RequestedGeometry ;
+    sf:absoluteLatitude 7.0 ;
+    sf:belongsToRegion sf:Region_Java ;
+    sf:climateClassificationStatus "unassigned_pending_geospatial_validation" ;
+    sf:datasetRegion "Java" ;
+    sf:distanceToNearestGridKm 249.808 ;
+    sf:hasGridPoint sf:LOC008_ERA5Grid ;
+    sf:hasLatitudeBand sf:LatitudeBand_Outside5Degrees ;
+    sf:latitudeRequested -6.99 ;
+    sf:locationID "LOC008" ;
+    sf:longitudeRequested 110.42 ;
+    sf:nearestGridLocation sf:LOC006,
+        sf:LOC007,
+        sf:LOC009 ;
+    sf:nearestNeighborCount 3 .
+
+sf:LOC011 a geo:Feature,
+        sf:Location ;
+    rdfs:label "Mataram" ;
+    geo:hasGeometry sf:LOC011_RequestedGeometry ;
+    sf:absoluteLatitude 8.5 ;
+    sf:belongsToRegion sf:Region_Bali_Nusa_Tenggara ;
+    sf:climateClassificationStatus "unassigned_pending_geospatial_validation" ;
+    sf:datasetRegion "Bali_Nusa_Tenggara" ;
+    sf:distanceToNearestGridKm 109.974 ;
+    sf:hasGridPoint sf:LOC011_ERA5Grid ;
+    sf:hasLatitudeBand sf:LatitudeBand_Outside5Degrees ;
+    sf:latitudeRequested -8.58 ;
+    sf:locationID "LOC011" ;
+    sf:longitudeRequested 116.14 ;
+    sf:nearestGridLocation sf:LOC009,
+        sf:LOC010,
+        sf:LOC017 ;
+    sf:nearestNeighborCount 3 .
+
+sf:LOC017 a geo:Feature,
+        sf:Location ;
+    rdfs:label "Makassar" ;
+    geo:hasGeometry sf:LOC017_RequestedGeometry ;
+    sf:absoluteLatitude 5.25 ;
+    sf:belongsToRegion sf:Region_Sulawesi ;
+    sf:climateClassificationStatus "unassigned_pending_geospatial_validation" ;
+    sf:datasetRegion "Sulawesi" ;
+    sf:distanceToNearestGridKm 360.375 ;
+    sf:hasGridPoint sf:LOC017_ERA5Grid ;
+    sf:hasLatitudeBand sf:LatitudeBand_Outside5Degrees ;
+    sf:latitudeRequested -5.15 ;
+    sf:locationID "LOC017" ;
+    sf:longitudeRequested 119.43 ;
+    sf:nearestGridLocation sf:LOC011,
+        sf:LOC018,
+        sf:LOC020 ;
+    sf:nearestNeighborCount 3 .
+
+sf:LOC018 a geo:Feature,
+        sf:Location ;
+    rdfs:label "Palu" ;
+    geo:hasGeometry sf:LOC018_RequestedGeometry ;
+    sf:absoluteLatitude 1.0 ;
+    sf:belongsToRegion sf:Region_Sulawesi ;
+    sf:climateClassificationStatus "unassigned_pending_geospatial_validation" ;
+    sf:datasetRegion "Sulawesi" ;
+    sf:distanceToNearestGridKm 334.677 ;
+    sf:hasGridPoint sf:LOC018_ERA5Grid ;
+    sf:hasLatitudeBand sf:LatitudeBand_EquatorialProximity ;
+    sf:latitudeRequested -0.9 ;
+    sf:locationID "LOC018" ;
+    sf:longitudeRequested 119.87 ;
+    sf:nearestGridLocation sf:LOC016,
+        sf:LOC017,
+        sf:LOC020 ;
+    sf:nearestNeighborCount 3 .
+
+sf:Region_Java a sf:GeographicRegion ;
+    rdfs:label "Java" .
+
+sf:Region_Kalimantan a sf:GeographicRegion ;
+    rdfs:label "Kalimantan" .
+
+sf:Region_Sulawesi a sf:GeographicRegion ;
+    rdfs:label "Sulawesi" .
+
+sf:ClimateZone a owl:Class ;
+    rdfs:comment "Climate classification, requiring an externally justified classification method." .
+
+sf:LOC004 a geo:Feature,
+        sf:Location ;
+    rdfs:label "Palembang" ;
+    geo:hasGeometry sf:LOC004_RequestedGeometry ;
+    sf:absoluteLatitude 3.0 ;
+    sf:belongsToRegion sf:Region_Sumatra ;
+    sf:climateClassificationStatus "unassigned_pending_geospatial_validation" ;
+    sf:datasetRegion "Sumatra" ;
+    sf:distanceToNearestGridKm 283.462 ;
+    sf:hasGridPoint sf:LOC004_ERA5Grid ;
+    sf:hasLatitudeBand sf:LatitudeBand_EquatorialProximity ;
+    sf:latitudeRequested -2.92 ;
+    sf:locationID "LOC004" ;
+    sf:longitudeRequested 104.75 ;
+    sf:nearestGridLocation sf:LOC005,
+        sf:LOC006,
+        sf:LOC007 ;
+    sf:nearestNeighborCount 3 .
+
+sf:LOC009 a geo:Feature,
+        sf:Location ;
+    rdfs:label "Surabaya" ;
+    geo:hasGeometry sf:LOC009_RequestedGeometry ;
+    sf:absoluteLatitude 7.25 ;
+    sf:belongsToRegion sf:Region_Java ;
+    sf:climateClassificationStatus "unassigned_pending_geospatial_validation" ;
+    sf:datasetRegion "Java" ;
+    sf:distanceToNearestGridKm 249.808 ;
+    sf:hasGridPoint sf:LOC009_ERA5Grid ;
+    sf:hasLatitudeBand sf:LatitudeBand_Outside5Degrees ;
+    sf:latitudeRequested -7.25 ;
+    sf:locationID "LOC009" ;
+    sf:longitudeRequested 112.75 ;
+    sf:nearestGridLocation sf:LOC008,
+        sf:LOC010,
+        sf:LOC011 ;
+    sf:nearestNeighborCount 3 .
+
+sf:LOC020 a geo:Feature,
+        sf:Location ;
+    rdfs:label "Kendari" ;
+    geo:hasGeometry sf:LOC020_RequestedGeometry ;
+    sf:absoluteLatitude 4.0 ;
+    sf:belongsToRegion sf:Region_Sulawesi ;
+    sf:climateClassificationStatus "unassigned_pending_geospatial_validation" ;
+    sf:datasetRegion "Sulawesi" ;
+    sf:distanceToNearestGridKm 360.375 ;
+    sf:hasGridPoint sf:LOC020_ERA5Grid ;
+    sf:hasLatitudeBand sf:LatitudeBand_EquatorialProximity ;
+    sf:latitudeRequested -3.96 ;
+    sf:locationID "LOC020" ;
+    sf:longitudeRequested 122.55 ;
+    sf:nearestGridLocation sf:LOC017,
+        sf:LOC018,
+        sf:LOC021 ;
+    sf:nearestNeighborCount 3 .
+
+sf:LOC021 a geo:Feature,
+        sf:Location ;
+    rdfs:label "Ambon" ;
+    geo:hasGeometry sf:LOC021_RequestedGeometry ;
+    sf:absoluteLatitude 3.75 ;
+    sf:belongsToRegion sf:Region_Maluku ;
+    sf:climateClassificationStatus "rainfall_archetype_bmkg_example_only" ;
+    sf:datasetRegion "Maluku" ;
+    sf:distanceToNearestGridKm 638.514 ;
+    sf:hasClimateEvidence sf:Source_BMKG_RainfallPattern ;
+    sf:hasGridPoint sf:LOC021_ERA5Grid ;
+    sf:hasLatitudeBand sf:LatitudeBand_EquatorialProximity ;
+    sf:hasRainfallPattern sf:Rainfall_Local ;
+    sf:latitudeRequested -3.7 ;
+    sf:locationID "LOC021" ;
+    sf:longitudeRequested 128.16 ;
+    sf:nearestGridLocation sf:LOC012,
+        sf:LOC019,
+        sf:LOC020 ;
+    sf:nearestNeighborCount 3 ;
+    sf:patternAssignmentBasis "BMKG illustrative city example; rainfall-pattern archetype, not pixel-level Koppen climate class" .
+
+sf:Region_Sumatra a sf:GeographicRegion ;
+    rdfs:label "Sumatra" .
+
+sf:GeographicRegion a owl:Class ;
+    rdfs:comment "Coarse island-region grouping in the source dataset." ;
+    rdfs:subClassOf geo:Feature .
+
+sf:LatitudeBand_Outside5Degrees a sf:LatitudeBand ;
+    rdfs:label "More than five degrees from equator (geometric criterion)" .
+
+sf:LatitudeBand_EquatorialProximity a sf:LatitudeBand ;
+    rdfs:label "Within five degrees of equator (geometric criterion)" .
+
+sf:MeteorologicalVariable a owl:Class ;
+    rdfs:comment "Observable meteorological quantity." ;
+    rdfs:subClassOf sosa:ObservableProperty .
+
+sf:ERA5GridPoint a owl:Class ;
+    rdfs:comment "ERA5 returned grid coordinates for a site." ;
+    rdfs:subClassOf geo:Feature,
+        sosa:FeatureOfInterest .
+
+sf:Location a owl:Class ;
+    rdfs:comment "Geographic study site; metadata coordinates are ERA5 grid-point coordinates, not city centroids." ;
+    rdfs:subClassOf geo:Feature,
+        sosa:FeatureOfInterest .
+

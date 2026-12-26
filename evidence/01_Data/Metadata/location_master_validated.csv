@@ -1,0 +1,25 @@
+location_id,city,region,latitude_requested,longitude_requested,latitude_returned,longitude_returned,grid_provenance,duplicate_grid
+LOC001,Banda Aceh,Sumatra,5.55,95.32,5.5,95.25,download_manifest,False
+LOC002,Medan,Sumatra,3.59,98.67,3.5,98.75,download_manifest,False
+LOC003,Padang,Sumatra,-0.95,100.35,-1.0,100.25,download_manifest,False
+LOC004,Palembang,Sumatra,-2.92,104.75,-3.0,104.75,download_manifest,False
+LOC005,Bandar Lampung,Sumatra,-5.43,105.26,-5.5,105.25,download_manifest,False
+LOC006,Jakarta,Java,-6.18,106.83,-6.25,106.75,download_manifest,False
+LOC007,Bandung,Java,-6.92,107.61,-7.0,107.5,download_manifest,False
+LOC008,Semarang,Java,-6.99,110.42,-7.0,110.5,download_manifest,False
+LOC009,Surabaya,Java,-7.25,112.75,-7.25,112.75,download_manifest,False
+LOC010,Denpasar,Bali_Nusa_Tenggara,-8.65,115.22,-8.5,115.25,download_manifest,False
+LOC011,Mataram,Bali_Nusa_Tenggara,-8.58,116.14,-8.5,116.25,download_manifest,False
+LOC012,Kupang,Bali_Nusa_Tenggara,-10.17,123.58,-10.25,123.5,download_manifest,False
+LOC013,Pontianak,Kalimantan,-0.03,109.33,0.0,109.25,download_manifest,False
+LOC014,Palangka Raya,Kalimantan,-2.2,113.91,-2.25,114.0,download_manifest,False
+LOC015,Banjarmasin,Kalimantan,-3.32,114.59,-3.25,114.5,download_manifest,False
+LOC016,Balikpapan,Kalimantan,-1.27,116.83,-1.25,116.75,manual_retry_reported_api_grid,False
+LOC017,Makassar,Sulawesi,-5.15,119.43,-5.25,119.5,download_manifest,False
+LOC018,Palu,Sulawesi,-0.9,119.87,-1.0,119.75,download_manifest,False
+LOC019,Manado,Sulawesi,1.48,124.84,1.5,125.0,download_manifest,False
+LOC020,Kendari,Sulawesi,-3.96,122.55,-4.0,122.5,download_manifest,False
+LOC021,Ambon,Maluku,-3.7,128.16,-3.75,128.25,download_manifest,False
+LOC022,Jayapura,Papua,-2.65,140.77,-2.75,140.75,download_manifest,False
+LOC023,Wamena,Papua,-4.1,138.95,-4.0,139.0,download_manifest,False
+LOC024,Merauke,Papua,-8.49,140.4,-8.5,140.5,download_manifest,False

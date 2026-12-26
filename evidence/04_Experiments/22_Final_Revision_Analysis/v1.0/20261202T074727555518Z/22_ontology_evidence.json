@@ -1,0 +1,20 @@
+{
+  "canonical_assertions": {
+    "climatology": 74,
+    "koppen": 142,
+    "spatial": 47,
+    "typed_hybrid_combined": 177
+  },
+  "canonical_owl2dl_profile": "FAIL",
+  "canonical_shacl_conforms": true,
+  "derived_consistency": "CONSISTENT",
+  "derived_owl2dl_profile": "PASS",
+  "derived_reasoner_reexecuted": false,
+  "historical_mapping_rows": 21888,
+  "mapping_cutoff_verified": true,
+  "query_parity": 12,
+  "roundtrip_both": 25,
+  "scope": "RDF/SHACL validation and representation-level roundtrip; not regeneration of climate descriptors from raw weather or a predictive ontology ablation",
+  "temporal_directed_assertions": 12676,
+  "temporal_snapshots": 25
+}

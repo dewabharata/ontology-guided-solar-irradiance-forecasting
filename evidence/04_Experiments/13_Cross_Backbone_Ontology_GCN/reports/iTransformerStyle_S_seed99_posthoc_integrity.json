@@ -1,0 +1,10 @@
+{
+  "arm": "iTransformerStyle_S",
+  "seed": 99,
+  "rows": 4416,
+  "checkpoint_sha256": "0c54a2bd46a3f0b59e699d7dbb2a5cad5426a648146592fd51a3afc1ec093382",
+  "prediction_sha256": "4b867073b98f60e1de1c3bf17bd84fae665133dc0dda05aec407235bd385ecaf",
+  "freeze_sha256": "fcd68c9bfdda2a2772c01684099c853719310be35f4c4cc04f264a8a20f400b9",
+  "posthoc_exploratory": true,
+  "evaluated_utc": "2026-10-14T09:45:07.500715+00:00"
+}

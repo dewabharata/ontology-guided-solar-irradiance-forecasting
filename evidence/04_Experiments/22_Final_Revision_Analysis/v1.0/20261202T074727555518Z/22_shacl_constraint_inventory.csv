@@ -1,0 +1,30 @@
+scope,node_shape,property_path,constraints
+canonical_static,https://example.org/indonesia-solar-forecast-08d#GraphEdgeShape,https://example.org/indonesia-solar-forecast-08d#edgeWeight,datatype; maxCount; maxInclusive; minCount; minExclusive
+canonical_static,https://example.org/indonesia-solar-forecast-08d#GraphEdgeShape,https://example.org/indonesia-solar-forecast-08d#sourceLocation,disjoint; maxCount; minCount; nodeKind
+canonical_static,https://example.org/indonesia-solar-forecast-08d#GraphEdgeShape,https://example.org/indonesia-solar-forecast-08d#hasSpatialProxy,datatype; maxCount; minCount
+canonical_static,https://example.org/indonesia-solar-forecast-08d#GraphEdgeShape,https://example.org/indonesia-solar-forecast-08d#evidenceSource,datatype; maxCount; minCount
+canonical_static,https://example.org/indonesia-solar-forecast-08d#GraphEdgeShape,https://example.org/indonesia-solar-forecast-08d#relationType,datatype; in; maxCount; minCount
+canonical_static,https://example.org/indonesia-solar-forecast-08d#GraphEdgeShape,https://example.org/indonesia-solar-forecast-08d#graphProtocol,datatype; maxCount; minCount
+canonical_static,https://example.org/indonesia-solar-forecast-08d#GraphEdgeShape,https://example.org/indonesia-solar-forecast-08d#targetLocation,maxCount; minCount; nodeKind
+canonical_static,https://example.org/indonesia-solar-forecast-ontology#LocationShape_07,https://example.org/indonesia-solar-forecast-external#koppenGeigerClass,datatype; maxCount; minCount
+canonical_static,https://example.org/indonesia-solar-forecast-ontology#LocationShape_07,https://example.org/indonesia-solar-forecast-ontology#locationID,datatype; maxCount; minCount
+canonical_static,https://example.org/indonesia-solar-forecast-ontology#LocationShape_07,https://example.org/indonesia-solar-forecast-ontology#hasGridPoint,maxCount; minCount
+canonical_static,https://example.org/indonesia-solar-forecast-ontology#LocationShape_07,https://example.org/indonesia-solar-forecast-external#koppenSamplingMethod,datatype; maxCount; minCount
+canonical_static,https://example.org/indonesia-solar-forecast-ontology#LocationShape_07,https://example.org/indonesia-solar-forecast-external#koppenEvidenceStatus,datatype; maxCount; minCount
+temporal_snapshot,https://example.org/indonesia-solar-forecast-08d#TimeCausalEdgeShape,https://example.org/indonesia-solar-forecast-08d#sourceLocation,disjoint; in; maxCount; minCount; nodeKind
+temporal_snapshot,https://example.org/indonesia-solar-forecast-08d#TimeCausalEdgeShape,https://example.org/indonesia-solar-forecast-08d#relationType,in; maxCount; minCount
+temporal_snapshot,https://example.org/indonesia-solar-forecast-08d#TimeCausalEdgeShape,https://example.org/indonesia-solar-forecast-08d#edgeWeight,datatype; maxCount; maxInclusive; minCount; minExclusive
+temporal_snapshot,https://example.org/indonesia-solar-forecast-08d#TimeCausalEdgeShape,https://example.org/indonesia-solar-forecast-08d#targetLocation,in; maxCount; minCount; nodeKind
+temporal_snapshot,https://example.org/indonesia-solar-forecast-08d#TimeCausalEdgeShape,https://example.org/indonesia-solar-forecast-08d#graphSnapshot,class; maxCount; minCount; nodeKind
+temporal_snapshot,https://example.org/indonesia-solar-forecast-08d#TimeCausalEdgeShape,https://example.org/indonesia-solar-forecast-08d#edgeTypeId,datatype; maxCount; maxInclusive; minCount; minInclusive
+temporal_snapshot,https://example.org/indonesia-solar-forecast-08d#TimeCausalEdgeShape,https://example.org/indonesia-solar-forecast-08d#evidenceSource,datatype; maxCount; minCount
+temporal_snapshot,https://example.org/indonesia-solar-forecast-08d#TimeCausalLocationShape,https://example.org/indonesia-solar-forecast-ontology#locationID,datatype; maxCount; minCount
+temporal_snapshot,https://example.org/indonesia-solar-forecast-08d#TimeCausalSnapshotShape,https://example.org/indonesia-solar-forecast-08d#nodeCount,datatype; hasValue; maxCount; minCount
+temporal_snapshot,https://example.org/indonesia-solar-forecast-08d#TimeCausalSnapshotShape,https://example.org/indonesia-solar-forecast-08d#sourceArtifact,datatype; maxCount; minCount
+temporal_snapshot,https://example.org/indonesia-solar-forecast-08d#TimeCausalSnapshotShape,https://example.org/indonesia-solar-forecast-08d#constructionProtocol,datatype; maxCount; minCount
+temporal_snapshot,https://example.org/indonesia-solar-forecast-08d#TimeCausalSnapshotShape,https://example.org/indonesia-solar-forecast-08d#relationCount,datatype; hasValue; maxCount; minCount
+temporal_snapshot,https://example.org/indonesia-solar-forecast-08d#TimeCausalSnapshotShape,https://example.org/indonesia-solar-forecast-08d#climateStatus,in; maxCount; minCount
+temporal_snapshot,https://example.org/indonesia-solar-forecast-08d#TimeCausalSnapshotShape,https://example.org/indonesia-solar-forecast-08d#monthStart,datatype; maxCount; minCount
+temporal_snapshot,https://example.org/indonesia-solar-forecast-08d#TimeCausalSnapshotShape,https://example.org/indonesia-solar-forecast-08d#snapshotIndex,datatype; maxCount; maxInclusive; minCount; minInclusive
+temporal_snapshot,https://example.org/indonesia-solar-forecast-08d#TimeCausalSnapshotShape,https://example.org/indonesia-solar-forecast-08d#maxDataDate,datatype; lessThanOrEquals; maxCount
+temporal_snapshot,https://example.org/indonesia-solar-forecast-08d#TimeCausalSnapshotShape,https://example.org/indonesia-solar-forecast-08d#cutoffDate,datatype; lessThan; maxCount; minCount

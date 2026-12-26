@@ -1,0 +1,4 @@
+method,fault_cases,detected,missed,clean_cases,clean_accepted
+shacl_accept,42,30,12,3,3
+rdf_full_accept,42,42,0,3,3
+tabular_full_accept,42,42,0,3,3

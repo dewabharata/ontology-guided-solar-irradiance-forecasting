@@ -1,0 +1,11 @@
+{
+  "completed_runs": 80,
+  "evaluation": "EXPLORATORY_VALIDATION_ONLY",
+  "expected_runs": 80,
+  "primary_contrast": "B3-B2",
+  "protocol_sha256": "a5e8a5f97bbb11aa8983426fea4c9d6e69ef0df697f5e07e0e7d5023fe83f4c4",
+  "run_id": "20261130T092401157218Z",
+  "status": "COMPLETE",
+  "test_evaluated": false,
+  "version": "v1.0"
+}

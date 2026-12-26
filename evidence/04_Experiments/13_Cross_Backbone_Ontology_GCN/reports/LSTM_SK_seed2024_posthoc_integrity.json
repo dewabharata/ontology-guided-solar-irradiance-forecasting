@@ -1,0 +1,10 @@
+{
+  "arm": "LSTM_SK",
+  "seed": 2024,
+  "rows": 4416,
+  "checkpoint_sha256": "0a452571e4b81f6a800841f1068a74602506cdf4fbabd70bea8d254fa6d9cca8",
+  "prediction_sha256": "6464136bc033f248572b75d013cc9375e20aab0fb779a946ce4b07a738d508c3",
+  "freeze_sha256": "fcd68c9bfdda2a2772c01684099c853719310be35f4c4cc04f264a8a20f400b9",
+  "posthoc_exploratory": true,
+  "evaluated_utc": "2026-10-14T09:45:02.745273+00:00"
+}

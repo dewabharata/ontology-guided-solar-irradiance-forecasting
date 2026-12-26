@@ -1,0 +1,19 @@
+{
+  "location_count": 24,
+  "coarse_exact_count": 22,
+  "fine_exact_count": 0,
+  "nearest_pixel_proxy_count": 2,
+  "unresolved_count": 0,
+  "max_allowed_displacement_km": 15.0,
+  "largest_actual_displacement_km": 9.7499,
+  "source_zip": "/content/drive/MyDrive/Colab Notebooks/Solar_Irradiance_Ontology_Forecasting/02_Ontology/v0.4/external_classification/rasters/Beck_KG_V1.zip",
+  "source_rasters": [
+    "Beck_KG_V1_present_0p083.tif",
+    "Beck_KG_V1_present_0p0083.tif"
+  ],
+  "class_map_verified_against_original_legend": true,
+  "output_csv": "koppen_classification_24locations_v4.csv",
+  "output_ontology": "indonesia_solar_domain_ontology_v04_external_classified_v4.ttl",
+  "bmkg_gis_available": false,
+  "note": "Nearest valid raster pixel is a spatial proxy, not an exact-location climate assertion."
+}

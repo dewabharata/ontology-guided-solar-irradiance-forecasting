@@ -1,0 +1,15 @@
+{
+  "rdf_parse_success": true,
+  "triples": 3445,
+  "locations": 24,
+  "elevation_verified_count": 23,
+  "elevation_missing_locations": [
+    "LOC016"
+  ],
+  "rainfall_spectral_profiles": 24,
+  "koppen_raster_classes_verified": 0,
+  "bmkg_zom_pixel_classes_verified": 0,
+  "shacl_executed": false,
+  "owl_reasoner_executed": false,
+  "rainfall_proxy_method": "DFT harmonics k=1 and k=2 of monthly precipitation totals averaged from 2022-2023 training period"
+}

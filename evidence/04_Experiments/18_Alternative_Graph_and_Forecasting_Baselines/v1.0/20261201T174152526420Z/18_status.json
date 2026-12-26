@@ -1,0 +1,12 @@
+{
+  "completed_new_runs": 50,
+  "deterministic_baselines": 2,
+  "evaluation": "EXPLORATORY_VALIDATION_ONLY",
+  "expected_new_runs": 50,
+  "protocol_sha256": "535b5bab28d8b5f16336b50d9b7644a2709d2522462d0e419bd9a81c220d036f",
+  "reused_reference_runs": 40,
+  "run_id": "20261201T174152526420Z",
+  "status": "COMPLETE",
+  "test_evaluated": false,
+  "version": "v1.0"
+}

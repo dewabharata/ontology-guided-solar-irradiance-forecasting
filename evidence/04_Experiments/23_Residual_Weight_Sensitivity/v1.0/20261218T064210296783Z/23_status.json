@@ -1,0 +1,18 @@
+{
+  "artifact_manifest_sha256": "dafc5b199bacde814a19271ff5b131b1fa668c67021649e332dc7b304638ea21",
+  "bootstrap_replicates": 2000,
+  "bootstrap_rows": 32,
+  "completed_new_runs": 30,
+  "conducted_after_locked_holdout": true,
+  "evaluation": "POST_HOLDOUT_EXPLORATORY_VALIDATION_ONLY",
+  "expected_new_runs": 30,
+  "freeze_sha256": "4efd0b86af7d01c6f66f9e2460c780b233c414054276d7b1df480062622e555e",
+  "holdout_2025_accessed": false,
+  "model_selection_performed": false,
+  "n_validation_site_days_per_run": 4368,
+  "protocol_sha256": "f817127da9c2b2cb8138fd1777a1cfec92fc0b8d786a808b7459bbe7f07e2b81",
+  "run_id": "20261218T064210296783Z",
+  "status": "COMPLETE",
+  "test_evaluated": false,
+  "version": "v1.0"
+}

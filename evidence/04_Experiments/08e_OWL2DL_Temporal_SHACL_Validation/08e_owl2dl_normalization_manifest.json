@@ -1,0 +1,1172 @@
+{
+  "canonical_source_file": "/content/drive/MyDrive/Colab Notebooks/Solar_Irradiance_Ontology_Forecasting/04_Experiments/08d_Ontology_Semantic_Temporal_Validation/ontology_refined_graph_08d.ttl",
+  "canonical_source_sha256": "deb8c752c39b1da07ea303caf261ee5cb22df5b5113b2ad3521f752d999dd19d",
+  "derived_reasoner_view_file": "/content/drive/MyDrive/Colab Notebooks/Solar_Irradiance_Ontology_Forecasting/04_Experiments/08e_OWL2DL_Temporal_SHACL_Validation/08e_owl2dl_reasoner_view.ttl",
+  "derived_reasoner_view_sha256": "571d8e6f0b68e578cf07fbe10be384661cf0bd0f1011ed6e0579a398388a2d17",
+  "original_triples": 7172,
+  "derived_triples": 7184,
+  "added_entity_declarations": [
+    {
+      "term": "http://www.w3.org/ns/prov#wasDerivedFrom",
+      "type": "http://www.w3.org/2002/07/owl#ObjectProperty",
+      "reason": "PROV relation with IRI objects"
+    },
+    {
+      "term": "http://www.opengis.net/ont/geosparql#hasGeometry",
+      "type": "http://www.w3.org/2002/07/owl#ObjectProperty",
+      "reason": "GeoSPARQL feature-to-geometry object relation"
+    },
+    {
+      "term": "http://www.opengis.net/ont/geosparql#asWKT",
+      "type": "http://www.w3.org/2002/07/owl#DatatypeProperty",
+      "reason": "GeoSPARQL geometry WKT literal relation"
+    },
+    {
+      "term": "https://example.org/indonesia-solar-forecast-ontology#monthNumber",
+      "type": "http://www.w3.org/2002/07/owl#DatatypeProperty",
+      "reason": "integer-valued climatology month"
+    },
+    {
+      "term": "http://purl.org/dc/terms/source",
+      "type": "http://www.w3.org/2002/07/owl#AnnotationProperty",
+      "reason": "provenance annotations have IRI and literal values"
+    },
+    {
+      "term": "http://purl.org/dc/terms/title",
+      "type": "http://www.w3.org/2002/07/owl#AnnotationProperty",
+      "reason": "descriptive metadata"
+    },
+    {
+      "term": "http://www.w3.org/ns/sosa/FeatureOfInterest",
+      "type": "http://www.w3.org/2002/07/owl#Class",
+      "reason": "external SOSA class"
+    },
+    {
+      "term": "http://www.opengis.net/ont/geosparql#Feature",
+      "type": "http://www.w3.org/2002/07/owl#Class",
+      "reason": "external GeoSPARQL class"
+    },
+    {
+      "term": "http://www.opengis.net/ont/geosparql#Geometry",
+      "type": "http://www.w3.org/2002/07/owl#Class",
+      "reason": "external GeoSPARQL class"
+    },
+    {
+      "term": "http://www.w3.org/ns/sosa/ObservableProperty",
+      "type": "http://www.w3.org/2002/07/owl#Class",
+      "reason": "v3 missing SOSA ObservableProperty declaration"
+    },
+    {
+      "term": "http://www.w3.org/ns/sosa/Observation",
+      "type": "http://www.w3.org/2002/07/owl#Class",
+      "reason": "v3 missing SOSA Observation declaration"
+    },
+    {
+      "term": "http://www.w3.org/ns/prov#Entity",
+      "type": "http://www.w3.org/2002/07/owl#Class",
+      "reason": "v3 missing PROV Entity declaration"
+    }
+  ],
+  "datatype_rewrite_counts": {
+    "http://www.w3.org/2001/XMLSchema#date -> http://www.w3.org/2001/XMLSchema#dateTime": 48,
+    "http://www.opengis.net/ont/geosparql#wktLiteral -> http://www.w3.org/2001/XMLSchema#string": 72
+  },
+  "datatype_rewrites": [
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC009_TrainingClimatology_2022_2023",
+      "predicate": "https://example.org/indonesia-solar-forecast-ontology#trainingStartDate",
+      "before_datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "before_lexical": "2022-01-01",
+      "after_lexical": "2022-01-01T00:00:00",
+      "reason": "xsd:date is not a built-in OWL 2 DL datatype; midnight xsd:dateTime encoding"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC006_TrainingClimatology_2022_2023",
+      "predicate": "https://example.org/indonesia-solar-forecast-ontology#trainingStartDate",
+      "before_datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "before_lexical": "2022-01-01",
+      "after_lexical": "2022-01-01T00:00:00",
+      "reason": "xsd:date is not a built-in OWL 2 DL datatype; midnight xsd:dateTime encoding"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC017_TrainingClimatology_2022_2023",
+      "predicate": "https://example.org/indonesia-solar-forecast-ontology#trainingEndDate",
+      "before_datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "before_lexical": "2023-12-31",
+      "after_lexical": "2023-12-31T00:00:00",
+      "reason": "xsd:date is not a built-in OWL 2 DL datatype; midnight xsd:dateTime encoding"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC009_ERA5Grid",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (112.75 -7.25)",
+      "after_lexical": "POINT (112.75 -7.25)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC018_TrainingClimatology_2022_2023",
+      "predicate": "https://example.org/indonesia-solar-forecast-ontology#trainingEndDate",
+      "before_datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "before_lexical": "2023-12-31",
+      "after_lexical": "2023-12-31T00:00:00",
+      "reason": "xsd:date is not a built-in OWL 2 DL datatype; midnight xsd:dateTime encoding"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC016_TrainingClimatology_2022_2023",
+      "predicate": "https://example.org/indonesia-solar-forecast-ontology#trainingStartDate",
+      "before_datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "before_lexical": "2022-01-01",
+      "after_lexical": "2022-01-01T00:00:00",
+      "reason": "xsd:date is not a built-in OWL 2 DL datatype; midnight xsd:dateTime encoding"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC007_TrainingClimatology_2022_2023",
+      "predicate": "https://example.org/indonesia-solar-forecast-ontology#trainingEndDate",
+      "before_datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "before_lexical": "2023-12-31",
+      "after_lexical": "2023-12-31T00:00:00",
+      "reason": "xsd:date is not a built-in OWL 2 DL datatype; midnight xsd:dateTime encoding"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC022_RequestedGeometry",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (140.770000 -2.650000)",
+      "after_lexical": "POINT (140.770000 -2.650000)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC010_RequestedGeometry",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (115.220000 -8.650000)",
+      "after_lexical": "POINT (115.220000 -8.650000)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC004_GridGeometry",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (104.750000 -3.000000)",
+      "after_lexical": "POINT (104.750000 -3.000000)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC005_TrainingClimatology_2022_2023",
+      "predicate": "https://example.org/indonesia-solar-forecast-ontology#trainingEndDate",
+      "before_datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "before_lexical": "2023-12-31",
+      "after_lexical": "2023-12-31T00:00:00",
+      "reason": "xsd:date is not a built-in OWL 2 DL datatype; midnight xsd:dateTime encoding"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC021_ERA5Grid",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (128.25 -3.75)",
+      "after_lexical": "POINT (128.25 -3.75)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC014_TrainingClimatology_2022_2023",
+      "predicate": "https://example.org/indonesia-solar-forecast-ontology#trainingEndDate",
+      "before_datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "before_lexical": "2023-12-31",
+      "after_lexical": "2023-12-31T00:00:00",
+      "reason": "xsd:date is not a built-in OWL 2 DL datatype; midnight xsd:dateTime encoding"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC007_GridGeometry",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (107.500000 -7.000000)",
+      "after_lexical": "POINT (107.500000 -7.000000)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC023_TrainingClimatology_2022_2023",
+      "predicate": "https://example.org/indonesia-solar-forecast-ontology#trainingStartDate",
+      "before_datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "before_lexical": "2022-01-01",
+      "after_lexical": "2022-01-01T00:00:00",
+      "reason": "xsd:date is not a built-in OWL 2 DL datatype; midnight xsd:dateTime encoding"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC007_ERA5Grid",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (107.5 -7.0)",
+      "after_lexical": "POINT (107.5 -7.0)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC013_ERA5Grid",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (109.25 0.0)",
+      "after_lexical": "POINT (109.25 0.0)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC002_GridGeometry",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (98.750000 3.500000)",
+      "after_lexical": "POINT (98.750000 3.500000)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC011_TrainingClimatology_2022_2023",
+      "predicate": "https://example.org/indonesia-solar-forecast-ontology#trainingEndDate",
+      "before_datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "before_lexical": "2023-12-31",
+      "after_lexical": "2023-12-31T00:00:00",
+      "reason": "xsd:date is not a built-in OWL 2 DL datatype; midnight xsd:dateTime encoding"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC012_GridGeometry",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (123.500000 -10.250000)",
+      "after_lexical": "POINT (123.500000 -10.250000)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC022_ERA5Grid",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (140.75 -2.75)",
+      "after_lexical": "POINT (140.75 -2.75)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC020_TrainingClimatology_2022_2023",
+      "predicate": "https://example.org/indonesia-solar-forecast-ontology#trainingEndDate",
+      "before_datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "before_lexical": "2023-12-31",
+      "after_lexical": "2023-12-31T00:00:00",
+      "reason": "xsd:date is not a built-in OWL 2 DL datatype; midnight xsd:dateTime encoding"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC008_TrainingClimatology_2022_2023",
+      "predicate": "https://example.org/indonesia-solar-forecast-ontology#trainingStartDate",
+      "before_datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "before_lexical": "2022-01-01",
+      "after_lexical": "2022-01-01T00:00:00",
+      "reason": "xsd:date is not a built-in OWL 2 DL datatype; midnight xsd:dateTime encoding"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC016_ERA5Grid",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (116.75 -1.25)",
+      "after_lexical": "POINT (116.75 -1.25)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC003_TrainingClimatology_2022_2023",
+      "predicate": "https://example.org/indonesia-solar-forecast-ontology#trainingEndDate",
+      "before_datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "before_lexical": "2023-12-31",
+      "after_lexical": "2023-12-31T00:00:00",
+      "reason": "xsd:date is not a built-in OWL 2 DL datatype; midnight xsd:dateTime encoding"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC001_ERA5Grid",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (95.25 5.5)",
+      "after_lexical": "POINT (95.25 5.5)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC016_GridGeometry",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (116.750000 -1.250000)",
+      "after_lexical": "POINT (116.750000 -1.250000)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC001_TrainingClimatology_2022_2023",
+      "predicate": "https://example.org/indonesia-solar-forecast-ontology#trainingStartDate",
+      "before_datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "before_lexical": "2022-01-01",
+      "after_lexical": "2022-01-01T00:00:00",
+      "reason": "xsd:date is not a built-in OWL 2 DL datatype; midnight xsd:dateTime encoding"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC020_RequestedGeometry",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (122.550000 -3.960000)",
+      "after_lexical": "POINT (122.550000 -3.960000)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC005_ERA5Grid",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (105.25 -5.5)",
+      "after_lexical": "POINT (105.25 -5.5)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC008_RequestedGeometry",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (110.420000 -6.990000)",
+      "after_lexical": "POINT (110.420000 -6.990000)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC021_TrainingClimatology_2022_2023",
+      "predicate": "https://example.org/indonesia-solar-forecast-ontology#trainingEndDate",
+      "before_datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "before_lexical": "2023-12-31",
+      "after_lexical": "2023-12-31T00:00:00",
+      "reason": "xsd:date is not a built-in OWL 2 DL datatype; midnight xsd:dateTime encoding"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC015_TrainingClimatology_2022_2023",
+      "predicate": "https://example.org/indonesia-solar-forecast-ontology#trainingStartDate",
+      "before_datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "before_lexical": "2022-01-01",
+      "after_lexical": "2022-01-01T00:00:00",
+      "reason": "xsd:date is not a built-in OWL 2 DL datatype; midnight xsd:dateTime encoding"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC003_RequestedGeometry",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (100.350000 -0.950000)",
+      "after_lexical": "POINT (100.350000 -0.950000)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC008_GridGeometry",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (110.500000 -7.000000)",
+      "after_lexical": "POINT (110.500000 -7.000000)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC019_TrainingClimatology_2022_2023",
+      "predicate": "https://example.org/indonesia-solar-forecast-ontology#trainingStartDate",
+      "before_datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "before_lexical": "2022-01-01",
+      "after_lexical": "2022-01-01T00:00:00",
+      "reason": "xsd:date is not a built-in OWL 2 DL datatype; midnight xsd:dateTime encoding"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC015_GridGeometry",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (114.500000 -3.250000)",
+      "after_lexical": "POINT (114.500000 -3.250000)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC012_TrainingClimatology_2022_2023",
+      "predicate": "https://example.org/indonesia-solar-forecast-ontology#trainingStartDate",
+      "before_datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "before_lexical": "2022-01-01",
+      "after_lexical": "2022-01-01T00:00:00",
+      "reason": "xsd:date is not a built-in OWL 2 DL datatype; midnight xsd:dateTime encoding"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC005_RequestedGeometry",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (105.260000 -5.430000)",
+      "after_lexical": "POINT (105.260000 -5.430000)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC009_RequestedGeometry",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (112.750000 -7.250000)",
+      "after_lexical": "POINT (112.750000 -7.250000)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC004_TrainingClimatology_2022_2023",
+      "predicate": "https://example.org/indonesia-solar-forecast-ontology#trainingEndDate",
+      "before_datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "before_lexical": "2023-12-31",
+      "after_lexical": "2023-12-31T00:00:00",
+      "reason": "xsd:date is not a built-in OWL 2 DL datatype; midnight xsd:dateTime encoding"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC022_TrainingClimatology_2022_2023",
+      "predicate": "https://example.org/indonesia-solar-forecast-ontology#trainingStartDate",
+      "before_datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "before_lexical": "2022-01-01",
+      "after_lexical": "2022-01-01T00:00:00",
+      "reason": "xsd:date is not a built-in OWL 2 DL datatype; midnight xsd:dateTime encoding"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC001_GridGeometry",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (95.250000 5.500000)",
+      "after_lexical": "POINT (95.250000 5.500000)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC004_RequestedGeometry",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (104.750000 -2.920000)",
+      "after_lexical": "POINT (104.750000 -2.920000)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC018_ERA5Grid",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (119.75 -1.0)",
+      "after_lexical": "POINT (119.75 -1.0)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC002_TrainingClimatology_2022_2023",
+      "predicate": "https://example.org/indonesia-solar-forecast-ontology#trainingEndDate",
+      "before_datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "before_lexical": "2023-12-31",
+      "after_lexical": "2023-12-31T00:00:00",
+      "reason": "xsd:date is not a built-in OWL 2 DL datatype; midnight xsd:dateTime encoding"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC014_ERA5Grid",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (114.0 -2.25)",
+      "after_lexical": "POINT (114.0 -2.25)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC021_RequestedGeometry",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (128.160000 -3.700000)",
+      "after_lexical": "POINT (128.160000 -3.700000)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC010_GridGeometry",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (115.250000 -8.500000)",
+      "after_lexical": "POINT (115.250000 -8.500000)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC013_TrainingClimatology_2022_2023",
+      "predicate": "https://example.org/indonesia-solar-forecast-ontology#trainingEndDate",
+      "before_datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "before_lexical": "2023-12-31",
+      "after_lexical": "2023-12-31T00:00:00",
+      "reason": "xsd:date is not a built-in OWL 2 DL datatype; midnight xsd:dateTime encoding"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC024_TrainingClimatology_2022_2023",
+      "predicate": "https://example.org/indonesia-solar-forecast-ontology#trainingEndDate",
+      "before_datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "before_lexical": "2023-12-31",
+      "after_lexical": "2023-12-31T00:00:00",
+      "reason": "xsd:date is not a built-in OWL 2 DL datatype; midnight xsd:dateTime encoding"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC010_TrainingClimatology_2022_2023",
+      "predicate": "https://example.org/indonesia-solar-forecast-ontology#trainingEndDate",
+      "before_datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "before_lexical": "2023-12-31",
+      "after_lexical": "2023-12-31T00:00:00",
+      "reason": "xsd:date is not a built-in OWL 2 DL datatype; midnight xsd:dateTime encoding"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC009_TrainingClimatology_2022_2023",
+      "predicate": "https://example.org/indonesia-solar-forecast-ontology#trainingEndDate",
+      "before_datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "before_lexical": "2023-12-31",
+      "after_lexical": "2023-12-31T00:00:00",
+      "reason": "xsd:date is not a built-in OWL 2 DL datatype; midnight xsd:dateTime encoding"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC016_RequestedGeometry",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (116.830000 -1.270000)",
+      "after_lexical": "POINT (116.830000 -1.270000)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC022_GridGeometry",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (140.750000 -2.750000)",
+      "after_lexical": "POINT (140.750000 -2.750000)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC001_RequestedGeometry",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (95.320000 5.550000)",
+      "after_lexical": "POINT (95.320000 5.550000)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC016_TrainingClimatology_2022_2023",
+      "predicate": "https://example.org/indonesia-solar-forecast-ontology#trainingEndDate",
+      "before_datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "before_lexical": "2023-12-31",
+      "after_lexical": "2023-12-31T00:00:00",
+      "reason": "xsd:date is not a built-in OWL 2 DL datatype; midnight xsd:dateTime encoding"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC024_GridGeometry",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (140.500000 -8.500000)",
+      "after_lexical": "POINT (140.500000 -8.500000)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC002_ERA5Grid",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (98.75 3.5)",
+      "after_lexical": "POINT (98.75 3.5)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC008_ERA5Grid",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (110.5 -7.0)",
+      "after_lexical": "POINT (110.5 -7.0)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC017_TrainingClimatology_2022_2023",
+      "predicate": "https://example.org/indonesia-solar-forecast-ontology#trainingStartDate",
+      "before_datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "before_lexical": "2022-01-01",
+      "after_lexical": "2022-01-01T00:00:00",
+      "reason": "xsd:date is not a built-in OWL 2 DL datatype; midnight xsd:dateTime encoding"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC019_RequestedGeometry",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (124.840000 1.480000)",
+      "after_lexical": "POINT (124.840000 1.480000)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC014_GridGeometry",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (114.000000 -2.250000)",
+      "after_lexical": "POINT (114.000000 -2.250000)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC003_GridGeometry",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (100.250000 -1.000000)",
+      "after_lexical": "POINT (100.250000 -1.000000)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC007_TrainingClimatology_2022_2023",
+      "predicate": "https://example.org/indonesia-solar-forecast-ontology#trainingStartDate",
+      "before_datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "before_lexical": "2022-01-01",
+      "after_lexical": "2022-01-01T00:00:00",
+      "reason": "xsd:date is not a built-in OWL 2 DL datatype; midnight xsd:dateTime encoding"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC021_GridGeometry",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (128.250000 -3.750000)",
+      "after_lexical": "POINT (128.250000 -3.750000)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC006_GridGeometry",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (106.750000 -6.250000)",
+      "after_lexical": "POINT (106.750000 -6.250000)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC018_GridGeometry",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (119.750000 -1.000000)",
+      "after_lexical": "POINT (119.750000 -1.000000)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC010_ERA5Grid",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (115.25 -8.5)",
+      "after_lexical": "POINT (115.25 -8.5)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC019_GridGeometry",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (125.000000 1.500000)",
+      "after_lexical": "POINT (125.000000 1.500000)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC014_RequestedGeometry",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (113.910000 -2.200000)",
+      "after_lexical": "POINT (113.910000 -2.200000)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC015_ERA5Grid",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (114.5 -3.25)",
+      "after_lexical": "POINT (114.5 -3.25)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC008_TrainingClimatology_2022_2023",
+      "predicate": "https://example.org/indonesia-solar-forecast-ontology#trainingEndDate",
+      "before_datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "before_lexical": "2023-12-31",
+      "after_lexical": "2023-12-31T00:00:00",
+      "reason": "xsd:date is not a built-in OWL 2 DL datatype; midnight xsd:dateTime encoding"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC006_TrainingClimatology_2022_2023",
+      "predicate": "https://example.org/indonesia-solar-forecast-ontology#trainingEndDate",
+      "before_datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "before_lexical": "2023-12-31",
+      "after_lexical": "2023-12-31T00:00:00",
+      "reason": "xsd:date is not a built-in OWL 2 DL datatype; midnight xsd:dateTime encoding"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC018_TrainingClimatology_2022_2023",
+      "predicate": "https://example.org/indonesia-solar-forecast-ontology#trainingStartDate",
+      "before_datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "before_lexical": "2022-01-01",
+      "after_lexical": "2022-01-01T00:00:00",
+      "reason": "xsd:date is not a built-in OWL 2 DL datatype; midnight xsd:dateTime encoding"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC006_ERA5Grid",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (106.75 -6.25)",
+      "after_lexical": "POINT (106.75 -6.25)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC011_GridGeometry",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (116.250000 -8.500000)",
+      "after_lexical": "POINT (116.250000 -8.500000)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC013_RequestedGeometry",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (109.330000 -0.030000)",
+      "after_lexical": "POINT (109.330000 -0.030000)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC017_GridGeometry",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (119.500000 -5.250000)",
+      "after_lexical": "POINT (119.500000 -5.250000)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC023_GridGeometry",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (139.000000 -4.000000)",
+      "after_lexical": "POINT (139.000000 -4.000000)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC003_TrainingClimatology_2022_2023",
+      "predicate": "https://example.org/indonesia-solar-forecast-ontology#trainingStartDate",
+      "before_datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "before_lexical": "2022-01-01",
+      "after_lexical": "2022-01-01T00:00:00",
+      "reason": "xsd:date is not a built-in OWL 2 DL datatype; midnight xsd:dateTime encoding"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC024_ERA5Grid",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (140.5 -8.5)",
+      "after_lexical": "POINT (140.5 -8.5)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC005_TrainingClimatology_2022_2023",
+      "predicate": "https://example.org/indonesia-solar-forecast-ontology#trainingStartDate",
+      "before_datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "before_lexical": "2022-01-01",
+      "after_lexical": "2022-01-01T00:00:00",
+      "reason": "xsd:date is not a built-in OWL 2 DL datatype; midnight xsd:dateTime encoding"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC006_RequestedGeometry",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (106.830000 -6.180000)",
+      "after_lexical": "POINT (106.830000 -6.180000)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC015_TrainingClimatology_2022_2023",
+      "predicate": "https://example.org/indonesia-solar-forecast-ontology#trainingEndDate",
+      "before_datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "before_lexical": "2023-12-31",
+      "after_lexical": "2023-12-31T00:00:00",
+      "reason": "xsd:date is not a built-in OWL 2 DL datatype; midnight xsd:dateTime encoding"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC014_TrainingClimatology_2022_2023",
+      "predicate": "https://example.org/indonesia-solar-forecast-ontology#trainingStartDate",
+      "before_datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "before_lexical": "2022-01-01",
+      "after_lexical": "2022-01-01T00:00:00",
+      "reason": "xsd:date is not a built-in OWL 2 DL datatype; midnight xsd:dateTime encoding"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC024_RequestedGeometry",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (140.400000 -8.490000)",
+      "after_lexical": "POINT (140.400000 -8.490000)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC021_TrainingClimatology_2022_2023",
+      "predicate": "https://example.org/indonesia-solar-forecast-ontology#trainingStartDate",
+      "before_datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "before_lexical": "2022-01-01",
+      "after_lexical": "2022-01-01T00:00:00",
+      "reason": "xsd:date is not a built-in OWL 2 DL datatype; midnight xsd:dateTime encoding"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC023_TrainingClimatology_2022_2023",
+      "predicate": "https://example.org/indonesia-solar-forecast-ontology#trainingEndDate",
+      "before_datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "before_lexical": "2023-12-31",
+      "after_lexical": "2023-12-31T00:00:00",
+      "reason": "xsd:date is not a built-in OWL 2 DL datatype; midnight xsd:dateTime encoding"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC020_TrainingClimatology_2022_2023",
+      "predicate": "https://example.org/indonesia-solar-forecast-ontology#trainingStartDate",
+      "before_datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "before_lexical": "2022-01-01",
+      "after_lexical": "2022-01-01T00:00:00",
+      "reason": "xsd:date is not a built-in OWL 2 DL datatype; midnight xsd:dateTime encoding"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC011_TrainingClimatology_2022_2023",
+      "predicate": "https://example.org/indonesia-solar-forecast-ontology#trainingStartDate",
+      "before_datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "before_lexical": "2022-01-01",
+      "after_lexical": "2022-01-01T00:00:00",
+      "reason": "xsd:date is not a built-in OWL 2 DL datatype; midnight xsd:dateTime encoding"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC004_ERA5Grid",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (104.75 -3.0)",
+      "after_lexical": "POINT (104.75 -3.0)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC022_TrainingClimatology_2022_2023",
+      "predicate": "https://example.org/indonesia-solar-forecast-ontology#trainingEndDate",
+      "before_datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "before_lexical": "2023-12-31",
+      "after_lexical": "2023-12-31T00:00:00",
+      "reason": "xsd:date is not a built-in OWL 2 DL datatype; midnight xsd:dateTime encoding"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC001_TrainingClimatology_2022_2023",
+      "predicate": "https://example.org/indonesia-solar-forecast-ontology#trainingEndDate",
+      "before_datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "before_lexical": "2023-12-31",
+      "after_lexical": "2023-12-31T00:00:00",
+      "reason": "xsd:date is not a built-in OWL 2 DL datatype; midnight xsd:dateTime encoding"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC020_GridGeometry",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (122.500000 -4.000000)",
+      "after_lexical": "POINT (122.500000 -4.000000)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC003_ERA5Grid",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (100.25 -1.0)",
+      "after_lexical": "POINT (100.25 -1.0)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC011_ERA5Grid",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (116.25 -8.5)",
+      "after_lexical": "POINT (116.25 -8.5)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC015_RequestedGeometry",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (114.590000 -3.320000)",
+      "after_lexical": "POINT (114.590000 -3.320000)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC019_TrainingClimatology_2022_2023",
+      "predicate": "https://example.org/indonesia-solar-forecast-ontology#trainingEndDate",
+      "before_datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "before_lexical": "2023-12-31",
+      "after_lexical": "2023-12-31T00:00:00",
+      "reason": "xsd:date is not a built-in OWL 2 DL datatype; midnight xsd:dateTime encoding"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC013_TrainingClimatology_2022_2023",
+      "predicate": "https://example.org/indonesia-solar-forecast-ontology#trainingStartDate",
+      "before_datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "before_lexical": "2022-01-01",
+      "after_lexical": "2022-01-01T00:00:00",
+      "reason": "xsd:date is not a built-in OWL 2 DL datatype; midnight xsd:dateTime encoding"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC012_TrainingClimatology_2022_2023",
+      "predicate": "https://example.org/indonesia-solar-forecast-ontology#trainingEndDate",
+      "before_datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "before_lexical": "2023-12-31",
+      "after_lexical": "2023-12-31T00:00:00",
+      "reason": "xsd:date is not a built-in OWL 2 DL datatype; midnight xsd:dateTime encoding"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC011_RequestedGeometry",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (116.140000 -8.580000)",
+      "after_lexical": "POINT (116.140000 -8.580000)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC012_ERA5Grid",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (123.5 -10.25)",
+      "after_lexical": "POINT (123.5 -10.25)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC012_RequestedGeometry",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (123.580000 -10.170000)",
+      "after_lexical": "POINT (123.580000 -10.170000)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC017_RequestedGeometry",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (119.430000 -5.150000)",
+      "after_lexical": "POINT (119.430000 -5.150000)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC013_GridGeometry",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (109.250000 0.000000)",
+      "after_lexical": "POINT (109.250000 0.000000)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC004_TrainingClimatology_2022_2023",
+      "predicate": "https://example.org/indonesia-solar-forecast-ontology#trainingStartDate",
+      "before_datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "before_lexical": "2022-01-01",
+      "after_lexical": "2022-01-01T00:00:00",
+      "reason": "xsd:date is not a built-in OWL 2 DL datatype; midnight xsd:dateTime encoding"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC009_GridGeometry",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (112.750000 -7.250000)",
+      "after_lexical": "POINT (112.750000 -7.250000)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC002_TrainingClimatology_2022_2023",
+      "predicate": "https://example.org/indonesia-solar-forecast-ontology#trainingStartDate",
+      "before_datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "before_lexical": "2022-01-01",
+      "after_lexical": "2022-01-01T00:00:00",
+      "reason": "xsd:date is not a built-in OWL 2 DL datatype; midnight xsd:dateTime encoding"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC023_ERA5Grid",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (139.0 -4.0)",
+      "after_lexical": "POINT (139.0 -4.0)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC019_ERA5Grid",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (125.0 1.5)",
+      "after_lexical": "POINT (125.0 1.5)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC005_GridGeometry",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (105.250000 -5.500000)",
+      "after_lexical": "POINT (105.250000 -5.500000)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC020_ERA5Grid",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (122.5 -4.0)",
+      "after_lexical": "POINT (122.5 -4.0)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC024_TrainingClimatology_2022_2023",
+      "predicate": "https://example.org/indonesia-solar-forecast-ontology#trainingStartDate",
+      "before_datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "before_lexical": "2022-01-01",
+      "after_lexical": "2022-01-01T00:00:00",
+      "reason": "xsd:date is not a built-in OWL 2 DL datatype; midnight xsd:dateTime encoding"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC018_RequestedGeometry",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (119.870000 -0.900000)",
+      "after_lexical": "POINT (119.870000 -0.900000)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC023_RequestedGeometry",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (138.950000 -4.100000)",
+      "after_lexical": "POINT (138.950000 -4.100000)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC007_RequestedGeometry",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (107.610000 -6.920000)",
+      "after_lexical": "POINT (107.610000 -6.920000)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC002_RequestedGeometry",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (98.670000 3.590000)",
+      "after_lexical": "POINT (98.670000 3.590000)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC017_ERA5Grid",
+      "predicate": "http://www.opengis.net/ont/geosparql#asWKT",
+      "before_datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "before_lexical": "POINT (119.5 -5.25)",
+      "after_lexical": "POINT (119.5 -5.25)",
+      "reason": "geo:wktLiteral GeoSPARQL datatype is not supported by all OWL2 DL reasoners; string-only logical view"
+    },
+    {
+      "subject": "https://example.org/indonesia-solar-forecast-ontology#LOC010_TrainingClimatology_2022_2023",
+      "predicate": "https://example.org/indonesia-solar-forecast-ontology#trainingStartDate",
+      "before_datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "after_datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "before_lexical": "2022-01-01",
+      "after_lexical": "2022-01-01T00:00:00",
+      "reason": "xsd:date is not a built-in OWL 2 DL datatype; midnight xsd:dateTime encoding"
+    }
+  ],
+  "original_rdf_immutable": true,
+  "reasoning_scope": "Derived OWL2-DL-oriented logical view; excludes original geo:wktLiteral datatype semantics and maps dates to xsd:dateTime",
+  "shacl_scope": "Canonical 08d RDF and temporal snapshot RDF; not the derived OWL reasoner view",
+  "semantic_equivalence_to_original": "NOT_CLAIMED",
+  "undeclared_predicates_requiring_review": [],
+  "profile_repair_v4": {
+    "prior_derived_profile_violation_count": 4,
+    "prior_derived_profile_violation_type": "UseOfUndeclaredClass",
+    "prior_missing_class_iris": [
+      "http://www.w3.org/ns/sosa/ObservableProperty",
+      "http://www.w3.org/ns/sosa/Observation",
+      "http://www.w3.org/ns/prov#Entity"
+    ],
+    "repair_scope": "Three explicit owl:Class declarations, derived view only; no new semantic subclass axioms",
+    "owlapi_profile_outcome": "MUST_BE_CHECKED_BY_OWLAPI"
+  }
+}

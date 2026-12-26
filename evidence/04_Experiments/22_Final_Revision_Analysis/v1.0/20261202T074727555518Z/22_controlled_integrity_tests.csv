@@ -1,0 +1,46 @@
+snapshot_index,scenario,expected_accept,shacl_accept,rdf_procedural_accept,rdf_full_accept,tabular_full_accept,shacl_violation_count,rdf_procedural_reason,tabular_reason,shacl_seconds,rdf_procedural_seconds,tabular_seconds
+0,clean,True,True,True,True,True,0,,,0.5636891240000068,0.03329908399996384,0.00218706700002258
+0,missing_provenance,False,False,False,False,False,1,Cardinality https://example.org/indonesia-solar-forecast-08d#evidenceSource,,0.5173098220000156,0.02287803299998359,6.947800000034476e-05
+0,weight_above_one,False,False,False,False,False,1,,,0.5043331300000773,0.02983177999999498,2.3918000010780816e-05
+0,zero_weight,False,False,False,False,False,1,,,0.5298829480000222,0.028523239000037393,1.916299993354187e-05
+0,self_edge,False,False,False,False,False,1,,,0.514979851000021,0.027711319999980333,1.714399991215032e-05
+0,unknown_endpoint,False,False,False,False,False,1,,,0.5317799130000367,0.03355175499996221,4.473999990750599e-05
+0,invalid_relation,False,False,False,False,False,1,,,0.5100502349999942,0.029259270000011384,2.284300001065276e-05
+0,relation_id_mismatch,False,True,False,False,False,0,,,0.534325760999991,0.028545259999987138,2.081399998132838e-05
+0,cutoff_after_month,False,False,False,False,False,1,,,0.529262061000054,0.02853598100000454,8.08100003268919e-06
+0,max_data_after_cutoff,False,False,False,False,False,1,,,0.5143093020000151,0.026902887999995073,1.058899999861751e-05
+0,wrong_node_count,False,False,False,False,False,1,,,0.7787913569999318,0.04616195799997058,6.21200001660327e-06
+0,duplicate_edge,False,True,False,False,False,0,Duplicate directed edge,Duplicate directed edge,0.8900595799999564,0.048363572999960525,0.0031752280000318933
+0,asymmetric_weight,False,True,False,False,False,0,Asymmetric graph,Asymmetric graph,0.8804133229999707,0.048393220999969344,0.0030218560000321304
+0,missing_snapshot_reference,False,False,False,False,False,1,Cardinality https://example.org/indonesia-solar-forecast-08d#graphSnapshot,,0.8472089220000498,0.05359811499999978,6.431099996007106e-05
+0,blank_provenance,False,True,False,False,False,0,,,0.8952383289999943,0.048598233000006985,4.931099999794242e-05
+3,clean,True,True,True,True,True,0,,,0.8533231620000379,0.038470005000021956,0.002163919000054193
+3,missing_provenance,False,False,False,False,False,1,Cardinality https://example.org/indonesia-solar-forecast-08d#evidenceSource,,0.7049535460000698,0.01633738300006371,4.8309000021617976e-05
+3,weight_above_one,False,False,False,False,False,1,,,0.766305230999933,0.043145836000007876,3.841099999135622e-05
+3,zero_weight,False,False,False,False,False,1,,,0.774610421000034,0.04126369899995552,2.279700004237384e-05
+3,self_edge,False,False,False,False,False,1,,,0.753929740999979,0.04069287599998006,2.3049999981594738e-05
+3,unknown_endpoint,False,False,False,False,False,1,,,0.7485207199999877,0.03726234500004466,1.9141000052513846e-05
+3,invalid_relation,False,False,False,False,False,1,,,0.7178317159999779,0.03978194999990592,2.0601000073838804e-05
+3,relation_id_mismatch,False,True,False,False,False,0,,,0.7025998270000855,0.040982153000072685,1.889899999696354e-05
+3,cutoff_after_month,False,False,False,False,False,1,,,0.7019243809999125,0.03804398800002673,9.634999969421187e-06
+3,max_data_after_cutoff,False,False,False,False,False,1,,,0.6981411169999774,0.0384978439999486,1.0023999948316487e-05
+3,wrong_node_count,False,False,False,False,False,1,,,0.7239562940000042,0.039349673999936385,4.0179999132305966e-06
+3,duplicate_edge,False,True,False,False,False,0,Duplicate directed edge,Duplicate directed edge,0.7305531969999493,0.07175875899997664,0.003952498000103333
+3,asymmetric_weight,False,True,False,False,False,0,Asymmetric graph,Asymmetric graph,1.1936949870000717,0.06705885100006981,0.003989526000054866
+3,missing_snapshot_reference,False,False,False,False,False,1,Cardinality https://example.org/indonesia-solar-forecast-08d#graphSnapshot,,1.2215840009999965,0.029723394999905395,6.23539999651257e-05
+3,blank_provenance,False,True,False,False,False,0,,,1.2073929850000695,0.06921024600001147,6.0781999991377234e-05
+24,clean,True,True,True,True,True,0,,,1.0556674359999079,0.04539991900003315,0.0024926090000008116
+24,missing_provenance,False,False,False,False,False,1,Cardinality https://example.org/indonesia-solar-forecast-08d#evidenceSource,,0.7334581139999727,0.033182787999976426,5.320599996139208e-05
+24,weight_above_one,False,False,False,False,False,1,,,0.7243499340000881,0.03985054299994317,2.6651999974092178e-05
+24,zero_weight,False,False,False,False,False,1,,,0.717766390999941,0.047499571000003016,3.437400005168456e-05
+24,self_edge,False,False,False,False,False,1,,,0.8815216859999282,0.12297010499992211,3.540199998042226e-05
+24,unknown_endpoint,False,False,False,False,False,1,,,0.9988624570000866,0.03925924999998642,2.457400000821508e-05
+24,invalid_relation,False,False,False,False,False,1,,,0.7074048550000498,0.03980760299998565,3.3277000056841644e-05
+24,relation_id_mismatch,False,True,False,False,False,0,,,0.7319061829999782,0.04269928200005779,3.863999995701306e-05
+24,cutoff_after_month,False,False,False,False,False,1,,,0.7178206679999448,0.037929673000007824,8.944000001065433e-06
+24,max_data_after_cutoff,False,False,False,False,False,1,,,0.7061909400000559,0.03799374999994143,1.0652000014488294e-05
+24,wrong_node_count,False,False,False,False,False,1,,,0.7337037719998989,0.040646641999956046,4.698999987340358e-06
+24,duplicate_edge,False,True,False,False,False,0,Duplicate directed edge,Duplicate directed edge,0.9012711069999568,0.06883871700006239,0.003961293999964255
+24,asymmetric_weight,False,True,False,False,False,0,Asymmetric graph,Asymmetric graph,1.2151926799999728,0.06766596700003902,0.00407352600007016
+24,missing_snapshot_reference,False,False,False,False,False,1,Cardinality https://example.org/indonesia-solar-forecast-08d#graphSnapshot,,1.2110177619999831,0.05460658100003002,6.030600002304709e-05
+24,blank_provenance,False,True,False,False,False,0,,,1.2030269530000623,0.06802993099995547,4.674599995269091e-05

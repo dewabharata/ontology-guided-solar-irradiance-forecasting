@@ -1,0 +1,4052 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix extclim: <https://example.org/indonesia-solar-forecast-external#> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sf: <https://example.org/indonesia-solar-forecast-ontology#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+extclim:koppenGeigerClass a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+sf:ClimateClassificationStatus a owl:Class .
+
+sf:Climate_Equatorial a sf:ClimateZone ;
+    rdfs:label "Equatorial" .
+
+sf:Climate_LocalClimateOther a sf:ClimateZone ;
+    rdfs:label "LocalClimateOther" .
+
+sf:Climate_Monsoonal a sf:ClimateZone ;
+    rdfs:label "Monsoonal" .
+
+sf:Climate_Unassigned a sf:ClimateZone ;
+    rdfs:label "Unassigned" .
+
+sf:ClimatologicalSimilarity a owl:Class ;
+    rdfs:label "Climatological similarity assertion" ;
+    rdfs:comment "Computed similarity must be time-split safe and carries method and evidence." .
+
+sf:DataExtractionProcess a owl:Class ;
+    rdfs:label "Data extraction process" ;
+    rdfs:comment "Open-Meteo/ERA5 extraction and processing provenance; avoid presenting as a physical sensor." .
+
+sf:DerivedVariableObservation a owl:Class ;
+    rdfs:label "Per-variable daily observation" ;
+    rdfs:comment "An optional per-property view of ERA5 reanalysis values; not a physical weather-station sensor." ;
+    rdfs:subClassOf sosa:Observation .
+
+sf:ExternalClimateClassification a owl:Class .
+
+sf:KnowledgeFeature a owl:Class ;
+    rdfs:label "Knowledge-derived ML feature" ;
+    rdfs:comment "Semantically motivated feature; method and temporal availability must be documented." .
+
+sf:LOC013 a geo:Feature,
+        sf:Location ;
+    rdfs:label "Pontianak" ;
+    dcterms:source <https://doi.org/10.1038/sdata.2018.214> ;
+    geo:hasGeometry sf:LOC013_RequestedGeometry ;
+    rdfs:comment "BMKG rainfall regime assertion is an illustrative city archetype; not ERA5 pixel-level climate-zone validation." ;
+    prov:wasDerivedFrom <https://open-meteo.com/en/docs/historical-weather-api> ;
+    extclim:koppenGeigerClass "Af" ;
+    sf:absoluteLatitude 0.0 ;
+    sf:annualRainfallAmplitudeMm 59.790034 ;
+    sf:belongsToRegion sf:Region_Kalimantan ;
+    sf:bmkgEvidenceStatus "PIXEL_SPECIFIC_ZOM_NOT_VALIDATED" ;
+    sf:classificationVerificationStatus "EXTERNAL_RASTER_NOT_SAMPLED" ;
+    sf:climateClassificationStatus "rainfall_archetype_bmkg_example_only" ;
+    sf:datasetRegion "Kalimantan" ;
+    sf:distanceToNearestGridKm 584.313 ;
+    sf:dominantRainfallHarmonic "ANNUAL" ;
+    sf:elevationEvidenceStatus "VERIFIED_FROM_ARCHIVED_OPENMETEO_RESPONSE" ;
+    sf:hasClimateEvidence sf:Source_BMKG_RainfallPattern ;
+    sf:hasGridPoint sf:LOC013_ERA5Grid ;
+    sf:hasLatitudeBand sf:LatitudeBand_EquatorialProximity ;
+    sf:hasRainfallPattern sf:Rainfall_Equatorial ;
+    sf:hasTrainingClimatology sf:LOC013_TrainingClimatology_2022_2023 ;
+    sf:hasTrainingRainfallSpectrum sf:LOC013_TrainingRainfallSpectrum ;
+    sf:koppenEvidenceStatus "NOT_SAMPLED_FROM_RASTER" ;
+    sf:latitudeRequested -0.03 ;
+    sf:locationID "LOC013" ;
+    sf:longitudeRequested 109.33 ;
+    sf:nearestGridLocation sf:LOC004,
+        sf:LOC014,
+        sf:LOC015 ;
+    sf:nearestNeighborCount 3 ;
+    sf:openMeteoElevationMeters 4.0 ;
+    sf:patternAssignmentBasis "BMKG illustrative city example; rainfall-pattern archetype, not pixel-level Koppen climate class" ;
+    sf:semiannualRainfallAmplitudeMm 40.524193 ;
+    sf:semiannualToAnnualRatio 0.677775 ;
+    sf:trainingDerivedRainfallPatternStatus "TRAINING_DERIVED_SPECTRAL_PROXY_NOT_BMKG_ZOM" .
+
+sf:MeanAirTemperature a sf:MeteorologicalVariable ;
+    rdfs:label "MeanAirTemperature" ;
+    rdfs:comment "daily mean 2 m temperature" ;
+    sf:datasetColumn "temperature_2m_mean" ;
+    sf:mayBeAssociatedWith sf:MeanRelativeHumidity ;
+    sf:unitText "°C" .
+
+sf:MeanWindSpeed a sf:MeteorologicalVariable ;
+    rdfs:label "MeanWindSpeed" ;
+    rdfs:comment "daily mean 10 m wind speed (unit confirm from request metadata)" ;
+    sf:datasetColumn "wind_speed_10m_mean" ;
+    sf:mayBeAssociatedWith sf:MeanCloudCover ;
+    sf:unitText "km/h" .
+
+sf:Ontology_v04 a owl:Ontology ;
+    dcterms:title "Indonesian Solar Forecasting Domain Ontology — training-only climatology descriptors v0.4" ;
+    owl:priorVersion sf:Ontology_v03 ;
+    owl:versionInfo "0.4.0" .
+
+sf:OpenMeteoElevationProfile a owl:Class .
+
+sf:PrecipitationSum a sf:MeteorologicalVariable ;
+    rdfs:label "PrecipitationSum" ;
+    rdfs:comment "daily total precipitation" ;
+    sf:datasetColumn "precipitation_sum" ;
+    sf:mayBeAssociatedWith sf:MeanCloudCover ;
+    sf:unitText "mm/day" .
+
+sf:Source_Beck_Koppen a sf:EvidenceSource ;
+    dcterms:source "https://doi.org/10.1038/sdata.2018.214" .
+
+sf:SpatialNeighborhood a owl:Class .
+
+sf:UnverifiedClimateStatus a owl:Class .
+
+sf:WeatherCondition a owl:Class ;
+    rdfs:comment "Qualitative weather condition or regime." .
+
+sf:absoluteLatitude a owl:DatatypeProperty .
+
+sf:annualRainfallAmplitudeMm a owl:DatatypeProperty .
+
+sf:annualizedPrecipitationMm a owl:DatatypeProperty .
+
+sf:belongsToRegion a owl:ObjectProperty ;
+    rdfs:domain sf:Location ;
+    rdfs:range sf:GeographicRegion .
+
+sf:bmkgEvidenceStatus a owl:DatatypeProperty .
+
+sf:classificationVerificationStatus a owl:DatatypeProperty .
+
+sf:climateClassificationStatus a owl:DatatypeProperty .
+
+sf:datasetColumn a owl:DatatypeProperty ;
+    rdfs:domain sf:MeteorologicalVariable ;
+    rdfs:range xsd:string .
+
+sf:datasetRegion a owl:DatatypeProperty ;
+    rdfs:domain sf:Location ;
+    rdfs:range xsd:string .
+
+sf:distanceToNearestGridKm a owl:DatatypeProperty ;
+    rdfs:comment "Distance to another nearest location grid, not necessarily displacement between requested and ERA5 grid points." .
+
+sf:dominantRainfallHarmonic a owl:DatatypeProperty .
+
+sf:elevationEvidenceStatus a owl:DatatypeProperty .
+
+sf:experiencesMonsoonRegime a owl:ObjectProperty ;
+    rdfs:domain sf:Location ;
+    rdfs:range sf:MonsoonRegime .
+
+sf:featureAvailabilityRule a owl:DatatypeProperty .
+
+sf:featureConstructionMethod a owl:DatatypeProperty .
+
+sf:geodesicDistanceKm a owl:DatatypeProperty .
+
+sf:gridProvenance a owl:DatatypeProperty ;
+    rdfs:domain sf:ERA5GridPoint ;
+    rdfs:range xsd:string .
+
+sf:hasClimateEvidence a owl:ObjectProperty .
+
+sf:hasClimateZone a owl:ObjectProperty ;
+    rdfs:domain sf:Location ;
+    rdfs:range sf:ClimateZone .
+
+sf:hasDerivedObservation a owl:ObjectProperty .
+
+sf:hasGridPoint a owl:ObjectProperty ;
+    rdfs:domain sf:Location ;
+    rdfs:range sf:ERA5GridPoint .
+
+sf:hasKnowledgeFeature a owl:ObjectProperty .
+
+sf:hasLatitudeBand a owl:ObjectProperty .
+
+sf:hasMeteorologicalVariable a owl:ObjectProperty ;
+    rdfs:domain sf:DailyObservationRecord ;
+    rdfs:range sf:MeteorologicalVariable .
+
+sf:hasMonthlyClimatology a owl:ObjectProperty .
+
+sf:hasRainfallPattern a owl:ObjectProperty .
+
+sf:hasSimilarityAssertion a owl:ObjectProperty .
+
+sf:hasStudyLocation a owl:ObjectProperty ;
+    rdfs:domain sf:ForecastingExperiment ;
+    rdfs:range sf:Location .
+
+sf:hasTopographicCharacteristic a owl:ObjectProperty ;
+    rdfs:domain sf:Location ;
+    rdfs:range sf:TopographicCharacteristic .
+
+sf:hasTrainingClimatology a owl:ObjectProperty .
+
+sf:hasTrainingRainfallSpectrum a owl:ObjectProperty .
+
+sf:isDuplicateGrid a owl:DatatypeProperty ;
+    rdfs:domain sf:ERA5GridPoint ;
+    rdfs:range xsd:boolean .
+
+sf:koppenEvidenceStatus a owl:DatatypeProperty .
+
+sf:latitudeGrid a owl:DatatypeProperty ;
+    rdfs:domain sf:ERA5GridPoint ;
+    rdfs:range xsd:decimal .
+
+sf:latitudeRequested a owl:DatatypeProperty ;
+    rdfs:domain sf:Location ;
+    rdfs:range xsd:decimal .
+
+sf:locationID a owl:DatatypeProperty ;
+    rdfs:domain sf:Location ;
+    rdfs:range xsd:string .
+
+sf:longitudeGrid a owl:DatatypeProperty ;
+    rdfs:domain sf:ERA5GridPoint ;
+    rdfs:range xsd:decimal .
+
+sf:longitudeRequested a owl:DatatypeProperty ;
+    rdfs:domain sf:Location ;
+    rdfs:range xsd:decimal .
+
+sf:mayBeAssociatedWith a owl:ObjectProperty ;
+    rdfs:comment "Domain-level possible association; not a measured correlation." ;
+    rdfs:domain sf:MeteorologicalVariable ;
+    rdfs:range sf:MeteorologicalVariable .
+
+sf:mayInfluence a owl:ObjectProperty ;
+    rdfs:comment "Domain-level hypothesized influence; not proven causal relation.",
+        "Domain-level qualitative possible influence; not an asserted causal magnitude, fixed sign, or time invariant effect." ;
+    rdfs:domain sf:MeteorologicalVariable ;
+    rdfs:range sf:MeteorologicalVariable .
+
+sf:meanDailyPrecipitation a owl:DatatypeProperty .
+
+sf:meanDailySolarRadiation a owl:DatatypeProperty .
+
+sf:meanDailyTemperature a owl:DatatypeProperty .
+
+sf:monthlyPrecipitationMeanMm a owl:DatatypeProperty .
+
+sf:monthlyRainfallCoefficientOfVariation a owl:DatatypeProperty .
+
+sf:monthlyRainfallPeakMonth a owl:DatatypeProperty .
+
+sf:monthlyRainfallPeakToTroughMm a owl:DatatypeProperty .
+
+sf:monthlyRainfallTroughMonth a owl:DatatypeProperty .
+
+sf:monthlySolarRadiationMean a owl:DatatypeProperty .
+
+sf:nearestGridLocation a owl:ObjectProperty ;
+    rdfs:comment "Directed 3-nearest-neighbor relation; neither climate similarity nor topological adjacency." .
+
+sf:nearestNeighborCount a owl:DatatypeProperty .
+
+sf:neighborRank a owl:DatatypeProperty .
+
+sf:observationDate a owl:DatatypeProperty .
+
+sf:openMeteoElevationMeters a owl:DatatypeProperty .
+
+sf:patternAssignmentBasis a owl:DatatypeProperty .
+
+sf:rainfallProfileMethod a owl:DatatypeProperty .
+
+sf:relationshipEvidence a owl:DatatypeProperty ;
+    rdfs:domain sf:KnowledgeAssertion ;
+    rdfs:range xsd:string .
+
+sf:semiannualRainfallAmplitudeMm a owl:DatatypeProperty .
+
+sf:semiannualToAnnualRatio a owl:DatatypeProperty .
+
+sf:sourceDatasetVersion a owl:DatatypeProperty .
+
+sf:trainingDerivedRainfallPatternStatus a owl:DatatypeProperty .
+
+sf:trainingEndDate a owl:DatatypeProperty .
+
+sf:trainingRecords a owl:DatatypeProperty .
+
+sf:trainingStartDate a owl:DatatypeProperty .
+
+sf:unitText a owl:DatatypeProperty ;
+    rdfs:domain sf:MeteorologicalVariable ;
+    rdfs:range xsd:string .
+
+sf:DailyObservationRecord a owl:Class ;
+    rdfs:comment "A dataset row grouping several daily measured or reanalysis-estimated properties; not equivalent to a single sosa:Observation.",
+        "Row-based daily multivariate weather observation." .
+
+sf:ForecastingExperiment a owl:Class ;
+    rdfs:comment "Time series forecasting experiment and data split." .
+
+sf:KnowledgeAssertion a owl:Class ;
+    rdfs:comment "A provenance-aware scientific relationship hypothesis." .
+
+sf:LOC001 a geo:Feature,
+        sf:Location ;
+    rdfs:label "Banda Aceh" ;
+    dcterms:source <https://doi.org/10.1038/sdata.2018.214> ;
+    geo:hasGeometry sf:LOC001_RequestedGeometry ;
+    prov:wasDerivedFrom <https://open-meteo.com/en/docs/historical-weather-api> ;
+    extclim:koppenGeigerClass "Af" ;
+    sf:absoluteLatitude 5.5 ;
+    sf:annualRainfallAmplitudeMm 77.133449 ;
+    sf:belongsToRegion sf:Region_Sumatra ;
+    sf:bmkgEvidenceStatus "PIXEL_SPECIFIC_ZOM_NOT_VALIDATED" ;
+    sf:classificationVerificationStatus "EXTERNAL_RASTER_NOT_SAMPLED" ;
+    sf:climateClassificationStatus "unassigned_pending_geospatial_validation" ;
+    sf:datasetRegion "Sumatra" ;
+    sf:distanceToNearestGridKm 447.183 ;
+    sf:dominantRainfallHarmonic "SEMIANNUAL" ;
+    sf:elevationEvidenceStatus "VERIFIED_FROM_ARCHIVED_OPENMETEO_RESPONSE" ;
+    sf:hasGridPoint sf:LOC001_ERA5Grid ;
+    sf:hasLatitudeBand sf:LatitudeBand_Outside5Degrees ;
+    sf:hasTrainingClimatology sf:LOC001_TrainingClimatology_2022_2023 ;
+    sf:hasTrainingRainfallSpectrum sf:LOC001_TrainingRainfallSpectrum ;
+    sf:koppenEvidenceStatus "NOT_SAMPLED_FROM_RASTER" ;
+    sf:latitudeRequested 5.55 ;
+    sf:locationID "LOC001" ;
+    sf:longitudeRequested 95.32 ;
+    sf:nearestGridLocation sf:LOC002,
+        sf:LOC003,
+        sf:LOC004 ;
+    sf:nearestNeighborCount 3 ;
+    sf:openMeteoElevationMeters 7.0 ;
+    sf:semiannualRainfallAmplitudeMm 82.888957 ;
+    sf:semiannualToAnnualRatio 1.074618 ;
+    sf:trainingDerivedRainfallPatternStatus "TRAINING_DERIVED_SPECTRAL_PROXY_NOT_BMKG_ZOM" .
+
+sf:LOC001_ERA5Grid a sosa:FeatureOfInterest,
+        sf:ERA5GridPoint ;
+    geo:asWKT "POINT (95.25 5.5)"^^geo:wktLiteral ;
+    geo:hasGeometry sf:LOC001_GridGeometry ;
+    sf:gridProvenance "download_manifest" ;
+    sf:isDuplicateGrid false ;
+    sf:latitudeGrid 5.5 ;
+    sf:longitudeGrid 95.25 .
+
+sf:LOC001_GridGeometry a geo:Geometry ;
+    geo:asWKT "POINT (95.250000 5.500000)"^^geo:wktLiteral .
+
+sf:LOC001_MonthlyTraining_01 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 1 ;
+    sf:monthlyPrecipitationMeanMm 1.012e+02 ;
+    sf:monthlySolarRadiationMean 1.787419e+01 .
+
+sf:LOC001_MonthlyTraining_02 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 2 ;
+    sf:monthlyPrecipitationMeanMm 1.6655e+02 ;
+    sf:monthlySolarRadiationMean 1.892643e+01 .
+
+sf:LOC001_MonthlyTraining_03 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 3 ;
+    sf:monthlyPrecipitationMeanMm 1.604e+02 ;
+    sf:monthlySolarRadiationMean 1.946064e+01 .
+
+sf:LOC001_MonthlyTraining_04 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 4 ;
+    sf:monthlyPrecipitationMeanMm 1.2635e+02 ;
+    sf:monthlySolarRadiationMean 2.060033e+01 .
+
+sf:LOC001_MonthlyTraining_05 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 5 ;
+    sf:monthlyPrecipitationMeanMm 2.124e+02 ;
+    sf:monthlySolarRadiationMean 1.892032e+01 .
+
+sf:LOC001_MonthlyTraining_06 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 6 ;
+    sf:monthlyPrecipitationMeanMm 1.8105e+02 ;
+    sf:monthlySolarRadiationMean 1.882717e+01 .
+
+sf:LOC001_MonthlyTraining_07 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 7 ;
+    sf:monthlyPrecipitationMeanMm 1.448e+02 ;
+    sf:monthlySolarRadiationMean 1.909758e+01 .
+
+sf:LOC001_MonthlyTraining_08 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 8 ;
+    sf:monthlyPrecipitationMeanMm 1.535e+02 ;
+    sf:monthlySolarRadiationMean 1.859613e+01 .
+
+sf:LOC001_MonthlyTraining_09 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 9 ;
+    sf:monthlyPrecipitationMeanMm 1.4485e+02 ;
+    sf:monthlySolarRadiationMean 1.851717e+01 .
+
+sf:LOC001_MonthlyTraining_10 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 10 ;
+    sf:monthlyPrecipitationMeanMm 3.8335e+02 ;
+    sf:monthlySolarRadiationMean 1.518839e+01 .
+
+sf:LOC001_MonthlyTraining_11 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 11 ;
+    sf:monthlyPrecipitationMeanMm 3.854e+02 ;
+    sf:monthlySolarRadiationMean 1.406967e+01 .
+
+sf:LOC001_MonthlyTraining_12 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 12 ;
+    sf:monthlyPrecipitationMeanMm 2.829e+02 ;
+    sf:monthlySolarRadiationMean 1.342484e+01 .
+
+sf:LOC001_RequestedGeometry a geo:Geometry ;
+    geo:asWKT "POINT (95.320000 5.550000)"^^geo:wktLiteral .
+
+sf:LOC001_TrainingClimatology_2022_2023 a sf:TrainingPeriodClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:annualizedPrecipitationMm 2.44275e+03 ;
+    sf:hasMonthlyClimatology sf:LOC001_MonthlyTraining_01,
+        sf:LOC001_MonthlyTraining_02,
+        sf:LOC001_MonthlyTraining_03,
+        sf:LOC001_MonthlyTraining_04,
+        sf:LOC001_MonthlyTraining_05,
+        sf:LOC001_MonthlyTraining_06,
+        sf:LOC001_MonthlyTraining_07,
+        sf:LOC001_MonthlyTraining_08,
+        sf:LOC001_MonthlyTraining_09,
+        sf:LOC001_MonthlyTraining_10,
+        sf:LOC001_MonthlyTraining_11,
+        sf:LOC001_MonthlyTraining_12 ;
+    sf:meanDailyPrecipitation 6.692466e+00 ;
+    sf:meanDailySolarRadiation 1.778026e+01 ;
+    sf:meanDailyTemperature 2.750219e+01 ;
+    sf:monthlyRainfallCoefficientOfVariation 4.514577e-01 ;
+    sf:monthlyRainfallPeakMonth 11 ;
+    sf:monthlyRainfallPeakToTroughMm 2.842e+02 ;
+    sf:monthlyRainfallTroughMonth 1 ;
+    sf:trainingEndDate "2023-12-31"^^xsd:date ;
+    sf:trainingRecords 730 ;
+    sf:trainingStartDate "2022-01-01"^^xsd:date .
+
+sf:LOC001_TrainingRainfallSpectrum a sf:RainfallSeasonalityProfile ;
+    sf:annualRainfallAmplitudeMm 77.133449 ;
+    sf:dominantRainfallHarmonic "SEMIANNUAL" ;
+    sf:semiannualRainfallAmplitudeMm 82.888957 ;
+    sf:semiannualToAnnualRatio 1.074618 .
+
+sf:LOC002_ERA5Grid a sosa:FeatureOfInterest,
+        sf:ERA5GridPoint ;
+    geo:asWKT "POINT (98.75 3.5)"^^geo:wktLiteral ;
+    geo:hasGeometry sf:LOC002_GridGeometry ;
+    sf:gridProvenance "download_manifest" ;
+    sf:isDuplicateGrid false ;
+    sf:latitudeGrid 3.5 ;
+    sf:longitudeGrid 98.75 .
+
+sf:LOC002_GridGeometry a geo:Geometry ;
+    geo:asWKT "POINT (98.750000 3.500000)"^^geo:wktLiteral .
+
+sf:LOC002_MonthlyTraining_01 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 1 ;
+    sf:monthlyPrecipitationMeanMm 2.4655e+02 ;
+    sf:monthlySolarRadiationMean 1.675645e+01 .
+
+sf:LOC002_MonthlyTraining_02 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 2 ;
+    sf:monthlyPrecipitationMeanMm 2.5045e+02 ;
+    sf:monthlySolarRadiationMean 1.774286e+01 .
+
+sf:LOC002_MonthlyTraining_03 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 3 ;
+    sf:monthlyPrecipitationMeanMm 2.367e+02 ;
+    sf:monthlySolarRadiationMean 1.897726e+01 .
+
+sf:LOC002_MonthlyTraining_04 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 4 ;
+    sf:monthlyPrecipitationMeanMm 2.173e+02 ;
+    sf:monthlySolarRadiationMean 1.85065e+01 .
+
+sf:LOC002_MonthlyTraining_05 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 5 ;
+    sf:monthlyPrecipitationMeanMm 3.1485e+02 ;
+    sf:monthlySolarRadiationMean 1.86271e+01 .
+
+sf:LOC002_MonthlyTraining_06 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 6 ;
+    sf:monthlyPrecipitationMeanMm 3.398e+02 ;
+    sf:monthlySolarRadiationMean 1.796133e+01 .
+
+sf:LOC002_MonthlyTraining_07 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 7 ;
+    sf:monthlyPrecipitationMeanMm 2.1045e+02 ;
+    sf:monthlySolarRadiationMean 1.834258e+01 .
+
+sf:LOC002_MonthlyTraining_08 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 8 ;
+    sf:monthlyPrecipitationMeanMm 3.177e+02 ;
+    sf:monthlySolarRadiationMean 1.744742e+01 .
+
+sf:LOC002_MonthlyTraining_09 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 9 ;
+    sf:monthlyPrecipitationMeanMm 2.742e+02 ;
+    sf:monthlySolarRadiationMean 1.73265e+01 .
+
+sf:LOC002_MonthlyTraining_10 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 10 ;
+    sf:monthlyPrecipitationMeanMm 4.0175e+02 ;
+    sf:monthlySolarRadiationMean 1.51829e+01 .
+
+sf:LOC002_MonthlyTraining_11 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 11 ;
+    sf:monthlyPrecipitationMeanMm 4.417e+02 ;
+    sf:monthlySolarRadiationMean 1.420183e+01 .
+
+sf:LOC002_MonthlyTraining_12 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 12 ;
+    sf:monthlyPrecipitationMeanMm 4.1055e+02 ;
+    sf:monthlySolarRadiationMean 1.279968e+01 .
+
+sf:LOC002_RequestedGeometry a geo:Geometry ;
+    geo:asWKT "POINT (98.670000 3.590000)"^^geo:wktLiteral .
+
+sf:LOC002_TrainingClimatology_2022_2023 a sf:TrainingPeriodClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:annualizedPrecipitationMm 3.662e+03 ;
+    sf:hasMonthlyClimatology sf:LOC002_MonthlyTraining_01,
+        sf:LOC002_MonthlyTraining_02,
+        sf:LOC002_MonthlyTraining_03,
+        sf:LOC002_MonthlyTraining_04,
+        sf:LOC002_MonthlyTraining_05,
+        sf:LOC002_MonthlyTraining_06,
+        sf:LOC002_MonthlyTraining_07,
+        sf:LOC002_MonthlyTraining_08,
+        sf:LOC002_MonthlyTraining_09,
+        sf:LOC002_MonthlyTraining_10,
+        sf:LOC002_MonthlyTraining_11,
+        sf:LOC002_MonthlyTraining_12 ;
+    sf:meanDailyPrecipitation 1.003288e+01 ;
+    sf:meanDailySolarRadiation 1.698307e+01 ;
+    sf:meanDailyTemperature 2.691178e+01 ;
+    sf:monthlyRainfallCoefficientOfVariation 2.490117e-01 ;
+    sf:monthlyRainfallPeakMonth 11 ;
+    sf:monthlyRainfallPeakToTroughMm 2.3125e+02 ;
+    sf:monthlyRainfallTroughMonth 7 ;
+    sf:trainingEndDate "2023-12-31"^^xsd:date ;
+    sf:trainingRecords 730 ;
+    sf:trainingStartDate "2022-01-01"^^xsd:date .
+
+sf:LOC002_TrainingRainfallSpectrum a sf:RainfallSeasonalityProfile ;
+    sf:annualRainfallAmplitudeMm 67.426149 ;
+    sf:dominantRainfallHarmonic "ANNUAL" ;
+    sf:semiannualRainfallAmplitudeMm 65.813455 ;
+    sf:semiannualToAnnualRatio 0.976082 .
+
+sf:LOC003_ERA5Grid a sosa:FeatureOfInterest,
+        sf:ERA5GridPoint ;
+    geo:asWKT "POINT (100.25 -1.0)"^^geo:wktLiteral ;
+    geo:hasGeometry sf:LOC003_GridGeometry ;
+    sf:gridProvenance "download_manifest" ;
+    sf:isDuplicateGrid false ;
+    sf:latitudeGrid -1.0 ;
+    sf:longitudeGrid 100.25 .
+
+sf:LOC003_GridGeometry a geo:Geometry ;
+    geo:asWKT "POINT (100.250000 -1.000000)"^^geo:wktLiteral .
+
+sf:LOC003_MonthlyTraining_01 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 1 ;
+    sf:monthlyPrecipitationMeanMm 2.98e+02 ;
+    sf:monthlySolarRadiationMean 1.626355e+01 .
+
+sf:LOC003_MonthlyTraining_02 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 2 ;
+    sf:monthlyPrecipitationMeanMm 1.4e+02 ;
+    sf:monthlySolarRadiationMean 1.931268e+01 .
+
+sf:LOC003_MonthlyTraining_03 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 3 ;
+    sf:monthlyPrecipitationMeanMm 2.088e+02 ;
+    sf:monthlySolarRadiationMean 1.896903e+01 .
+
+sf:LOC003_MonthlyTraining_04 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 4 ;
+    sf:monthlyPrecipitationMeanMm 1.649e+02 ;
+    sf:monthlySolarRadiationMean 1.832667e+01 .
+
+sf:LOC003_MonthlyTraining_05 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 5 ;
+    sf:monthlyPrecipitationMeanMm 2.3955e+02 ;
+    sf:monthlySolarRadiationMean 1.718323e+01 .
+
+sf:LOC003_MonthlyTraining_06 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 6 ;
+    sf:monthlyPrecipitationMeanMm 3.3385e+02 ;
+    sf:monthlySolarRadiationMean 1.555117e+01 .
+
+sf:LOC003_MonthlyTraining_07 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 7 ;
+    sf:monthlyPrecipitationMeanMm 2.254e+02 ;
+    sf:monthlySolarRadiationMean 1.657e+01 .
+
+sf:LOC003_MonthlyTraining_08 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 8 ;
+    sf:monthlyPrecipitationMeanMm 4.0175e+02 ;
+    sf:monthlySolarRadiationMean 1.584242e+01 .
+
+sf:LOC003_MonthlyTraining_09 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 9 ;
+    sf:monthlyPrecipitationMeanMm 2.6995e+02 ;
+    sf:monthlySolarRadiationMean 1.7764e+01 .
+
+sf:LOC003_MonthlyTraining_10 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 10 ;
+    sf:monthlyPrecipitationMeanMm 2.643e+02 ;
+    sf:monthlySolarRadiationMean 1.613968e+01 .
+
+sf:LOC003_MonthlyTraining_11 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 11 ;
+    sf:monthlyPrecipitationMeanMm 4.1645e+02 ;
+    sf:monthlySolarRadiationMean 1.486117e+01 .
+
+sf:LOC003_MonthlyTraining_12 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 12 ;
+    sf:monthlyPrecipitationMeanMm 3.4905e+02 ;
+    sf:monthlySolarRadiationMean 1.547984e+01 .
+
+sf:LOC003_RequestedGeometry a geo:Geometry ;
+    geo:asWKT "POINT (100.350000 -0.950000)"^^geo:wktLiteral .
+
+sf:LOC003_TrainingClimatology_2022_2023 a sf:TrainingPeriodClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:annualizedPrecipitationMm 3.312e+03 ;
+    sf:hasMonthlyClimatology sf:LOC003_MonthlyTraining_01,
+        sf:LOC003_MonthlyTraining_02,
+        sf:LOC003_MonthlyTraining_03,
+        sf:LOC003_MonthlyTraining_04,
+        sf:LOC003_MonthlyTraining_05,
+        sf:LOC003_MonthlyTraining_06,
+        sf:LOC003_MonthlyTraining_07,
+        sf:LOC003_MonthlyTraining_08,
+        sf:LOC003_MonthlyTraining_09,
+        sf:LOC003_MonthlyTraining_10,
+        sf:LOC003_MonthlyTraining_11,
+        sf:LOC003_MonthlyTraining_12 ;
+    sf:meanDailyPrecipitation 9.073973e+00 ;
+    sf:meanDailySolarRadiation 1.68376e+01 ;
+    sf:meanDailyTemperature 2.68637e+01 ;
+    sf:monthlyRainfallCoefficientOfVariation 3.033608e-01 ;
+    sf:monthlyRainfallPeakMonth 11 ;
+    sf:monthlyRainfallPeakToTroughMm 2.7645e+02 ;
+    sf:monthlyRainfallTroughMonth 2 ;
+    sf:trainingEndDate "2023-12-31"^^xsd:date ;
+    sf:trainingRecords 730 ;
+    sf:trainingStartDate "2022-01-01"^^xsd:date .
+
+sf:LOC003_TrainingRainfallSpectrum a sf:RainfallSeasonalityProfile ;
+    sf:annualRainfallAmplitudeMm 75.288512 ;
+    sf:dominantRainfallHarmonic "ANNUAL" ;
+    sf:semiannualRainfallAmplitudeMm 51.477245 ;
+    sf:semiannualToAnnualRatio 0.683733 .
+
+sf:LOC004_ERA5Grid a sosa:FeatureOfInterest,
+        sf:ERA5GridPoint ;
+    geo:asWKT "POINT (104.75 -3.0)"^^geo:wktLiteral ;
+    geo:hasGeometry sf:LOC004_GridGeometry ;
+    sf:gridProvenance "download_manifest" ;
+    sf:isDuplicateGrid false ;
+    sf:latitudeGrid -3.0 ;
+    sf:longitudeGrid 104.75 .
+
+sf:LOC004_GridGeometry a geo:Geometry ;
+    geo:asWKT "POINT (104.750000 -3.000000)"^^geo:wktLiteral .
+
+sf:LOC004_MonthlyTraining_01 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 1 ;
+    sf:monthlyPrecipitationMeanMm 2.308e+02 ;
+    sf:monthlySolarRadiationMean 1.588403e+01 .
+
+sf:LOC004_MonthlyTraining_02 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 2 ;
+    sf:monthlyPrecipitationMeanMm 1.7975e+02 ;
+    sf:monthlySolarRadiationMean 1.746696e+01 .
+
+sf:LOC004_MonthlyTraining_03 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 3 ;
+    sf:monthlyPrecipitationMeanMm 2.281e+02 ;
+    sf:monthlySolarRadiationMean 1.781274e+01 .
+
+sf:LOC004_MonthlyTraining_04 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 4 ;
+    sf:monthlyPrecipitationMeanMm 2.877e+02 ;
+    sf:monthlySolarRadiationMean 1.767333e+01 .
+
+sf:LOC004_MonthlyTraining_05 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 5 ;
+    sf:monthlyPrecipitationMeanMm 1.697e+02 ;
+    sf:monthlySolarRadiationMean 1.676839e+01 .
+
+sf:LOC004_MonthlyTraining_06 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 6 ;
+    sf:monthlyPrecipitationMeanMm 1.7335e+02 ;
+    sf:monthlySolarRadiationMean 1.558433e+01 .
+
+sf:LOC004_MonthlyTraining_07 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 7 ;
+    sf:monthlyPrecipitationMeanMm 1.6195e+02 ;
+    sf:monthlySolarRadiationMean 1.594758e+01 .
+
+sf:LOC004_MonthlyTraining_08 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 8 ;
+    sf:monthlyPrecipitationMeanMm 1.3215e+02 ;
+    sf:monthlySolarRadiationMean 1.795807e+01 .
+
+sf:LOC004_MonthlyTraining_09 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 9 ;
+    sf:monthlyPrecipitationMeanMm 1.0165e+02 ;
+    sf:monthlySolarRadiationMean 1.9445e+01 .
+
+sf:LOC004_MonthlyTraining_10 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 10 ;
+    sf:monthlyPrecipitationMeanMm 2.465e+02 ;
+    sf:monthlySolarRadiationMean 1.854081e+01 .
+
+sf:LOC004_MonthlyTraining_11 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 11 ;
+    sf:monthlyPrecipitationMeanMm 2.8045e+02 ;
+    sf:monthlySolarRadiationMean 1.704133e+01 .
+
+sf:LOC004_MonthlyTraining_12 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 12 ;
+    sf:monthlyPrecipitationMeanMm 2.5915e+02 ;
+    sf:monthlySolarRadiationMean 1.600129e+01 .
+
+sf:LOC004_RequestedGeometry a geo:Geometry ;
+    geo:asWKT "POINT (104.750000 -2.920000)"^^geo:wktLiteral .
+
+sf:LOC004_TrainingClimatology_2022_2023 a sf:TrainingPeriodClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:annualizedPrecipitationMm 2.45125e+03 ;
+    sf:hasMonthlyClimatology sf:LOC004_MonthlyTraining_01,
+        sf:LOC004_MonthlyTraining_02,
+        sf:LOC004_MonthlyTraining_03,
+        sf:LOC004_MonthlyTraining_04,
+        sf:LOC004_MonthlyTraining_05,
+        sf:LOC004_MonthlyTraining_06,
+        sf:LOC004_MonthlyTraining_07,
+        sf:LOC004_MonthlyTraining_08,
+        sf:LOC004_MonthlyTraining_09,
+        sf:LOC004_MonthlyTraining_10,
+        sf:LOC004_MonthlyTraining_11,
+        sf:LOC004_MonthlyTraining_12 ;
+    sf:meanDailyPrecipitation 6.715753e+00 ;
+    sf:meanDailySolarRadiation 1.717177e+01 ;
+    sf:meanDailyTemperature 2.73463e+01 ;
+    sf:monthlyRainfallCoefficientOfVariation 2.794645e-01 ;
+    sf:monthlyRainfallPeakMonth 4 ;
+    sf:monthlyRainfallPeakToTroughMm 1.8605e+02 ;
+    sf:monthlyRainfallTroughMonth 9 ;
+    sf:trainingEndDate "2023-12-31"^^xsd:date ;
+    sf:trainingRecords 730 ;
+    sf:trainingStartDate "2022-01-01"^^xsd:date .
+
+sf:LOC004_TrainingRainfallSpectrum a sf:RainfallSeasonalityProfile ;
+    sf:annualRainfallAmplitudeMm 50.845569 ;
+    sf:dominantRainfallHarmonic "ANNUAL" ;
+    sf:semiannualRainfallAmplitudeMm 43.749727 ;
+    sf:semiannualToAnnualRatio 0.860443 .
+
+sf:LOC005_ERA5Grid a sosa:FeatureOfInterest,
+        sf:ERA5GridPoint ;
+    geo:asWKT "POINT (105.25 -5.5)"^^geo:wktLiteral ;
+    geo:hasGeometry sf:LOC005_GridGeometry ;
+    sf:gridProvenance "download_manifest" ;
+    sf:isDuplicateGrid false ;
+    sf:latitudeGrid -5.5 ;
+    sf:longitudeGrid 105.25 .
+
+sf:LOC005_GridGeometry a geo:Geometry ;
+    geo:asWKT "POINT (105.250000 -5.500000)"^^geo:wktLiteral .
+
+sf:LOC005_MonthlyTraining_01 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 1 ;
+    sf:monthlyPrecipitationMeanMm 2.628e+02 ;
+    sf:monthlySolarRadiationMean 1.767161e+01 .
+
+sf:LOC005_MonthlyTraining_02 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 2 ;
+    sf:monthlyPrecipitationMeanMm 2.9415e+02 ;
+    sf:monthlySolarRadiationMean 1.730804e+01 .
+
+sf:LOC005_MonthlyTraining_03 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 3 ;
+    sf:monthlyPrecipitationMeanMm 2.767e+02 ;
+    sf:monthlySolarRadiationMean 1.899936e+01 .
+
+sf:LOC005_MonthlyTraining_04 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 4 ;
+    sf:monthlyPrecipitationMeanMm 2.27e+02 ;
+    sf:monthlySolarRadiationMean 1.887733e+01 .
+
+sf:LOC005_MonthlyTraining_05 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 5 ;
+    sf:monthlyPrecipitationMeanMm 1.8695e+02 ;
+    sf:monthlySolarRadiationMean 1.697903e+01 .
+
+sf:LOC005_MonthlyTraining_06 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 6 ;
+    sf:monthlyPrecipitationMeanMm 2.0105e+02 ;
+    sf:monthlySolarRadiationMean 1.609067e+01 .
+
+sf:LOC005_MonthlyTraining_07 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 7 ;
+    sf:monthlyPrecipitationMeanMm 2.172e+02 ;
+    sf:monthlySolarRadiationMean 1.635419e+01 .
+
+sf:LOC005_MonthlyTraining_08 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 8 ;
+    sf:monthlyPrecipitationMeanMm 1.6495e+02 ;
+    sf:monthlySolarRadiationMean 1.834661e+01 .
+
+sf:LOC005_MonthlyTraining_09 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 9 ;
+    sf:monthlyPrecipitationMeanMm 1.7625e+02 ;
+    sf:monthlySolarRadiationMean 2.083583e+01 .
+
+sf:LOC005_MonthlyTraining_10 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 10 ;
+    sf:monthlyPrecipitationMeanMm 2.034e+02 ;
+    sf:monthlySolarRadiationMean 1.9635e+01 .
+
+sf:LOC005_MonthlyTraining_11 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 11 ;
+    sf:monthlyPrecipitationMeanMm 2.4245e+02 ;
+    sf:monthlySolarRadiationMean 1.809017e+01 .
+
+sf:LOC005_MonthlyTraining_12 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 12 ;
+    sf:monthlyPrecipitationMeanMm 2.285e+02 ;
+    sf:monthlySolarRadiationMean 1.8115e+01 .
+
+sf:LOC005_RequestedGeometry a geo:Geometry ;
+    geo:asWKT "POINT (105.260000 -5.430000)"^^geo:wktLiteral .
+
+sf:LOC005_TrainingClimatology_2022_2023 a sf:TrainingPeriodClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:annualizedPrecipitationMm 2.6814e+03 ;
+    sf:hasMonthlyClimatology sf:LOC005_MonthlyTraining_01,
+        sf:LOC005_MonthlyTraining_02,
+        sf:LOC005_MonthlyTraining_03,
+        sf:LOC005_MonthlyTraining_04,
+        sf:LOC005_MonthlyTraining_05,
+        sf:LOC005_MonthlyTraining_06,
+        sf:LOC005_MonthlyTraining_07,
+        sf:LOC005_MonthlyTraining_08,
+        sf:LOC005_MonthlyTraining_09,
+        sf:LOC005_MonthlyTraining_10,
+        sf:LOC005_MonthlyTraining_11,
+        sf:LOC005_MonthlyTraining_12 ;
+    sf:meanDailyPrecipitation 7.346301e+00 ;
+    sf:meanDailySolarRadiation 1.811115e+01 ;
+    sf:meanDailyTemperature 2.674671e+01 ;
+    sf:monthlyRainfallCoefficientOfVariation 1.719089e-01 ;
+    sf:monthlyRainfallPeakMonth 2 ;
+    sf:monthlyRainfallPeakToTroughMm 1.292e+02 ;
+    sf:monthlyRainfallTroughMonth 8 ;
+    sf:trainingEndDate "2023-12-31"^^xsd:date ;
+    sf:trainingRecords 730 ;
+    sf:trainingStartDate "2022-01-01"^^xsd:date .
+
+sf:LOC005_TrainingRainfallSpectrum a sf:RainfallSeasonalityProfile ;
+    sf:annualRainfallAmplitudeMm 47.159447 ;
+    sf:dominantRainfallHarmonic "ANNUAL" ;
+    sf:semiannualRainfallAmplitudeMm 11.663416 ;
+    sf:semiannualToAnnualRatio 0.247319 .
+
+sf:LOC006_ERA5Grid a sosa:FeatureOfInterest,
+        sf:ERA5GridPoint ;
+    geo:asWKT "POINT (106.75 -6.25)"^^geo:wktLiteral ;
+    geo:hasGeometry sf:LOC006_GridGeometry ;
+    sf:gridProvenance "download_manifest" ;
+    sf:isDuplicateGrid false ;
+    sf:latitudeGrid -6.25 ;
+    sf:longitudeGrid 106.75 .
+
+sf:LOC006_GridGeometry a geo:Geometry ;
+    geo:asWKT "POINT (106.750000 -6.250000)"^^geo:wktLiteral .
+
+sf:LOC006_MonthlyTraining_01 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 1 ;
+    sf:monthlyPrecipitationMeanMm 1.7875e+02 ;
+    sf:monthlySolarRadiationMean 1.801097e+01 .
+
+sf:LOC006_MonthlyTraining_02 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 2 ;
+    sf:monthlyPrecipitationMeanMm 2.453e+02 ;
+    sf:monthlySolarRadiationMean 1.598089e+01 .
+
+sf:LOC006_MonthlyTraining_03 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 3 ;
+    sf:monthlyPrecipitationMeanMm 1.8305e+02 ;
+    sf:monthlySolarRadiationMean 1.911774e+01 .
+
+sf:LOC006_MonthlyTraining_04 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 4 ;
+    sf:monthlyPrecipitationMeanMm 1.4415e+02 ;
+    sf:monthlySolarRadiationMean 1.952383e+01 .
+
+sf:LOC006_MonthlyTraining_05 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 5 ;
+    sf:monthlyPrecipitationMeanMm 1.064e+02 ;
+    sf:monthlySolarRadiationMean 1.781726e+01 .
+
+sf:LOC006_MonthlyTraining_06 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 6 ;
+    sf:monthlyPrecipitationMeanMm 1.077e+02 ;
+    sf:monthlySolarRadiationMean 1.729517e+01 .
+
+sf:LOC006_MonthlyTraining_07 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 7 ;
+    sf:monthlyPrecipitationMeanMm 1.24e+02 ;
+    sf:monthlySolarRadiationMean 1.807548e+01 .
+
+sf:LOC006_MonthlyTraining_08 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 8 ;
+    sf:monthlyPrecipitationMeanMm 4.46e+01 ;
+    sf:monthlySolarRadiationMean 2.066693e+01 .
+
+sf:LOC006_MonthlyTraining_09 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 9 ;
+    sf:monthlyPrecipitationMeanMm 8.62e+01 ;
+    sf:monthlySolarRadiationMean 2.22365e+01 .
+
+sf:LOC006_MonthlyTraining_10 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 10 ;
+    sf:monthlyPrecipitationMeanMm 1.5085e+02 ;
+    sf:monthlySolarRadiationMean 2.092774e+01 .
+
+sf:LOC006_MonthlyTraining_11 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 11 ;
+    sf:monthlyPrecipitationMeanMm 1.666e+02 ;
+    sf:monthlySolarRadiationMean 1.948883e+01 .
+
+sf:LOC006_MonthlyTraining_12 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 12 ;
+    sf:monthlyPrecipitationMeanMm 1.9955e+02 ;
+    sf:monthlySolarRadiationMean 1.886855e+01 .
+
+sf:LOC006_RequestedGeometry a geo:Geometry ;
+    geo:asWKT "POINT (106.830000 -6.180000)"^^geo:wktLiteral .
+
+sf:LOC006_TrainingClimatology_2022_2023 a sf:TrainingPeriodClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:annualizedPrecipitationMm 1.73715e+03 ;
+    sf:hasMonthlyClimatology sf:LOC006_MonthlyTraining_01,
+        sf:LOC006_MonthlyTraining_02,
+        sf:LOC006_MonthlyTraining_03,
+        sf:LOC006_MonthlyTraining_04,
+        sf:LOC006_MonthlyTraining_05,
+        sf:LOC006_MonthlyTraining_06,
+        sf:LOC006_MonthlyTraining_07,
+        sf:LOC006_MonthlyTraining_08,
+        sf:LOC006_MonthlyTraining_09,
+        sf:LOC006_MonthlyTraining_10,
+        sf:LOC006_MonthlyTraining_11,
+        sf:LOC006_MonthlyTraining_12 ;
+    sf:meanDailyPrecipitation 4.759315e+00 ;
+    sf:meanDailySolarRadiation 1.901868e+01 ;
+    sf:meanDailyTemperature 2.746808e+01 ;
+    sf:monthlyRainfallCoefficientOfVariation 3.621601e-01 ;
+    sf:monthlyRainfallPeakMonth 2 ;
+    sf:monthlyRainfallPeakToTroughMm 2.007e+02 ;
+    sf:monthlyRainfallTroughMonth 8 ;
+    sf:trainingEndDate "2023-12-31"^^xsd:date ;
+    sf:trainingRecords 730 ;
+    sf:trainingStartDate "2022-01-01"^^xsd:date .
+
+sf:LOC006_TrainingRainfallSpectrum a sf:RainfallSeasonalityProfile ;
+    sf:annualRainfallAmplitudeMm 65.785422 ;
+    sf:dominantRainfallHarmonic "ANNUAL" ;
+    sf:semiannualRainfallAmplitudeMm 6.610067 ;
+    sf:semiannualToAnnualRatio 0.100479 .
+
+sf:LOC007_ERA5Grid a sosa:FeatureOfInterest,
+        sf:ERA5GridPoint ;
+    geo:asWKT "POINT (107.5 -7.0)"^^geo:wktLiteral ;
+    geo:hasGeometry sf:LOC007_GridGeometry ;
+    sf:gridProvenance "download_manifest" ;
+    sf:isDuplicateGrid false ;
+    sf:latitudeGrid -7.0 ;
+    sf:longitudeGrid 107.5 .
+
+sf:LOC007_GridGeometry a geo:Geometry ;
+    geo:asWKT "POINT (107.500000 -7.000000)"^^geo:wktLiteral .
+
+sf:LOC007_MonthlyTraining_01 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 1 ;
+    sf:monthlyPrecipitationMeanMm 2.821e+02 ;
+    sf:monthlySolarRadiationMean 1.696307e+01 .
+
+sf:LOC007_MonthlyTraining_02 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 2 ;
+    sf:monthlyPrecipitationMeanMm 3.309e+02 ;
+    sf:monthlySolarRadiationMean 1.382357e+01 .
+
+sf:LOC007_MonthlyTraining_03 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 3 ;
+    sf:monthlyPrecipitationMeanMm 4.0815e+02 ;
+    sf:monthlySolarRadiationMean 1.668661e+01 .
+
+sf:LOC007_MonthlyTraining_04 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 4 ;
+    sf:monthlyPrecipitationMeanMm 2.968e+02 ;
+    sf:monthlySolarRadiationMean 1.73715e+01 .
+
+sf:LOC007_MonthlyTraining_05 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 5 ;
+    sf:monthlyPrecipitationMeanMm 2.3465e+02 ;
+    sf:monthlySolarRadiationMean 1.629758e+01 .
+
+sf:LOC007_MonthlyTraining_06 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 6 ;
+    sf:monthlyPrecipitationMeanMm 2.206e+02 ;
+    sf:monthlySolarRadiationMean 1.598533e+01 .
+
+sf:LOC007_MonthlyTraining_07 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 7 ;
+    sf:monthlyPrecipitationMeanMm 1.258e+02 ;
+    sf:monthlySolarRadiationMean 1.746016e+01 .
+
+sf:LOC007_MonthlyTraining_08 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 8 ;
+    sf:monthlyPrecipitationMeanMm 1.0005e+02 ;
+    sf:monthlySolarRadiationMean 2.006e+01 .
+
+sf:LOC007_MonthlyTraining_09 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 9 ;
+    sf:monthlyPrecipitationMeanMm 1.705e+02 ;
+    sf:monthlySolarRadiationMean 2.114983e+01 .
+
+sf:LOC007_MonthlyTraining_10 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 10 ;
+    sf:monthlyPrecipitationMeanMm 3.354e+02 ;
+    sf:monthlySolarRadiationMean 1.916064e+01 .
+
+sf:LOC007_MonthlyTraining_11 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 11 ;
+    sf:monthlyPrecipitationMeanMm 4.051e+02 ;
+    sf:monthlySolarRadiationMean 1.693483e+01 .
+
+sf:LOC007_MonthlyTraining_12 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 12 ;
+    sf:monthlyPrecipitationMeanMm 4.237e+02 ;
+    sf:monthlySolarRadiationMean 1.662468e+01 .
+
+sf:LOC007_RequestedGeometry a geo:Geometry ;
+    geo:asWKT "POINT (107.610000 -6.920000)"^^geo:wktLiteral .
+
+sf:LOC007_TrainingClimatology_2022_2023 a sf:TrainingPeriodClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:annualizedPrecipitationMm 3.33375e+03 ;
+    sf:hasMonthlyClimatology sf:LOC007_MonthlyTraining_01,
+        sf:LOC007_MonthlyTraining_02,
+        sf:LOC007_MonthlyTraining_03,
+        sf:LOC007_MonthlyTraining_04,
+        sf:LOC007_MonthlyTraining_05,
+        sf:LOC007_MonthlyTraining_06,
+        sf:LOC007_MonthlyTraining_07,
+        sf:LOC007_MonthlyTraining_08,
+        sf:LOC007_MonthlyTraining_09,
+        sf:LOC007_MonthlyTraining_10,
+        sf:LOC007_MonthlyTraining_11,
+        sf:LOC007_MonthlyTraining_12 ;
+    sf:meanDailyPrecipitation 9.133562e+00 ;
+    sf:meanDailySolarRadiation 1.740038e+01 ;
+    sf:meanDailyTemperature 2.395411e+01 ;
+    sf:monthlyRainfallCoefficientOfVariation 3.780187e-01 ;
+    sf:monthlyRainfallPeakMonth 12 ;
+    sf:monthlyRainfallPeakToTroughMm 3.2365e+02 ;
+    sf:monthlyRainfallTroughMonth 8 ;
+    sf:trainingEndDate "2023-12-31"^^xsd:date ;
+    sf:trainingRecords 730 ;
+    sf:trainingStartDate "2022-01-01"^^xsd:date .
+
+sf:LOC007_TrainingRainfallSpectrum a sf:RainfallSeasonalityProfile ;
+    sf:annualRainfallAmplitudeMm 122.820381 ;
+    sf:dominantRainfallHarmonic "ANNUAL" ;
+    sf:semiannualRainfallAmplitudeMm 63.253045 ;
+    sf:semiannualToAnnualRatio 0.515004 .
+
+sf:LOC008_ERA5Grid a sosa:FeatureOfInterest,
+        sf:ERA5GridPoint ;
+    geo:asWKT "POINT (110.5 -7.0)"^^geo:wktLiteral ;
+    geo:hasGeometry sf:LOC008_GridGeometry ;
+    sf:gridProvenance "download_manifest" ;
+    sf:isDuplicateGrid false ;
+    sf:latitudeGrid -7.0 ;
+    sf:longitudeGrid 110.5 .
+
+sf:LOC008_GridGeometry a geo:Geometry ;
+    geo:asWKT "POINT (110.500000 -7.000000)"^^geo:wktLiteral .
+
+sf:LOC008_MonthlyTraining_01 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 1 ;
+    sf:monthlyPrecipitationMeanMm 3.3105e+02 ;
+    sf:monthlySolarRadiationMean 1.710919e+01 .
+
+sf:LOC008_MonthlyTraining_02 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 2 ;
+    sf:monthlyPrecipitationMeanMm 3.4815e+02 ;
+    sf:monthlySolarRadiationMean 1.478268e+01 .
+
+sf:LOC008_MonthlyTraining_03 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 3 ;
+    sf:monthlyPrecipitationMeanMm 3.7545e+02 ;
+    sf:monthlySolarRadiationMean 1.878581e+01 .
+
+sf:LOC008_MonthlyTraining_04 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 4 ;
+    sf:monthlyPrecipitationMeanMm 1.866e+02 ;
+    sf:monthlySolarRadiationMean 1.912417e+01 .
+
+sf:LOC008_MonthlyTraining_05 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 5 ;
+    sf:monthlyPrecipitationMeanMm 1.1975e+02 ;
+    sf:monthlySolarRadiationMean 1.771629e+01 .
+
+sf:LOC008_MonthlyTraining_06 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 6 ;
+    sf:monthlyPrecipitationMeanMm 9.21e+01 ;
+    sf:monthlySolarRadiationMean 1.775433e+01 .
+
+sf:LOC008_MonthlyTraining_07 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 7 ;
+    sf:monthlyPrecipitationMeanMm 3.995e+01 ;
+    sf:monthlySolarRadiationMean 1.88529e+01 .
+
+sf:LOC008_MonthlyTraining_08 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 8 ;
+    sf:monthlyPrecipitationMeanMm 2.95e+01 ;
+    sf:monthlySolarRadiationMean 2.103145e+01 .
+
+sf:LOC008_MonthlyTraining_09 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 9 ;
+    sf:monthlyPrecipitationMeanMm 3.105e+01 ;
+    sf:monthlySolarRadiationMean 2.285467e+01 .
+
+sf:LOC008_MonthlyTraining_10 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 10 ;
+    sf:monthlyPrecipitationMeanMm 2.3085e+02 ;
+    sf:monthlySolarRadiationMean 2.12629e+01 .
+
+sf:LOC008_MonthlyTraining_11 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 11 ;
+    sf:monthlyPrecipitationMeanMm 3.0075e+02 ;
+    sf:monthlySolarRadiationMean 1.898833e+01 .
+
+sf:LOC008_MonthlyTraining_12 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 12 ;
+    sf:monthlyPrecipitationMeanMm 2.8445e+02 ;
+    sf:monthlySolarRadiationMean 1.914129e+01 .
+
+sf:LOC008_RequestedGeometry a geo:Geometry ;
+    geo:asWKT "POINT (110.420000 -6.990000)"^^geo:wktLiteral .
+
+sf:LOC008_TrainingClimatology_2022_2023 a sf:TrainingPeriodClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:annualizedPrecipitationMm 2.36965e+03 ;
+    sf:hasMonthlyClimatology sf:LOC008_MonthlyTraining_01,
+        sf:LOC008_MonthlyTraining_02,
+        sf:LOC008_MonthlyTraining_03,
+        sf:LOC008_MonthlyTraining_04,
+        sf:LOC008_MonthlyTraining_05,
+        sf:LOC008_MonthlyTraining_06,
+        sf:LOC008_MonthlyTraining_07,
+        sf:LOC008_MonthlyTraining_08,
+        sf:LOC008_MonthlyTraining_09,
+        sf:LOC008_MonthlyTraining_10,
+        sf:LOC008_MonthlyTraining_11,
+        sf:LOC008_MonthlyTraining_12 ;
+    sf:meanDailyPrecipitation 6.492192e+00 ;
+    sf:meanDailySolarRadiation 1.897659e+01 ;
+    sf:meanDailyTemperature 2.818027e+01 ;
+    sf:monthlyRainfallCoefficientOfVariation 6.364642e-01 ;
+    sf:monthlyRainfallPeakMonth 3 ;
+    sf:monthlyRainfallPeakToTroughMm 3.4595e+02 ;
+    sf:monthlyRainfallTroughMonth 8 ;
+    sf:trainingEndDate "2023-12-31"^^xsd:date ;
+    sf:trainingRecords 730 ;
+    sf:trainingStartDate "2022-01-01"^^xsd:date .
+
+sf:LOC008_TrainingRainfallSpectrum a sf:RainfallSeasonalityProfile ;
+    sf:annualRainfallAmplitudeMm 168.19485 ;
+    sf:dominantRainfallHarmonic "ANNUAL" ;
+    sf:semiannualRainfallAmplitudeMm 13.933303 ;
+    sf:semiannualToAnnualRatio 0.08284 .
+
+sf:LOC009_ERA5Grid a sosa:FeatureOfInterest,
+        sf:ERA5GridPoint ;
+    geo:asWKT "POINT (112.75 -7.25)"^^geo:wktLiteral ;
+    geo:hasGeometry sf:LOC009_GridGeometry ;
+    sf:gridProvenance "download_manifest" ;
+    sf:isDuplicateGrid false ;
+    sf:latitudeGrid -7.25 ;
+    sf:longitudeGrid 112.75 .
+
+sf:LOC009_GridGeometry a geo:Geometry ;
+    geo:asWKT "POINT (112.750000 -7.250000)"^^geo:wktLiteral .
+
+sf:LOC009_MonthlyTraining_01 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 1 ;
+    sf:monthlyPrecipitationMeanMm 2.1045e+02 ;
+    sf:monthlySolarRadiationMean 1.817903e+01 .
+
+sf:LOC009_MonthlyTraining_02 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 2 ;
+    sf:monthlyPrecipitationMeanMm 3.0465e+02 ;
+    sf:monthlySolarRadiationMean 1.664679e+01 .
+
+sf:LOC009_MonthlyTraining_03 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 3 ;
+    sf:monthlyPrecipitationMeanMm 2.912e+02 ;
+    sf:monthlySolarRadiationMean 1.912629e+01 .
+
+sf:LOC009_MonthlyTraining_04 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 4 ;
+    sf:monthlyPrecipitationMeanMm 1.923e+02 ;
+    sf:monthlySolarRadiationMean 1.885167e+01 .
+
+sf:LOC009_MonthlyTraining_05 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 5 ;
+    sf:monthlyPrecipitationMeanMm 1.261e+02 ;
+    sf:monthlySolarRadiationMean 1.802903e+01 .
+
+sf:LOC009_MonthlyTraining_06 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 6 ;
+    sf:monthlyPrecipitationMeanMm 6.885e+01 ;
+    sf:monthlySolarRadiationMean 1.833917e+01 .
+
+sf:LOC009_MonthlyTraining_07 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 7 ;
+    sf:monthlyPrecipitationMeanMm 4.375e+01 ;
+    sf:monthlySolarRadiationMean 1.942726e+01 .
+
+sf:LOC009_MonthlyTraining_08 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 8 ;
+    sf:monthlyPrecipitationMeanMm 2.3e+01 ;
+    sf:monthlySolarRadiationMean 2.220887e+01 .
+
+sf:LOC009_MonthlyTraining_09 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 9 ;
+    sf:monthlyPrecipitationMeanMm 2.075e+01 ;
+    sf:monthlySolarRadiationMean 2.385967e+01 .
+
+sf:LOC009_MonthlyTraining_10 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 10 ;
+    sf:monthlyPrecipitationMeanMm 1.4275e+02 ;
+    sf:monthlySolarRadiationMean 2.262806e+01 .
+
+sf:LOC009_MonthlyTraining_11 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 11 ;
+    sf:monthlyPrecipitationMeanMm 2.2065e+02 ;
+    sf:monthlySolarRadiationMean 2.052867e+01 .
+
+sf:LOC009_MonthlyTraining_12 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 12 ;
+    sf:monthlyPrecipitationMeanMm 2.193e+02 ;
+    sf:monthlySolarRadiationMean 1.989242e+01 .
+
+sf:LOC009_RequestedGeometry a geo:Geometry ;
+    geo:asWKT "POINT (112.750000 -7.250000)"^^geo:wktLiteral .
+
+sf:LOC009_TrainingClimatology_2022_2023 a sf:TrainingPeriodClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:annualizedPrecipitationMm 1.86375e+03 ;
+    sf:hasMonthlyClimatology sf:LOC009_MonthlyTraining_01,
+        sf:LOC009_MonthlyTraining_02,
+        sf:LOC009_MonthlyTraining_03,
+        sf:LOC009_MonthlyTraining_04,
+        sf:LOC009_MonthlyTraining_05,
+        sf:LOC009_MonthlyTraining_06,
+        sf:LOC009_MonthlyTraining_07,
+        sf:LOC009_MonthlyTraining_08,
+        sf:LOC009_MonthlyTraining_09,
+        sf:LOC009_MonthlyTraining_10,
+        sf:LOC009_MonthlyTraining_11,
+        sf:LOC009_MonthlyTraining_12 ;
+    sf:meanDailyPrecipitation 5.106164e+00 ;
+    sf:meanDailySolarRadiation 1.982933e+01 ;
+    sf:meanDailyTemperature 2.824767e+01 ;
+    sf:monthlyRainfallCoefficientOfVariation 6.166916e-01 ;
+    sf:monthlyRainfallPeakMonth 2 ;
+    sf:monthlyRainfallPeakToTroughMm 2.839e+02 ;
+    sf:monthlyRainfallTroughMonth 9 ;
+    sf:trainingEndDate "2023-12-31"^^xsd:date ;
+    sf:trainingRecords 730 ;
+    sf:trainingStartDate "2022-01-01"^^xsd:date .
+
+sf:LOC009_TrainingRainfallSpectrum a sf:RainfallSeasonalityProfile ;
+    sf:annualRainfallAmplitudeMm 128.546256 ;
+    sf:dominantRainfallHarmonic "ANNUAL" ;
+    sf:semiannualRainfallAmplitudeMm 17.063491 ;
+    sf:semiannualToAnnualRatio 0.132742 .
+
+sf:LOC010_ERA5Grid a sosa:FeatureOfInterest,
+        sf:ERA5GridPoint ;
+    geo:asWKT "POINT (115.25 -8.5)"^^geo:wktLiteral ;
+    geo:hasGeometry sf:LOC010_GridGeometry ;
+    sf:gridProvenance "download_manifest" ;
+    sf:isDuplicateGrid false ;
+    sf:latitudeGrid -8.5 ;
+    sf:longitudeGrid 115.25 .
+
+sf:LOC010_GridGeometry a geo:Geometry ;
+    geo:asWKT "POINT (115.250000 -8.500000)"^^geo:wktLiteral .
+
+sf:LOC010_MonthlyTraining_01 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 1 ;
+    sf:monthlyPrecipitationMeanMm 2.714e+02 ;
+    sf:monthlySolarRadiationMean 2.020758e+01 .
+
+sf:LOC010_MonthlyTraining_02 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 2 ;
+    sf:monthlyPrecipitationMeanMm 3.4235e+02 ;
+    sf:monthlySolarRadiationMean 1.843179e+01 .
+
+sf:LOC010_MonthlyTraining_03 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 3 ;
+    sf:monthlyPrecipitationMeanMm 3.1085e+02 ;
+    sf:monthlySolarRadiationMean 2.158548e+01 .
+
+sf:LOC010_MonthlyTraining_04 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 4 ;
+    sf:monthlyPrecipitationMeanMm 2.206e+02 ;
+    sf:monthlySolarRadiationMean 1.956517e+01 .
+
+sf:LOC010_MonthlyTraining_05 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 5 ;
+    sf:monthlyPrecipitationMeanMm 1.0835e+02 ;
+    sf:monthlySolarRadiationMean 1.938984e+01 .
+
+sf:LOC010_MonthlyTraining_06 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 6 ;
+    sf:monthlyPrecipitationMeanMm 8.46e+01 ;
+    sf:monthlySolarRadiationMean 1.817133e+01 .
+
+sf:LOC010_MonthlyTraining_07 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 7 ;
+    sf:monthlyPrecipitationMeanMm 8.15e+01 ;
+    sf:monthlySolarRadiationMean 1.806339e+01 .
+
+sf:LOC010_MonthlyTraining_08 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 8 ;
+    sf:monthlyPrecipitationMeanMm 4.895e+01 ;
+    sf:monthlySolarRadiationMean 2.093597e+01 .
+
+sf:LOC010_MonthlyTraining_09 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 9 ;
+    sf:monthlyPrecipitationMeanMm 6.675e+01 ;
+    sf:monthlySolarRadiationMean 2.31375e+01 .
+
+sf:LOC010_MonthlyTraining_10 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 10 ;
+    sf:monthlyPrecipitationMeanMm 2.2e+02 ;
+    sf:monthlySolarRadiationMean 2.288258e+01 .
+
+sf:LOC010_MonthlyTraining_11 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 11 ;
+    sf:monthlyPrecipitationMeanMm 3.094e+02 ;
+    sf:monthlySolarRadiationMean 2.1929e+01 .
+
+sf:LOC010_MonthlyTraining_12 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 12 ;
+    sf:monthlyPrecipitationMeanMm 2.6155e+02 ;
+    sf:monthlySolarRadiationMean 2.139581e+01 .
+
+sf:LOC010_RequestedGeometry a geo:Geometry ;
+    geo:asWKT "POINT (115.220000 -8.650000)"^^geo:wktLiteral .
+
+sf:LOC010_TrainingClimatology_2022_2023 a sf:TrainingPeriodClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:annualizedPrecipitationMm 2.3263e+03 ;
+    sf:hasMonthlyClimatology sf:LOC010_MonthlyTraining_01,
+        sf:LOC010_MonthlyTraining_02,
+        sf:LOC010_MonthlyTraining_03,
+        sf:LOC010_MonthlyTraining_04,
+        sf:LOC010_MonthlyTraining_05,
+        sf:LOC010_MonthlyTraining_06,
+        sf:LOC010_MonthlyTraining_07,
+        sf:LOC010_MonthlyTraining_08,
+        sf:LOC010_MonthlyTraining_09,
+        sf:LOC010_MonthlyTraining_10,
+        sf:LOC010_MonthlyTraining_11,
+        sf:LOC010_MonthlyTraining_12 ;
+    sf:meanDailyPrecipitation 6.373425e+00 ;
+    sf:meanDailySolarRadiation 2.048893e+01 ;
+    sf:meanDailyTemperature 2.698575e+01 ;
+    sf:monthlyRainfallCoefficientOfVariation 5.371279e-01 ;
+    sf:monthlyRainfallPeakMonth 2 ;
+    sf:monthlyRainfallPeakToTroughMm 2.934e+02 ;
+    sf:monthlyRainfallTroughMonth 8 ;
+    sf:trainingEndDate "2023-12-31"^^xsd:date ;
+    sf:trainingRecords 730 ;
+    sf:trainingStartDate "2022-01-01"^^xsd:date .
+
+sf:LOC010_TrainingRainfallSpectrum a sf:RainfallSeasonalityProfile ;
+    sf:annualRainfallAmplitudeMm 137.570704 ;
+    sf:dominantRainfallHarmonic "ANNUAL" ;
+    sf:semiannualRainfallAmplitudeMm 19.455057 ;
+    sf:semiannualToAnnualRatio 0.141419 .
+
+sf:LOC011_ERA5Grid a sosa:FeatureOfInterest,
+        sf:ERA5GridPoint ;
+    geo:asWKT "POINT (116.25 -8.5)"^^geo:wktLiteral ;
+    geo:hasGeometry sf:LOC011_GridGeometry ;
+    sf:gridProvenance "download_manifest" ;
+    sf:isDuplicateGrid false ;
+    sf:latitudeGrid -8.5 ;
+    sf:longitudeGrid 116.25 .
+
+sf:LOC011_GridGeometry a geo:Geometry ;
+    geo:asWKT "POINT (116.250000 -8.500000)"^^geo:wktLiteral .
+
+sf:LOC011_MonthlyTraining_01 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 1 ;
+    sf:monthlyPrecipitationMeanMm 2.544e+02 ;
+    sf:monthlySolarRadiationMean 2.064129e+01 .
+
+sf:LOC011_MonthlyTraining_02 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 2 ;
+    sf:monthlyPrecipitationMeanMm 3.5455e+02 ;
+    sf:monthlySolarRadiationMean 1.867607e+01 .
+
+sf:LOC011_MonthlyTraining_03 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 3 ;
+    sf:monthlyPrecipitationMeanMm 3.083e+02 ;
+    sf:monthlySolarRadiationMean 2.165355e+01 .
+
+sf:LOC011_MonthlyTraining_04 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 4 ;
+    sf:monthlyPrecipitationMeanMm 2.776e+02 ;
+    sf:monthlySolarRadiationMean 2.017683e+01 .
+
+sf:LOC011_MonthlyTraining_05 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 5 ;
+    sf:monthlyPrecipitationMeanMm 1.031e+02 ;
+    sf:monthlySolarRadiationMean 2.022016e+01 .
+
+sf:LOC011_MonthlyTraining_06 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 6 ;
+    sf:monthlyPrecipitationMeanMm 7.73e+01 ;
+    sf:monthlySolarRadiationMean 1.90865e+01 .
+
+sf:LOC011_MonthlyTraining_07 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 7 ;
+    sf:monthlyPrecipitationMeanMm 2.95e+01 ;
+    sf:monthlySolarRadiationMean 1.982887e+01 .
+
+sf:LOC011_MonthlyTraining_08 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 8 ;
+    sf:monthlyPrecipitationMeanMm 2.995e+01 ;
+    sf:monthlySolarRadiationMean 2.201936e+01 .
+
+sf:LOC011_MonthlyTraining_09 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 9 ;
+    sf:monthlyPrecipitationMeanMm 4.395e+01 ;
+    sf:monthlySolarRadiationMean 2.3986e+01 .
+
+sf:LOC011_MonthlyTraining_10 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 10 ;
+    sf:monthlyPrecipitationMeanMm 1.87e+02 ;
+    sf:monthlySolarRadiationMean 2.405081e+01 .
+
+sf:LOC011_MonthlyTraining_11 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 11 ;
+    sf:monthlyPrecipitationMeanMm 2.927e+02 ;
+    sf:monthlySolarRadiationMean 2.240067e+01 .
+
+sf:LOC011_MonthlyTraining_12 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 12 ;
+    sf:monthlyPrecipitationMeanMm 3.1045e+02 ;
+    sf:monthlySolarRadiationMean 2.195065e+01 .
+
+sf:LOC011_RequestedGeometry a geo:Geometry ;
+    geo:asWKT "POINT (116.140000 -8.580000)"^^geo:wktLiteral .
+
+sf:LOC011_TrainingClimatology_2022_2023 a sf:TrainingPeriodClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:annualizedPrecipitationMm 2.2688e+03 ;
+    sf:hasMonthlyClimatology sf:LOC011_MonthlyTraining_01,
+        sf:LOC011_MonthlyTraining_02,
+        sf:LOC011_MonthlyTraining_03,
+        sf:LOC011_MonthlyTraining_04,
+        sf:LOC011_MonthlyTraining_05,
+        sf:LOC011_MonthlyTraining_06,
+        sf:LOC011_MonthlyTraining_07,
+        sf:LOC011_MonthlyTraining_08,
+        sf:LOC011_MonthlyTraining_09,
+        sf:LOC011_MonthlyTraining_10,
+        sf:LOC011_MonthlyTraining_11,
+        sf:LOC011_MonthlyTraining_12 ;
+    sf:meanDailyPrecipitation 6.21589e+00 ;
+    sf:meanDailySolarRadiation 2.124311e+01 ;
+    sf:meanDailyTemperature 2.789877e+01 ;
+    sf:monthlyRainfallCoefficientOfVariation 6.312098e-01 ;
+    sf:monthlyRainfallPeakMonth 2 ;
+    sf:monthlyRainfallPeakToTroughMm 3.2505e+02 ;
+    sf:monthlyRainfallTroughMonth 7 ;
+    sf:trainingEndDate "2023-12-31"^^xsd:date ;
+    sf:trainingRecords 730 ;
+    sf:trainingStartDate "2022-01-01"^^xsd:date .
+
+sf:LOC011_TrainingRainfallSpectrum a sf:RainfallSeasonalityProfile ;
+    sf:annualRainfallAmplitudeMm 159.379399 ;
+    sf:dominantRainfallHarmonic "ANNUAL" ;
+    sf:semiannualRainfallAmplitudeMm 28.900519 ;
+    sf:semiannualToAnnualRatio 0.181332 .
+
+sf:LOC012 a geo:Feature,
+        sf:Location ;
+    rdfs:label "Kupang" ;
+    dcterms:source <https://doi.org/10.1038/sdata.2018.214> ;
+    geo:hasGeometry sf:LOC012_RequestedGeometry ;
+    prov:wasDerivedFrom <https://open-meteo.com/en/docs/historical-weather-api> ;
+    extclim:koppenGeigerClass "Aw" ;
+    sf:absoluteLatitude 10.25 ;
+    sf:annualRainfallAmplitudeMm 157.028954 ;
+    sf:belongsToRegion sf:Region_Bali_Nusa_Tenggara ;
+    sf:bmkgEvidenceStatus "PIXEL_SPECIFIC_ZOM_NOT_VALIDATED" ;
+    sf:classificationVerificationStatus "EXTERNAL_RASTER_NOT_SAMPLED" ;
+    sf:climateClassificationStatus "unassigned_pending_geospatial_validation" ;
+    sf:datasetRegion "Bali_Nusa_Tenggara" ;
+    sf:distanceToNearestGridKm 703.665 ;
+    sf:dominantRainfallHarmonic "ANNUAL" ;
+    sf:elevationEvidenceStatus "VERIFIED_FROM_ARCHIVED_OPENMETEO_RESPONSE" ;
+    sf:hasGridPoint sf:LOC012_ERA5Grid ;
+    sf:hasLatitudeBand sf:LatitudeBand_Outside5Degrees ;
+    sf:hasTrainingClimatology sf:LOC012_TrainingClimatology_2022_2023 ;
+    sf:hasTrainingRainfallSpectrum sf:LOC012_TrainingRainfallSpectrum ;
+    sf:koppenEvidenceStatus "NOT_SAMPLED_FROM_RASTER" ;
+    sf:latitudeRequested -10.17 ;
+    sf:locationID "LOC012" ;
+    sf:longitudeRequested 123.58 ;
+    sf:nearestGridLocation sf:LOC011,
+        sf:LOC017,
+        sf:LOC020 ;
+    sf:nearestNeighborCount 3 ;
+    sf:openMeteoElevationMeters 23.0 ;
+    sf:semiannualRainfallAmplitudeMm 82.023474 ;
+    sf:semiannualToAnnualRatio 0.522346 ;
+    sf:trainingDerivedRainfallPatternStatus "TRAINING_DERIVED_SPECTRAL_PROXY_NOT_BMKG_ZOM" .
+
+sf:LOC012_ERA5Grid a sosa:FeatureOfInterest,
+        sf:ERA5GridPoint ;
+    geo:asWKT "POINT (123.5 -10.25)"^^geo:wktLiteral ;
+    geo:hasGeometry sf:LOC012_GridGeometry ;
+    sf:gridProvenance "download_manifest" ;
+    sf:isDuplicateGrid false ;
+    sf:latitudeGrid -10.25 ;
+    sf:longitudeGrid 123.5 .
+
+sf:LOC012_GridGeometry a geo:Geometry ;
+    geo:asWKT "POINT (123.500000 -10.250000)"^^geo:wktLiteral .
+
+sf:LOC012_MonthlyTraining_01 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 1 ;
+    sf:monthlyPrecipitationMeanMm 2.8155e+02 ;
+    sf:monthlySolarRadiationMean 1.901726e+01 .
+
+sf:LOC012_MonthlyTraining_02 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 2 ;
+    sf:monthlyPrecipitationMeanMm 4.9275e+02 ;
+    sf:monthlySolarRadiationMean 1.6385e+01 .
+
+sf:LOC012_MonthlyTraining_03 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 3 ;
+    sf:monthlyPrecipitationMeanMm 1.856e+02 ;
+    sf:monthlySolarRadiationMean 2.107323e+01 .
+
+sf:LOC012_MonthlyTraining_04 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 4 ;
+    sf:monthlyPrecipitationMeanMm 1.006e+02 ;
+    sf:monthlySolarRadiationMean 2.005267e+01 .
+
+sf:LOC012_MonthlyTraining_05 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 5 ;
+    sf:monthlyPrecipitationMeanMm 5.75e+00 ;
+    sf:monthlySolarRadiationMean 1.969436e+01 .
+
+sf:LOC012_MonthlyTraining_06 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 6 ;
+    sf:monthlyPrecipitationMeanMm 3.205e+01 ;
+    sf:monthlySolarRadiationMean 1.770183e+01 .
+
+sf:LOC012_MonthlyTraining_07 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 7 ;
+    sf:monthlyPrecipitationMeanMm 8.5e+00 ;
+    sf:monthlySolarRadiationMean 1.839177e+01 .
+
+sf:LOC012_MonthlyTraining_08 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 8 ;
+    sf:monthlyPrecipitationMeanMm 2.55e+00 ;
+    sf:monthlySolarRadiationMean 2.186565e+01 .
+
+sf:LOC012_MonthlyTraining_09 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 9 ;
+    sf:monthlyPrecipitationMeanMm 3.225e+01 ;
+    sf:monthlySolarRadiationMean 2.467967e+01 .
+
+sf:LOC012_MonthlyTraining_10 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 10 ;
+    sf:monthlyPrecipitationMeanMm 4.75e+01 ;
+    sf:monthlySolarRadiationMean 2.478677e+01 .
+
+sf:LOC012_MonthlyTraining_11 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 11 ;
+    sf:monthlyPrecipitationMeanMm 1.1045e+02 ;
+    sf:monthlySolarRadiationMean 2.274517e+01 .
+
+sf:LOC012_MonthlyTraining_12 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 12 ;
+    sf:monthlyPrecipitationMeanMm 1.0795e+02 ;
+    sf:monthlySolarRadiationMean 2.145823e+01 .
+
+sf:LOC012_RequestedGeometry a geo:Geometry ;
+    geo:asWKT "POINT (123.580000 -10.170000)"^^geo:wktLiteral .
+
+sf:LOC012_TrainingClimatology_2022_2023 a sf:TrainingPeriodClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:annualizedPrecipitationMm 1.4075e+03 ;
+    sf:hasMonthlyClimatology sf:LOC012_MonthlyTraining_01,
+        sf:LOC012_MonthlyTraining_02,
+        sf:LOC012_MonthlyTraining_03,
+        sf:LOC012_MonthlyTraining_04,
+        sf:LOC012_MonthlyTraining_05,
+        sf:LOC012_MonthlyTraining_06,
+        sf:LOC012_MonthlyTraining_07,
+        sf:LOC012_MonthlyTraining_08,
+        sf:LOC012_MonthlyTraining_09,
+        sf:LOC012_MonthlyTraining_10,
+        sf:LOC012_MonthlyTraining_11,
+        sf:LOC012_MonthlyTraining_12 ;
+    sf:meanDailyPrecipitation 3.856164e+00 ;
+    sf:meanDailySolarRadiation 2.068237e+01 ;
+    sf:meanDailyTemperature 2.814603e+01 ;
+    sf:monthlyRainfallCoefficientOfVariation 1.179928e+00 ;
+    sf:monthlyRainfallPeakMonth 2 ;
+    sf:monthlyRainfallPeakToTroughMm 4.902e+02 ;
+    sf:monthlyRainfallTroughMonth 8 ;
+    sf:trainingEndDate "2023-12-31"^^xsd:date ;
+    sf:trainingRecords 730 ;
+    sf:trainingStartDate "2022-01-01"^^xsd:date .
+
+sf:LOC012_TrainingRainfallSpectrum a sf:RainfallSeasonalityProfile ;
+    sf:annualRainfallAmplitudeMm 157.028954 ;
+    sf:dominantRainfallHarmonic "ANNUAL" ;
+    sf:semiannualRainfallAmplitudeMm 82.023474 ;
+    sf:semiannualToAnnualRatio 0.522346 .
+
+sf:LOC013_ERA5Grid a sosa:FeatureOfInterest,
+        sf:ERA5GridPoint ;
+    geo:asWKT "POINT (109.25 0.0)"^^geo:wktLiteral ;
+    geo:hasGeometry sf:LOC013_GridGeometry ;
+    sf:gridProvenance "download_manifest" ;
+    sf:isDuplicateGrid false ;
+    sf:latitudeGrid 0.0 ;
+    sf:longitudeGrid 109.25 .
+
+sf:LOC013_GridGeometry a geo:Geometry ;
+    geo:asWKT "POINT (109.250000 0.000000)"^^geo:wktLiteral .
+
+sf:LOC013_MonthlyTraining_01 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 1 ;
+    sf:monthlyPrecipitationMeanMm 1.9665e+02 ;
+    sf:monthlySolarRadiationMean 1.680339e+01 .
+
+sf:LOC013_MonthlyTraining_02 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 2 ;
+    sf:monthlyPrecipitationMeanMm 1.976e+02 ;
+    sf:monthlySolarRadiationMean 1.766911e+01 .
+
+sf:LOC013_MonthlyTraining_03 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 3 ;
+    sf:monthlyPrecipitationMeanMm 2.287e+02 ;
+    sf:monthlySolarRadiationMean 1.843581e+01 .
+
+sf:LOC013_MonthlyTraining_04 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 4 ;
+    sf:monthlyPrecipitationMeanMm 2.1315e+02 ;
+    sf:monthlySolarRadiationMean 1.917683e+01 .
+
+sf:LOC013_MonthlyTraining_05 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 5 ;
+    sf:monthlyPrecipitationMeanMm 1.6485e+02 ;
+    sf:monthlySolarRadiationMean 1.816323e+01 .
+
+sf:LOC013_MonthlyTraining_06 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 6 ;
+    sf:monthlyPrecipitationMeanMm 2.688e+02 ;
+    sf:monthlySolarRadiationMean 1.6208e+01 .
+
+sf:LOC013_MonthlyTraining_07 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 7 ;
+    sf:monthlyPrecipitationMeanMm 2.0005e+02 ;
+    sf:monthlySolarRadiationMean 1.724161e+01 .
+
+sf:LOC013_MonthlyTraining_08 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 8 ;
+    sf:monthlyPrecipitationMeanMm 2.354e+02 ;
+    sf:monthlySolarRadiationMean 1.755081e+01 .
+
+sf:LOC013_MonthlyTraining_09 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 9 ;
+    sf:monthlyPrecipitationMeanMm 2.2105e+02 ;
+    sf:monthlySolarRadiationMean 1.70005e+01 .
+
+sf:LOC013_MonthlyTraining_10 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 10 ;
+    sf:monthlyPrecipitationMeanMm 3.3565e+02 ;
+    sf:monthlySolarRadiationMean 1.589064e+01 .
+
+sf:LOC013_MonthlyTraining_11 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 11 ;
+    sf:monthlyPrecipitationMeanMm 3.542e+02 ;
+    sf:monthlySolarRadiationMean 1.558517e+01 .
+
+sf:LOC013_MonthlyTraining_12 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 12 ;
+    sf:monthlyPrecipitationMeanMm 3.4275e+02 ;
+    sf:monthlySolarRadiationMean 1.555532e+01 .
+
+sf:LOC013_RequestedGeometry a geo:Geometry ;
+    geo:asWKT "POINT (109.330000 -0.030000)"^^geo:wktLiteral .
+
+sf:LOC013_TrainingClimatology_2022_2023 a sf:TrainingPeriodClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:annualizedPrecipitationMm 2.95885e+03 ;
+    sf:hasMonthlyClimatology sf:LOC013_MonthlyTraining_01,
+        sf:LOC013_MonthlyTraining_02,
+        sf:LOC013_MonthlyTraining_03,
+        sf:LOC013_MonthlyTraining_04,
+        sf:LOC013_MonthlyTraining_05,
+        sf:LOC013_MonthlyTraining_06,
+        sf:LOC013_MonthlyTraining_07,
+        sf:LOC013_MonthlyTraining_08,
+        sf:LOC013_MonthlyTraining_09,
+        sf:LOC013_MonthlyTraining_10,
+        sf:LOC013_MonthlyTraining_11,
+        sf:LOC013_MonthlyTraining_12 ;
+    sf:meanDailyPrecipitation 8.106438e+00 ;
+    sf:meanDailySolarRadiation 1.710333e+01 ;
+    sf:meanDailyTemperature 2.680329e+01 ;
+    sf:monthlyRainfallCoefficientOfVariation 2.489312e-01 ;
+    sf:monthlyRainfallPeakMonth 11 ;
+    sf:monthlyRainfallPeakToTroughMm 1.8935e+02 ;
+    sf:monthlyRainfallTroughMonth 5 ;
+    sf:trainingEndDate "2023-12-31"^^xsd:date ;
+    sf:trainingRecords 730 ;
+    sf:trainingStartDate "2022-01-01"^^xsd:date .
+
+sf:LOC013_TrainingRainfallSpectrum a sf:RainfallSeasonalityProfile ;
+    sf:annualRainfallAmplitudeMm 59.790034 ;
+    sf:dominantRainfallHarmonic "ANNUAL" ;
+    sf:semiannualRainfallAmplitudeMm 40.524193 ;
+    sf:semiannualToAnnualRatio 0.677775 .
+
+sf:LOC014_ERA5Grid a sosa:FeatureOfInterest,
+        sf:ERA5GridPoint ;
+    geo:asWKT "POINT (114.0 -2.25)"^^geo:wktLiteral ;
+    geo:hasGeometry sf:LOC014_GridGeometry ;
+    sf:gridProvenance "download_manifest" ;
+    sf:isDuplicateGrid false ;
+    sf:latitudeGrid -2.25 ;
+    sf:longitudeGrid 114.0 .
+
+sf:LOC014_GridGeometry a geo:Geometry ;
+    geo:asWKT "POINT (114.000000 -2.250000)"^^geo:wktLiteral .
+
+sf:LOC014_MonthlyTraining_01 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 1 ;
+    sf:monthlyPrecipitationMeanMm 2.48e+02 ;
+    sf:monthlySolarRadiationMean 1.643774e+01 .
+
+sf:LOC014_MonthlyTraining_02 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 2 ;
+    sf:monthlyPrecipitationMeanMm 2.7865e+02 ;
+    sf:monthlySolarRadiationMean 1.679607e+01 .
+
+sf:LOC014_MonthlyTraining_03 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 3 ;
+    sf:monthlyPrecipitationMeanMm 3.8625e+02 ;
+    sf:monthlySolarRadiationMean 1.655145e+01 .
+
+sf:LOC014_MonthlyTraining_04 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 4 ;
+    sf:monthlyPrecipitationMeanMm 2.8685e+02 ;
+    sf:monthlySolarRadiationMean 1.715133e+01 .
+
+sf:LOC014_MonthlyTraining_05 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 5 ;
+    sf:monthlyPrecipitationMeanMm 2.224e+02 ;
+    sf:monthlySolarRadiationMean 1.672016e+01 .
+
+sf:LOC014_MonthlyTraining_06 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 6 ;
+    sf:monthlyPrecipitationMeanMm 1.983e+02 ;
+    sf:monthlySolarRadiationMean 1.625217e+01 .
+
+sf:LOC014_MonthlyTraining_07 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 7 ;
+    sf:monthlyPrecipitationMeanMm 1.4605e+02 ;
+    sf:monthlySolarRadiationMean 1.629548e+01 .
+
+sf:LOC014_MonthlyTraining_08 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 8 ;
+    sf:monthlyPrecipitationMeanMm 8.145e+01 ;
+    sf:monthlySolarRadiationMean 1.914516e+01 .
+
+sf:LOC014_MonthlyTraining_09 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 9 ;
+    sf:monthlyPrecipitationMeanMm 1.9705e+02 ;
+    sf:monthlySolarRadiationMean 1.886267e+01 .
+
+sf:LOC014_MonthlyTraining_10 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 10 ;
+    sf:monthlyPrecipitationMeanMm 2.282e+02 ;
+    sf:monthlySolarRadiationMean 1.801806e+01 .
+
+sf:LOC014_MonthlyTraining_11 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 11 ;
+    sf:monthlyPrecipitationMeanMm 3.616e+02 ;
+    sf:monthlySolarRadiationMean 1.6612e+01 .
+
+sf:LOC014_MonthlyTraining_12 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 12 ;
+    sf:monthlyPrecipitationMeanMm 2.951e+02 ;
+    sf:monthlySolarRadiationMean 1.652597e+01 .
+
+sf:LOC014_RequestedGeometry a geo:Geometry ;
+    geo:asWKT "POINT (113.910000 -2.200000)"^^geo:wktLiteral .
+
+sf:LOC014_TrainingClimatology_2022_2023 a sf:TrainingPeriodClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:annualizedPrecipitationMm 2.9299e+03 ;
+    sf:hasMonthlyClimatology sf:LOC014_MonthlyTraining_01,
+        sf:LOC014_MonthlyTraining_02,
+        sf:LOC014_MonthlyTraining_03,
+        sf:LOC014_MonthlyTraining_04,
+        sf:LOC014_MonthlyTraining_05,
+        sf:LOC014_MonthlyTraining_06,
+        sf:LOC014_MonthlyTraining_07,
+        sf:LOC014_MonthlyTraining_08,
+        sf:LOC014_MonthlyTraining_09,
+        sf:LOC014_MonthlyTraining_10,
+        sf:LOC014_MonthlyTraining_11,
+        sf:LOC014_MonthlyTraining_12 ;
+    sf:meanDailyPrecipitation 8.027123e+00 ;
+    sf:meanDailySolarRadiation 1.711548e+01 ;
+    sf:meanDailyTemperature 2.727096e+01 ;
+    sf:monthlyRainfallCoefficientOfVariation 3.359853e-01 ;
+    sf:monthlyRainfallPeakMonth 3 ;
+    sf:monthlyRainfallPeakToTroughMm 3.048e+02 ;
+    sf:monthlyRainfallTroughMonth 8 ;
+    sf:trainingEndDate "2023-12-31"^^xsd:date ;
+    sf:trainingRecords 730 ;
+    sf:trainingStartDate "2022-01-01"^^xsd:date .
+
+sf:LOC014_TrainingRainfallSpectrum a sf:RainfallSeasonalityProfile ;
+    sf:annualRainfallAmplitudeMm 90.422237 ;
+    sf:dominantRainfallHarmonic "ANNUAL" ;
+    sf:semiannualRainfallAmplitudeMm 50.192798 ;
+    sf:semiannualToAnnualRatio 0.555094 .
+
+sf:LOC015_ERA5Grid a sosa:FeatureOfInterest,
+        sf:ERA5GridPoint ;
+    geo:asWKT "POINT (114.5 -3.25)"^^geo:wktLiteral ;
+    geo:hasGeometry sf:LOC015_GridGeometry ;
+    sf:gridProvenance "download_manifest" ;
+    sf:isDuplicateGrid false ;
+    sf:latitudeGrid -3.25 ;
+    sf:longitudeGrid 114.5 .
+
+sf:LOC015_GridGeometry a geo:Geometry ;
+    geo:asWKT "POINT (114.500000 -3.250000)"^^geo:wktLiteral .
+
+sf:LOC015_MonthlyTraining_01 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 1 ;
+    sf:monthlyPrecipitationMeanMm 2.903e+02 ;
+    sf:monthlySolarRadiationMean 1.579194e+01 .
+
+sf:LOC015_MonthlyTraining_02 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 2 ;
+    sf:monthlyPrecipitationMeanMm 2.775e+02 ;
+    sf:monthlySolarRadiationMean 1.592214e+01 .
+
+sf:LOC015_MonthlyTraining_03 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 3 ;
+    sf:monthlyPrecipitationMeanMm 3.676e+02 ;
+    sf:monthlySolarRadiationMean 1.671484e+01 .
+
+sf:LOC015_MonthlyTraining_04 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 4 ;
+    sf:monthlyPrecipitationMeanMm 2.4755e+02 ;
+    sf:monthlySolarRadiationMean 1.770183e+01 .
+
+sf:LOC015_MonthlyTraining_05 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 5 ;
+    sf:monthlyPrecipitationMeanMm 1.5545e+02 ;
+    sf:monthlySolarRadiationMean 1.733677e+01 .
+
+sf:LOC015_MonthlyTraining_06 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 6 ;
+    sf:monthlyPrecipitationMeanMm 1.1035e+02 ;
+    sf:monthlySolarRadiationMean 1.641183e+01 .
+
+sf:LOC015_MonthlyTraining_07 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 7 ;
+    sf:monthlyPrecipitationMeanMm 1.549e+02 ;
+    sf:monthlySolarRadiationMean 1.663145e+01 .
+
+sf:LOC015_MonthlyTraining_08 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 8 ;
+    sf:monthlyPrecipitationMeanMm 6.91e+01 ;
+    sf:monthlySolarRadiationMean 1.95821e+01 .
+
+sf:LOC015_MonthlyTraining_09 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 9 ;
+    sf:monthlyPrecipitationMeanMm 1.0875e+02 ;
+    sf:monthlySolarRadiationMean 1.976017e+01 .
+
+sf:LOC015_MonthlyTraining_10 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 10 ;
+    sf:monthlyPrecipitationMeanMm 1.7575e+02 ;
+    sf:monthlySolarRadiationMean 1.888306e+01 .
+
+sf:LOC015_MonthlyTraining_11 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 11 ;
+    sf:monthlyPrecipitationMeanMm 2.3365e+02 ;
+    sf:monthlySolarRadiationMean 1.694033e+01 .
+
+sf:LOC015_MonthlyTraining_12 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 12 ;
+    sf:monthlyPrecipitationMeanMm 2.977e+02 ;
+    sf:monthlySolarRadiationMean 1.670339e+01 .
+
+sf:LOC015_RequestedGeometry a geo:Geometry ;
+    geo:asWKT "POINT (114.590000 -3.320000)"^^geo:wktLiteral .
+
+sf:LOC015_TrainingClimatology_2022_2023 a sf:TrainingPeriodClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:annualizedPrecipitationMm 2.4886e+03 ;
+    sf:hasMonthlyClimatology sf:LOC015_MonthlyTraining_01,
+        sf:LOC015_MonthlyTraining_02,
+        sf:LOC015_MonthlyTraining_03,
+        sf:LOC015_MonthlyTraining_04,
+        sf:LOC015_MonthlyTraining_05,
+        sf:LOC015_MonthlyTraining_06,
+        sf:LOC015_MonthlyTraining_07,
+        sf:LOC015_MonthlyTraining_08,
+        sf:LOC015_MonthlyTraining_09,
+        sf:LOC015_MonthlyTraining_10,
+        sf:LOC015_MonthlyTraining_11,
+        sf:LOC015_MonthlyTraining_12 ;
+    sf:meanDailyPrecipitation 6.818082e+00 ;
+    sf:meanDailySolarRadiation 1.737314e+01 ;
+    sf:meanDailyTemperature 2.743795e+01 ;
+    sf:monthlyRainfallCoefficientOfVariation 4.236765e-01 ;
+    sf:monthlyRainfallPeakMonth 3 ;
+    sf:monthlyRainfallPeakToTroughMm 2.985e+02 ;
+    sf:monthlyRainfallTroughMonth 8 ;
+    sf:trainingEndDate "2023-12-31"^^xsd:date ;
+    sf:trainingRecords 730 ;
+    sf:trainingStartDate "2022-01-01"^^xsd:date .
+
+sf:LOC015_TrainingRainfallSpectrum a sf:RainfallSeasonalityProfile ;
+    sf:annualRainfallAmplitudeMm 114.88816 ;
+    sf:dominantRainfallHarmonic "ANNUAL" ;
+    sf:semiannualRainfallAmplitudeMm 6.711267 ;
+    sf:semiannualToAnnualRatio 0.058416 .
+
+sf:LOC016_ERA5Grid a sosa:FeatureOfInterest,
+        sf:ERA5GridPoint ;
+    geo:asWKT "POINT (116.75 -1.25)"^^geo:wktLiteral ;
+    geo:hasGeometry sf:LOC016_GridGeometry ;
+    sf:gridProvenance "manual_retry_reported_api_grid" ;
+    sf:isDuplicateGrid false ;
+    sf:latitudeGrid -1.25 ;
+    sf:longitudeGrid 116.75 .
+
+sf:LOC016_GridGeometry a geo:Geometry ;
+    geo:asWKT "POINT (116.750000 -1.250000)"^^geo:wktLiteral .
+
+sf:LOC016_MonthlyTraining_01 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 1 ;
+    sf:monthlyPrecipitationMeanMm 2.8215e+02 ;
+    sf:monthlySolarRadiationMean 1.693661e+01 .
+
+sf:LOC016_MonthlyTraining_02 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 2 ;
+    sf:monthlyPrecipitationMeanMm 2.6555e+02 ;
+    sf:monthlySolarRadiationMean 1.681732e+01 .
+
+sf:LOC016_MonthlyTraining_03 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 3 ;
+    sf:monthlyPrecipitationMeanMm 3.0345e+02 ;
+    sf:monthlySolarRadiationMean 1.764258e+01 .
+
+sf:LOC016_MonthlyTraining_04 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 4 ;
+    sf:monthlyPrecipitationMeanMm 2.486e+02 ;
+    sf:monthlySolarRadiationMean 1.7821e+01 .
+
+sf:LOC016_MonthlyTraining_05 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 5 ;
+    sf:monthlyPrecipitationMeanMm 2.0365e+02 ;
+    sf:monthlySolarRadiationMean 1.656193e+01 .
+
+sf:LOC016_MonthlyTraining_06 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 6 ;
+    sf:monthlyPrecipitationMeanMm 1.8715e+02 ;
+    sf:monthlySolarRadiationMean 1.628433e+01 .
+
+sf:LOC016_MonthlyTraining_07 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 7 ;
+    sf:monthlyPrecipitationMeanMm 1.5575e+02 ;
+    sf:monthlySolarRadiationMean 1.580693e+01 .
+
+sf:LOC016_MonthlyTraining_08 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 8 ;
+    sf:monthlyPrecipitationMeanMm 1.128e+02 ;
+    sf:monthlySolarRadiationMean 1.858968e+01 .
+
+sf:LOC016_MonthlyTraining_09 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 9 ;
+    sf:monthlyPrecipitationMeanMm 1.2635e+02 ;
+    sf:monthlySolarRadiationMean 1.948183e+01 .
+
+sf:LOC016_MonthlyTraining_10 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 10 ;
+    sf:monthlyPrecipitationMeanMm 1.5075e+02 ;
+    sf:monthlySolarRadiationMean 1.914758e+01 .
+
+sf:LOC016_MonthlyTraining_11 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 11 ;
+    sf:monthlyPrecipitationMeanMm 3.1065e+02 ;
+    sf:monthlySolarRadiationMean 1.7427e+01 .
+
+sf:LOC016_MonthlyTraining_12 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 12 ;
+    sf:monthlyPrecipitationMeanMm 2.7005e+02 ;
+    sf:monthlySolarRadiationMean 1.751452e+01 .
+
+sf:LOC016_RequestedGeometry a geo:Geometry ;
+    geo:asWKT "POINT (116.830000 -1.270000)"^^geo:wktLiteral .
+
+sf:LOC016_TrainingClimatology_2022_2023 a sf:TrainingPeriodClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:annualizedPrecipitationMm 2.6169e+03 ;
+    sf:hasMonthlyClimatology sf:LOC016_MonthlyTraining_01,
+        sf:LOC016_MonthlyTraining_02,
+        sf:LOC016_MonthlyTraining_03,
+        sf:LOC016_MonthlyTraining_04,
+        sf:LOC016_MonthlyTraining_05,
+        sf:LOC016_MonthlyTraining_06,
+        sf:LOC016_MonthlyTraining_07,
+        sf:LOC016_MonthlyTraining_08,
+        sf:LOC016_MonthlyTraining_09,
+        sf:LOC016_MonthlyTraining_10,
+        sf:LOC016_MonthlyTraining_11,
+        sf:LOC016_MonthlyTraining_12 ;
+    sf:meanDailyPrecipitation 7.169589e+00 ;
+    sf:meanDailySolarRadiation 1.750549e+01 ;
+    sf:meanDailyTemperature 2.744795e+01 ;
+    sf:monthlyRainfallCoefficientOfVariation 3.10246e-01 ;
+    sf:monthlyRainfallPeakMonth 11 ;
+    sf:monthlyRainfallPeakToTroughMm 1.9785e+02 ;
+    sf:monthlyRainfallTroughMonth 8 ;
+    sf:trainingEndDate "2023-12-31"^^xsd:date ;
+    sf:trainingRecords 730 ;
+    sf:trainingStartDate "2022-01-01"^^xsd:date .
+
+sf:LOC016_TrainingRainfallSpectrum a sf:RainfallSeasonalityProfile ;
+    sf:annualRainfallAmplitudeMm 85.101144 ;
+    sf:dominantRainfallHarmonic "ANNUAL" ;
+    sf:semiannualRainfallAmplitudeMm 23.722758 ;
+    sf:semiannualToAnnualRatio 0.27876 .
+
+sf:LOC017_ERA5Grid a sosa:FeatureOfInterest,
+        sf:ERA5GridPoint ;
+    geo:asWKT "POINT (119.5 -5.25)"^^geo:wktLiteral ;
+    geo:hasGeometry sf:LOC017_GridGeometry ;
+    sf:gridProvenance "download_manifest" ;
+    sf:isDuplicateGrid false ;
+    sf:latitudeGrid -5.25 ;
+    sf:longitudeGrid 119.5 .
+
+sf:LOC017_GridGeometry a geo:Geometry ;
+    geo:asWKT "POINT (119.500000 -5.250000)"^^geo:wktLiteral .
+
+sf:LOC017_MonthlyTraining_01 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 1 ;
+    sf:monthlyPrecipitationMeanMm 3.6235e+02 ;
+    sf:monthlySolarRadiationMean 1.462968e+01 .
+
+sf:LOC017_MonthlyTraining_02 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 2 ;
+    sf:monthlyPrecipitationMeanMm 4.804e+02 ;
+    sf:monthlySolarRadiationMean 1.448946e+01 .
+
+sf:LOC017_MonthlyTraining_03 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 3 ;
+    sf:monthlyPrecipitationMeanMm 2.4755e+02 ;
+    sf:monthlySolarRadiationMean 1.730597e+01 .
+
+sf:LOC017_MonthlyTraining_04 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 4 ;
+    sf:monthlyPrecipitationMeanMm 1.956e+02 ;
+    sf:monthlySolarRadiationMean 1.73505e+01 .
+
+sf:LOC017_MonthlyTraining_05 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 5 ;
+    sf:monthlyPrecipitationMeanMm 2.477e+02 ;
+    sf:monthlySolarRadiationMean 1.640403e+01 .
+
+sf:LOC017_MonthlyTraining_06 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 6 ;
+    sf:monthlyPrecipitationMeanMm 2.274e+02 ;
+    sf:monthlySolarRadiationMean 1.548683e+01 .
+
+sf:LOC017_MonthlyTraining_07 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 7 ;
+    sf:monthlyPrecipitationMeanMm 1.7695e+02 ;
+    sf:monthlySolarRadiationMean 1.623387e+01 .
+
+sf:LOC017_MonthlyTraining_08 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 8 ;
+    sf:monthlyPrecipitationMeanMm 8.08e+01 ;
+    sf:monthlySolarRadiationMean 2.015177e+01 .
+
+sf:LOC017_MonthlyTraining_09 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 9 ;
+    sf:monthlyPrecipitationMeanMm 1.029e+02 ;
+    sf:monthlySolarRadiationMean 2.249383e+01 .
+
+sf:LOC017_MonthlyTraining_10 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 10 ;
+    sf:monthlyPrecipitationMeanMm 1.8045e+02 ;
+    sf:monthlySolarRadiationMean 2.060855e+01 .
+
+sf:LOC017_MonthlyTraining_11 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 11 ;
+    sf:monthlyPrecipitationMeanMm 2.2125e+02 ;
+    sf:monthlySolarRadiationMean 1.849983e+01 .
+
+sf:LOC017_MonthlyTraining_12 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 12 ;
+    sf:monthlyPrecipitationMeanMm 3.639e+02 ;
+    sf:monthlySolarRadiationMean 1.653145e+01 .
+
+sf:LOC017_RequestedGeometry a geo:Geometry ;
+    geo:asWKT "POINT (119.430000 -5.150000)"^^geo:wktLiteral .
+
+sf:LOC017_TrainingClimatology_2022_2023 a sf:TrainingPeriodClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:annualizedPrecipitationMm 2.88725e+03 ;
+    sf:hasMonthlyClimatology sf:LOC017_MonthlyTraining_01,
+        sf:LOC017_MonthlyTraining_02,
+        sf:LOC017_MonthlyTraining_03,
+        sf:LOC017_MonthlyTraining_04,
+        sf:LOC017_MonthlyTraining_05,
+        sf:LOC017_MonthlyTraining_06,
+        sf:LOC017_MonthlyTraining_07,
+        sf:LOC017_MonthlyTraining_08,
+        sf:LOC017_MonthlyTraining_09,
+        sf:LOC017_MonthlyTraining_10,
+        sf:LOC017_MonthlyTraining_11,
+        sf:LOC017_MonthlyTraining_12 ;
+    sf:meanDailyPrecipitation 7.910274e+00 ;
+    sf:meanDailySolarRadiation 1.753003e+01 ;
+    sf:meanDailyTemperature 2.768945e+01 ;
+    sf:monthlyRainfallCoefficientOfVariation 4.527037e-01 ;
+    sf:monthlyRainfallPeakMonth 2 ;
+    sf:monthlyRainfallPeakToTroughMm 3.996e+02 ;
+    sf:monthlyRainfallTroughMonth 8 ;
+    sf:trainingEndDate "2023-12-31"^^xsd:date ;
+    sf:trainingRecords 730 ;
+    sf:trainingStartDate "2022-01-01"^^xsd:date .
+
+sf:LOC017_TrainingRainfallSpectrum a sf:RainfallSeasonalityProfile ;
+    sf:annualRainfallAmplitudeMm 127.944882 ;
+    sf:dominantRainfallHarmonic "ANNUAL" ;
+    sf:semiannualRainfallAmplitudeMm 59.00318 ;
+    sf:semiannualToAnnualRatio 0.461161 .
+
+sf:LOC018_ERA5Grid a sosa:FeatureOfInterest,
+        sf:ERA5GridPoint ;
+    geo:asWKT "POINT (119.75 -1.0)"^^geo:wktLiteral ;
+    geo:hasGeometry sf:LOC018_GridGeometry ;
+    sf:gridProvenance "download_manifest" ;
+    sf:isDuplicateGrid false ;
+    sf:latitudeGrid -1.0 ;
+    sf:longitudeGrid 119.75 .
+
+sf:LOC018_GridGeometry a geo:Geometry ;
+    geo:asWKT "POINT (119.750000 -1.000000)"^^geo:wktLiteral .
+
+sf:LOC018_MonthlyTraining_01 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 1 ;
+    sf:monthlyPrecipitationMeanMm 1.6295e+02 ;
+    sf:monthlySolarRadiationMean 1.676274e+01 .
+
+sf:LOC018_MonthlyTraining_02 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 2 ;
+    sf:monthlyPrecipitationMeanMm 2.029e+02 ;
+    sf:monthlySolarRadiationMean 1.668679e+01 .
+
+sf:LOC018_MonthlyTraining_03 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 3 ;
+    sf:monthlyPrecipitationMeanMm 3.1135e+02 ;
+    sf:monthlySolarRadiationMean 1.708629e+01 .
+
+sf:LOC018_MonthlyTraining_04 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 4 ;
+    sf:monthlyPrecipitationMeanMm 1.98e+02 ;
+    sf:monthlySolarRadiationMean 1.852733e+01 .
+
+sf:LOC018_MonthlyTraining_05 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 5 ;
+    sf:monthlyPrecipitationMeanMm 3.0985e+02 ;
+    sf:monthlySolarRadiationMean 1.610161e+01 .
+
+sf:LOC018_MonthlyTraining_06 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 6 ;
+    sf:monthlyPrecipitationMeanMm 3.613e+02 ;
+    sf:monthlySolarRadiationMean 1.576433e+01 .
+
+sf:LOC018_MonthlyTraining_07 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 7 ;
+    sf:monthlyPrecipitationMeanMm 2.9995e+02 ;
+    sf:monthlySolarRadiationMean 1.516e+01 .
+
+sf:LOC018_MonthlyTraining_08 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 8 ;
+    sf:monthlyPrecipitationMeanMm 3.5425e+02 ;
+    sf:monthlySolarRadiationMean 1.805677e+01 .
+
+sf:LOC018_MonthlyTraining_09 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 9 ;
+    sf:monthlyPrecipitationMeanMm 4.768e+02 ;
+    sf:monthlySolarRadiationMean 1.824783e+01 .
+
+sf:LOC018_MonthlyTraining_10 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 10 ;
+    sf:monthlyPrecipitationMeanMm 3.5205e+02 ;
+    sf:monthlySolarRadiationMean 1.962242e+01 .
+
+sf:LOC018_MonthlyTraining_11 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 11 ;
+    sf:monthlyPrecipitationMeanMm 3.1435e+02 ;
+    sf:monthlySolarRadiationMean 1.738267e+01 .
+
+sf:LOC018_MonthlyTraining_12 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 12 ;
+    sf:monthlyPrecipitationMeanMm 2.161e+02 ;
+    sf:monthlySolarRadiationMean 1.710532e+01 .
+
+sf:LOC018_RequestedGeometry a geo:Geometry ;
+    geo:asWKT "POINT (119.870000 -0.900000)"^^geo:wktLiteral .
+
+sf:LOC018_TrainingClimatology_2022_2023 a sf:TrainingPeriodClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:annualizedPrecipitationMm 3.55985e+03 ;
+    sf:hasMonthlyClimatology sf:LOC018_MonthlyTraining_01,
+        sf:LOC018_MonthlyTraining_02,
+        sf:LOC018_MonthlyTraining_03,
+        sf:LOC018_MonthlyTraining_04,
+        sf:LOC018_MonthlyTraining_05,
+        sf:LOC018_MonthlyTraining_06,
+        sf:LOC018_MonthlyTraining_07,
+        sf:LOC018_MonthlyTraining_08,
+        sf:LOC018_MonthlyTraining_09,
+        sf:LOC018_MonthlyTraining_10,
+        sf:LOC018_MonthlyTraining_11,
+        sf:LOC018_MonthlyTraining_12 ;
+    sf:meanDailyPrecipitation 9.753014e+00 ;
+    sf:meanDailySolarRadiation 1.720999e+01 ;
+    sf:meanDailyTemperature 2.814452e+01 ;
+    sf:monthlyRainfallCoefficientOfVariation 2.863966e-01 ;
+    sf:monthlyRainfallPeakMonth 9 ;
+    sf:monthlyRainfallPeakToTroughMm 3.1385e+02 ;
+    sf:monthlyRainfallTroughMonth 1 ;
+    sf:trainingEndDate "2023-12-31"^^xsd:date ;
+    sf:trainingRecords 730 ;
+    sf:trainingStartDate "2022-01-01"^^xsd:date .
+
+sf:LOC018_TrainingRainfallSpectrum a sf:RainfallSeasonalityProfile ;
+    sf:annualRainfallAmplitudeMm 93.920436 ;
+    sf:dominantRainfallHarmonic "ANNUAL" ;
+    sf:semiannualRainfallAmplitudeMm 43.007063 ;
+    sf:semiannualToAnnualRatio 0.45791 .
+
+sf:LOC019 a geo:Feature,
+        sf:Location ;
+    rdfs:label "Manado" ;
+    dcterms:source <https://doi.org/10.1038/sdata.2018.214> ;
+    geo:hasGeometry sf:LOC019_RequestedGeometry ;
+    prov:wasDerivedFrom <https://open-meteo.com/en/docs/historical-weather-api> ;
+    extclim:koppenGeigerClass "Af" ;
+    sf:absoluteLatitude 1.5 ;
+    sf:annualRainfallAmplitudeMm 81.224804 ;
+    sf:belongsToRegion sf:Region_Sulawesi ;
+    sf:bmkgEvidenceStatus "PIXEL_SPECIFIC_ZOM_NOT_VALIDATED" ;
+    sf:classificationVerificationStatus "EXTERNAL_RASTER_NOT_SAMPLED" ;
+    sf:climateClassificationStatus "unassigned_pending_geospatial_validation" ;
+    sf:datasetRegion "Sulawesi" ;
+    sf:distanceToNearestGridKm 646.536 ;
+    sf:dominantRainfallHarmonic "ANNUAL" ;
+    sf:elevationEvidenceStatus "VERIFIED_FROM_ARCHIVED_OPENMETEO_RESPONSE" ;
+    sf:hasGridPoint sf:LOC019_ERA5Grid ;
+    sf:hasLatitudeBand sf:LatitudeBand_EquatorialProximity ;
+    sf:hasTrainingClimatology sf:LOC019_TrainingClimatology_2022_2023 ;
+    sf:hasTrainingRainfallSpectrum sf:LOC019_TrainingRainfallSpectrum ;
+    sf:koppenEvidenceStatus "NOT_SAMPLED_FROM_RASTER" ;
+    sf:latitudeRequested 1.48 ;
+    sf:locationID "LOC019" ;
+    sf:longitudeRequested 124.84 ;
+    sf:nearestGridLocation sf:LOC018,
+        sf:LOC020,
+        sf:LOC021 ;
+    sf:nearestNeighborCount 3 ;
+    sf:openMeteoElevationMeters 41.0 ;
+    sf:semiannualRainfallAmplitudeMm 10.149562 ;
+    sf:semiannualToAnnualRatio 0.124956 ;
+    sf:trainingDerivedRainfallPatternStatus "TRAINING_DERIVED_SPECTRAL_PROXY_NOT_BMKG_ZOM" .
+
+sf:LOC019_ERA5Grid a sosa:FeatureOfInterest,
+        sf:ERA5GridPoint ;
+    geo:asWKT "POINT (125.0 1.5)"^^geo:wktLiteral ;
+    geo:hasGeometry sf:LOC019_GridGeometry ;
+    sf:gridProvenance "download_manifest" ;
+    sf:isDuplicateGrid false ;
+    sf:latitudeGrid 1.5 ;
+    sf:longitudeGrid 125.0 .
+
+sf:LOC019_GridGeometry a geo:Geometry ;
+    geo:asWKT "POINT (125.000000 1.500000)"^^geo:wktLiteral .
+
+sf:LOC019_MonthlyTraining_01 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 1 ;
+    sf:monthlyPrecipitationMeanMm 2.8895e+02 ;
+    sf:monthlySolarRadiationMean 1.812516e+01 .
+
+sf:LOC019_MonthlyTraining_02 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 2 ;
+    sf:monthlyPrecipitationMeanMm 4.2475e+02 ;
+    sf:monthlySolarRadiationMean 1.70875e+01 .
+
+sf:LOC019_MonthlyTraining_03 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 3 ;
+    sf:monthlyPrecipitationMeanMm 4.0125e+02 ;
+    sf:monthlySolarRadiationMean 1.978016e+01 .
+
+sf:LOC019_MonthlyTraining_04 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 4 ;
+    sf:monthlyPrecipitationMeanMm 2.73e+02 ;
+    sf:monthlySolarRadiationMean 2.1085e+01 .
+
+sf:LOC019_MonthlyTraining_05 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 5 ;
+    sf:monthlyPrecipitationMeanMm 3.655e+02 ;
+    sf:monthlySolarRadiationMean 1.853177e+01 .
+
+sf:LOC019_MonthlyTraining_06 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 6 ;
+    sf:monthlyPrecipitationMeanMm 2.6305e+02 ;
+    sf:monthlySolarRadiationMean 1.897533e+01 .
+
+sf:LOC019_MonthlyTraining_07 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 7 ;
+    sf:monthlyPrecipitationMeanMm 2.953e+02 ;
+    sf:monthlySolarRadiationMean 1.754193e+01 .
+
+sf:LOC019_MonthlyTraining_08 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 8 ;
+    sf:monthlyPrecipitationMeanMm 1.854e+02 ;
+    sf:monthlySolarRadiationMean 2.0895e+01 .
+
+sf:LOC019_MonthlyTraining_09 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 9 ;
+    sf:monthlyPrecipitationMeanMm 2.2105e+02 ;
+    sf:monthlySolarRadiationMean 2.231983e+01 .
+
+sf:LOC019_MonthlyTraining_10 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 10 ;
+    sf:monthlyPrecipitationMeanMm 1.8805e+02 ;
+    sf:monthlySolarRadiationMean 2.311048e+01 .
+
+sf:LOC019_MonthlyTraining_11 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 11 ;
+    sf:monthlyPrecipitationMeanMm 3.1655e+02 ;
+    sf:monthlySolarRadiationMean 1.98175e+01 .
+
+sf:LOC019_MonthlyTraining_12 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 12 ;
+    sf:monthlyPrecipitationMeanMm 3.0335e+02 ;
+    sf:monthlySolarRadiationMean 1.924984e+01 .
+
+sf:LOC019_RequestedGeometry a geo:Geometry ;
+    geo:asWKT "POINT (124.840000 1.480000)"^^geo:wktLiteral .
+
+sf:LOC019_TrainingClimatology_2022_2023 a sf:TrainingPeriodClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:annualizedPrecipitationMm 3.5262e+03 ;
+    sf:hasMonthlyClimatology sf:LOC019_MonthlyTraining_01,
+        sf:LOC019_MonthlyTraining_02,
+        sf:LOC019_MonthlyTraining_03,
+        sf:LOC019_MonthlyTraining_04,
+        sf:LOC019_MonthlyTraining_05,
+        sf:LOC019_MonthlyTraining_06,
+        sf:LOC019_MonthlyTraining_07,
+        sf:LOC019_MonthlyTraining_08,
+        sf:LOC019_MonthlyTraining_09,
+        sf:LOC019_MonthlyTraining_10,
+        sf:LOC019_MonthlyTraining_11,
+        sf:LOC019_MonthlyTraining_12 ;
+    sf:meanDailyPrecipitation 9.660822e+00 ;
+    sf:meanDailySolarRadiation 1.972232e+01 ;
+    sf:meanDailyTemperature 2.781301e+01 ;
+    sf:monthlyRainfallCoefficientOfVariation 2.486691e-01 ;
+    sf:monthlyRainfallPeakMonth 2 ;
+    sf:monthlyRainfallPeakToTroughMm 2.3935e+02 ;
+    sf:monthlyRainfallTroughMonth 8 ;
+    sf:trainingEndDate "2023-12-31"^^xsd:date ;
+    sf:trainingRecords 730 ;
+    sf:trainingStartDate "2022-01-01"^^xsd:date .
+
+sf:LOC019_TrainingRainfallSpectrum a sf:RainfallSeasonalityProfile ;
+    sf:annualRainfallAmplitudeMm 81.224804 ;
+    sf:dominantRainfallHarmonic "ANNUAL" ;
+    sf:semiannualRainfallAmplitudeMm 10.149562 ;
+    sf:semiannualToAnnualRatio 0.124956 .
+
+sf:LOC020_ERA5Grid a sosa:FeatureOfInterest,
+        sf:ERA5GridPoint ;
+    geo:asWKT "POINT (122.5 -4.0)"^^geo:wktLiteral ;
+    geo:hasGeometry sf:LOC020_GridGeometry ;
+    sf:gridProvenance "download_manifest" ;
+    sf:isDuplicateGrid false ;
+    sf:latitudeGrid -4.0 ;
+    sf:longitudeGrid 122.5 .
+
+sf:LOC020_GridGeometry a geo:Geometry ;
+    geo:asWKT "POINT (122.500000 -4.000000)"^^geo:wktLiteral .
+
+sf:LOC020_MonthlyTraining_01 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 1 ;
+    sf:monthlyPrecipitationMeanMm 2.487e+02 ;
+    sf:monthlySolarRadiationMean 2.042419e+01 .
+
+sf:LOC020_MonthlyTraining_02 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 2 ;
+    sf:monthlyPrecipitationMeanMm 2.6945e+02 ;
+    sf:monthlySolarRadiationMean 1.892607e+01 .
+
+sf:LOC020_MonthlyTraining_03 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 3 ;
+    sf:monthlyPrecipitationMeanMm 3.3745e+02 ;
+    sf:monthlySolarRadiationMean 2.009613e+01 .
+
+sf:LOC020_MonthlyTraining_04 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 4 ;
+    sf:monthlyPrecipitationMeanMm 2.553e+02 ;
+    sf:monthlySolarRadiationMean 1.910583e+01 .
+
+sf:LOC020_MonthlyTraining_05 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 5 ;
+    sf:monthlyPrecipitationMeanMm 4.01e+02 ;
+    sf:monthlySolarRadiationMean 1.633113e+01 .
+
+sf:LOC020_MonthlyTraining_06 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 6 ;
+    sf:monthlyPrecipitationMeanMm 3.2935e+02 ;
+    sf:monthlySolarRadiationMean 1.436217e+01 .
+
+sf:LOC020_MonthlyTraining_07 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 7 ;
+    sf:monthlyPrecipitationMeanMm 2.993e+02 ;
+    sf:monthlySolarRadiationMean 1.465516e+01 .
+
+sf:LOC020_MonthlyTraining_08 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 8 ;
+    sf:monthlyPrecipitationMeanMm 1.5755e+02 ;
+    sf:monthlySolarRadiationMean 1.743968e+01 .
+
+sf:LOC020_MonthlyTraining_09 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 9 ;
+    sf:monthlyPrecipitationMeanMm 1.078e+02 ;
+    sf:monthlySolarRadiationMean 2.036833e+01 .
+
+sf:LOC020_MonthlyTraining_10 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 10 ;
+    sf:monthlyPrecipitationMeanMm 1.526e+02 ;
+    sf:monthlySolarRadiationMean 2.207677e+01 .
+
+sf:LOC020_MonthlyTraining_11 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 11 ;
+    sf:monthlyPrecipitationMeanMm 2.176e+02 ;
+    sf:monthlySolarRadiationMean 2.1275e+01 .
+
+sf:LOC020_MonthlyTraining_12 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 12 ;
+    sf:monthlyPrecipitationMeanMm 2.3425e+02 ;
+    sf:monthlySolarRadiationMean 1.952597e+01 .
+
+sf:LOC020_RequestedGeometry a geo:Geometry ;
+    geo:asWKT "POINT (122.550000 -3.960000)"^^geo:wktLiteral .
+
+sf:LOC020_TrainingClimatology_2022_2023 a sf:TrainingPeriodClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:annualizedPrecipitationMm 3.01035e+03 ;
+    sf:hasMonthlyClimatology sf:LOC020_MonthlyTraining_01,
+        sf:LOC020_MonthlyTraining_02,
+        sf:LOC020_MonthlyTraining_03,
+        sf:LOC020_MonthlyTraining_04,
+        sf:LOC020_MonthlyTraining_05,
+        sf:LOC020_MonthlyTraining_06,
+        sf:LOC020_MonthlyTraining_07,
+        sf:LOC020_MonthlyTraining_08,
+        sf:LOC020_MonthlyTraining_09,
+        sf:LOC020_MonthlyTraining_10,
+        sf:LOC020_MonthlyTraining_11,
+        sf:LOC020_MonthlyTraining_12 ;
+    sf:meanDailyPrecipitation 8.247534e+00 ;
+    sf:meanDailySolarRadiation 1.871312e+01 ;
+    sf:meanDailyTemperature 2.722726e+01 ;
+    sf:monthlyRainfallCoefficientOfVariation 3.23695e-01 ;
+    sf:monthlyRainfallPeakMonth 5 ;
+    sf:monthlyRainfallPeakToTroughMm 2.932e+02 ;
+    sf:monthlyRainfallTroughMonth 9 ;
+    sf:trainingEndDate "2023-12-31"^^xsd:date ;
+    sf:trainingRecords 730 ;
+    sf:trainingStartDate "2022-01-01"^^xsd:date .
+
+sf:LOC020_TrainingRainfallSpectrum a sf:RainfallSeasonalityProfile ;
+    sf:annualRainfallAmplitudeMm 94.009986 ;
+    sf:dominantRainfallHarmonic "ANNUAL" ;
+    sf:semiannualRainfallAmplitudeMm 47.94639 ;
+    sf:semiannualToAnnualRatio 0.510014 .
+
+sf:LOC021_ERA5Grid a sosa:FeatureOfInterest,
+        sf:ERA5GridPoint ;
+    geo:asWKT "POINT (128.25 -3.75)"^^geo:wktLiteral ;
+    geo:hasGeometry sf:LOC021_GridGeometry ;
+    sf:gridProvenance "download_manifest" ;
+    sf:isDuplicateGrid false ;
+    sf:latitudeGrid -3.75 ;
+    sf:longitudeGrid 128.25 .
+
+sf:LOC021_GridGeometry a geo:Geometry ;
+    geo:asWKT "POINT (128.250000 -3.750000)"^^geo:wktLiteral .
+
+sf:LOC021_MonthlyTraining_01 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 1 ;
+    sf:monthlyPrecipitationMeanMm 1.4905e+02 ;
+    sf:monthlySolarRadiationMean 2.009145e+01 .
+
+sf:LOC021_MonthlyTraining_02 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 2 ;
+    sf:monthlyPrecipitationMeanMm 1.9625e+02 ;
+    sf:monthlySolarRadiationMean 1.954464e+01 .
+
+sf:LOC021_MonthlyTraining_03 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 3 ;
+    sf:monthlyPrecipitationMeanMm 2.152e+02 ;
+    sf:monthlySolarRadiationMean 2.063774e+01 .
+
+sf:LOC021_MonthlyTraining_04 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 4 ;
+    sf:monthlyPrecipitationMeanMm 1.2375e+02 ;
+    sf:monthlySolarRadiationMean 2.0443e+01 .
+
+sf:LOC021_MonthlyTraining_05 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 5 ;
+    sf:monthlyPrecipitationMeanMm 3.225e+02 ;
+    sf:monthlySolarRadiationMean 1.72671e+01 .
+
+sf:LOC021_MonthlyTraining_06 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 6 ;
+    sf:monthlyPrecipitationMeanMm 2.1915e+02 ;
+    sf:monthlySolarRadiationMean 1.609517e+01 .
+
+sf:LOC021_MonthlyTraining_07 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 7 ;
+    sf:monthlyPrecipitationMeanMm 3.311e+02 ;
+    sf:monthlySolarRadiationMean 1.455839e+01 .
+
+sf:LOC021_MonthlyTraining_08 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 8 ;
+    sf:monthlyPrecipitationMeanMm 1.7815e+02 ;
+    sf:monthlySolarRadiationMean 1.802694e+01 .
+
+sf:LOC021_MonthlyTraining_09 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 9 ;
+    sf:monthlyPrecipitationMeanMm 1.4965e+02 ;
+    sf:monthlySolarRadiationMean 2.008183e+01 .
+
+sf:LOC021_MonthlyTraining_10 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 10 ;
+    sf:monthlyPrecipitationMeanMm 4.96e+01 ;
+    sf:monthlySolarRadiationMean 2.314145e+01 .
+
+sf:LOC021_MonthlyTraining_11 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 11 ;
+    sf:monthlyPrecipitationMeanMm 1.0815e+02 ;
+    sf:monthlySolarRadiationMean 2.202767e+01 .
+
+sf:LOC021_MonthlyTraining_12 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 12 ;
+    sf:monthlyPrecipitationMeanMm 1.392e+02 ;
+    sf:monthlySolarRadiationMean 1.996742e+01 .
+
+sf:LOC021_RequestedGeometry a geo:Geometry ;
+    geo:asWKT "POINT (128.160000 -3.700000)"^^geo:wktLiteral .
+
+sf:LOC021_TrainingClimatology_2022_2023 a sf:TrainingPeriodClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:annualizedPrecipitationMm 2.18175e+03 ;
+    sf:hasMonthlyClimatology sf:LOC021_MonthlyTraining_01,
+        sf:LOC021_MonthlyTraining_02,
+        sf:LOC021_MonthlyTraining_03,
+        sf:LOC021_MonthlyTraining_04,
+        sf:LOC021_MonthlyTraining_05,
+        sf:LOC021_MonthlyTraining_06,
+        sf:LOC021_MonthlyTraining_07,
+        sf:LOC021_MonthlyTraining_08,
+        sf:LOC021_MonthlyTraining_09,
+        sf:LOC021_MonthlyTraining_10,
+        sf:LOC021_MonthlyTraining_11,
+        sf:LOC021_MonthlyTraining_12 ;
+    sf:meanDailyPrecipitation 5.977397e+00 ;
+    sf:meanDailySolarRadiation 1.931804e+01 ;
+    sf:meanDailyTemperature 2.69937e+01 ;
+    sf:monthlyRainfallCoefficientOfVariation 4.348604e-01 ;
+    sf:monthlyRainfallPeakMonth 7 ;
+    sf:monthlyRainfallPeakToTroughMm 2.815e+02 ;
+    sf:monthlyRainfallTroughMonth 10 ;
+    sf:trainingEndDate "2023-12-31"^^xsd:date ;
+    sf:trainingRecords 730 ;
+    sf:trainingStartDate "2022-01-01"^^xsd:date .
+
+sf:LOC021_TrainingRainfallSpectrum a sf:RainfallSeasonalityProfile ;
+    sf:annualRainfallAmplitudeMm 79.887756 ;
+    sf:dominantRainfallHarmonic "ANNUAL" ;
+    sf:semiannualRainfallAmplitudeMm 46.462418 ;
+    sf:semiannualToAnnualRatio 0.581596 .
+
+sf:LOC022_ERA5Grid a sosa:FeatureOfInterest,
+        sf:ERA5GridPoint ;
+    geo:asWKT "POINT (140.75 -2.75)"^^geo:wktLiteral ;
+    geo:hasGeometry sf:LOC022_GridGeometry ;
+    sf:gridProvenance "download_manifest" ;
+    sf:isDuplicateGrid false ;
+    sf:latitudeGrid -2.75 ;
+    sf:longitudeGrid 140.75 .
+
+sf:LOC022_GridGeometry a geo:Geometry ;
+    geo:asWKT "POINT (140.750000 -2.750000)"^^geo:wktLiteral .
+
+sf:LOC022_MonthlyTraining_01 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 1 ;
+    sf:monthlyPrecipitationMeanMm 2.3275e+02 ;
+    sf:monthlySolarRadiationMean 1.771758e+01 .
+
+sf:LOC022_MonthlyTraining_02 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 2 ;
+    sf:monthlyPrecipitationMeanMm 2.874e+02 ;
+    sf:monthlySolarRadiationMean 1.673446e+01 .
+
+sf:LOC022_MonthlyTraining_03 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 3 ;
+    sf:monthlyPrecipitationMeanMm 2.7475e+02 ;
+    sf:monthlySolarRadiationMean 1.886758e+01 .
+
+sf:LOC022_MonthlyTraining_04 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 4 ;
+    sf:monthlyPrecipitationMeanMm 2.3865e+02 ;
+    sf:monthlySolarRadiationMean 1.707267e+01 .
+
+sf:LOC022_MonthlyTraining_05 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 5 ;
+    sf:monthlyPrecipitationMeanMm 1.9885e+02 ;
+    sf:monthlySolarRadiationMean 1.721984e+01 .
+
+sf:LOC022_MonthlyTraining_06 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 6 ;
+    sf:monthlyPrecipitationMeanMm 1.4455e+02 ;
+    sf:monthlySolarRadiationMean 1.717567e+01 .
+
+sf:LOC022_MonthlyTraining_07 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 7 ;
+    sf:monthlyPrecipitationMeanMm 2.3915e+02 ;
+    sf:monthlySolarRadiationMean 1.599081e+01 .
+
+sf:LOC022_MonthlyTraining_08 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 8 ;
+    sf:monthlyPrecipitationMeanMm 1.8815e+02 ;
+    sf:monthlySolarRadiationMean 1.765065e+01 .
+
+sf:LOC022_MonthlyTraining_09 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 9 ;
+    sf:monthlyPrecipitationMeanMm 2.274e+02 ;
+    sf:monthlySolarRadiationMean 1.93505e+01 .
+
+sf:LOC022_MonthlyTraining_10 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 10 ;
+    sf:monthlyPrecipitationMeanMm 1.621e+02 ;
+    sf:monthlySolarRadiationMean 2.043839e+01 .
+
+sf:LOC022_MonthlyTraining_11 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 11 ;
+    sf:monthlyPrecipitationMeanMm 2.193e+02 ;
+    sf:monthlySolarRadiationMean 1.9747e+01 .
+
+sf:LOC022_MonthlyTraining_12 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 12 ;
+    sf:monthlyPrecipitationMeanMm 2.8955e+02 ;
+    sf:monthlySolarRadiationMean 1.628161e+01 .
+
+sf:LOC022_RequestedGeometry a geo:Geometry ;
+    geo:asWKT "POINT (140.770000 -2.650000)"^^geo:wktLiteral .
+
+sf:LOC022_TrainingClimatology_2022_2023 a sf:TrainingPeriodClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:annualizedPrecipitationMm 2.7026e+03 ;
+    sf:hasMonthlyClimatology sf:LOC022_MonthlyTraining_01,
+        sf:LOC022_MonthlyTraining_02,
+        sf:LOC022_MonthlyTraining_03,
+        sf:LOC022_MonthlyTraining_04,
+        sf:LOC022_MonthlyTraining_05,
+        sf:LOC022_MonthlyTraining_06,
+        sf:LOC022_MonthlyTraining_07,
+        sf:LOC022_MonthlyTraining_08,
+        sf:LOC022_MonthlyTraining_09,
+        sf:LOC022_MonthlyTraining_10,
+        sf:LOC022_MonthlyTraining_11,
+        sf:LOC022_MonthlyTraining_12 ;
+    sf:meanDailyPrecipitation 7.404384e+00 ;
+    sf:meanDailySolarRadiation 1.785781e+01 ;
+    sf:meanDailyTemperature 2.830589e+01 ;
+    sf:monthlyRainfallCoefficientOfVariation 1.9645e-01 ;
+    sf:monthlyRainfallPeakMonth 12 ;
+    sf:monthlyRainfallPeakToTroughMm 1.45e+02 ;
+    sf:monthlyRainfallTroughMonth 6 ;
+    sf:trainingEndDate "2023-12-31"^^xsd:date ;
+    sf:trainingRecords 730 ;
+    sf:trainingStartDate "2022-01-01"^^xsd:date .
+
+sf:LOC022_TrainingRainfallSpectrum a sf:RainfallSeasonalityProfile ;
+    sf:annualRainfallAmplitudeMm 41.852357 ;
+    sf:dominantRainfallHarmonic "ANNUAL" ;
+    sf:semiannualRainfallAmplitudeMm 21.171395 ;
+    sf:semiannualToAnnualRatio 0.505859 .
+
+sf:LOC023_ERA5Grid a sosa:FeatureOfInterest,
+        sf:ERA5GridPoint ;
+    geo:asWKT "POINT (139.0 -4.0)"^^geo:wktLiteral ;
+    geo:hasGeometry sf:LOC023_GridGeometry ;
+    sf:gridProvenance "download_manifest" ;
+    sf:isDuplicateGrid false ;
+    sf:latitudeGrid -4.0 ;
+    sf:longitudeGrid 139.0 .
+
+sf:LOC023_GridGeometry a geo:Geometry ;
+    geo:asWKT "POINT (139.000000 -4.000000)"^^geo:wktLiteral .
+
+sf:LOC023_MonthlyTraining_01 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 1 ;
+    sf:monthlyPrecipitationMeanMm 3.548e+02 ;
+    sf:monthlySolarRadiationMean 1.418677e+01 .
+
+sf:LOC023_MonthlyTraining_02 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 2 ;
+    sf:monthlyPrecipitationMeanMm 4.2035e+02 ;
+    sf:monthlySolarRadiationMean 1.381536e+01 .
+
+sf:LOC023_MonthlyTraining_03 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 3 ;
+    sf:monthlyPrecipitationMeanMm 4.032e+02 ;
+    sf:monthlySolarRadiationMean 1.511774e+01 .
+
+sf:LOC023_MonthlyTraining_04 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 4 ;
+    sf:monthlyPrecipitationMeanMm 3.893e+02 ;
+    sf:monthlySolarRadiationMean 1.42135e+01 .
+
+sf:LOC023_MonthlyTraining_05 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 5 ;
+    sf:monthlyPrecipitationMeanMm 2.4085e+02 ;
+    sf:monthlySolarRadiationMean 1.409048e+01 .
+
+sf:LOC023_MonthlyTraining_06 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 6 ;
+    sf:monthlyPrecipitationMeanMm 1.4895e+02 ;
+    sf:monthlySolarRadiationMean 1.602917e+01 .
+
+sf:LOC023_MonthlyTraining_07 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 7 ;
+    sf:monthlyPrecipitationMeanMm 2.9275e+02 ;
+    sf:monthlySolarRadiationMean 1.332242e+01 .
+
+sf:LOC023_MonthlyTraining_08 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 8 ;
+    sf:monthlyPrecipitationMeanMm 2.695e+02 ;
+    sf:monthlySolarRadiationMean 1.485887e+01 .
+
+sf:LOC023_MonthlyTraining_09 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 9 ;
+    sf:monthlyPrecipitationMeanMm 2.9375e+02 ;
+    sf:monthlySolarRadiationMean 1.607983e+01 .
+
+sf:LOC023_MonthlyTraining_10 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 10 ;
+    sf:monthlyPrecipitationMeanMm 2.622e+02 ;
+    sf:monthlySolarRadiationMean 1.725726e+01 .
+
+sf:LOC023_MonthlyTraining_11 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 11 ;
+    sf:monthlyPrecipitationMeanMm 2.707e+02 ;
+    sf:monthlySolarRadiationMean 1.6715e+01 .
+
+sf:LOC023_MonthlyTraining_12 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 12 ;
+    sf:monthlyPrecipitationMeanMm 4.276e+02 ;
+    sf:monthlySolarRadiationMean 1.341629e+01 .
+
+sf:LOC023_RequestedGeometry a geo:Geometry ;
+    geo:asWKT "POINT (138.950000 -4.100000)"^^geo:wktLiteral .
+
+sf:LOC023_TrainingClimatology_2022_2023 a sf:TrainingPeriodClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:annualizedPrecipitationMm 3.77395e+03 ;
+    sf:hasMonthlyClimatology sf:LOC023_MonthlyTraining_01,
+        sf:LOC023_MonthlyTraining_02,
+        sf:LOC023_MonthlyTraining_03,
+        sf:LOC023_MonthlyTraining_04,
+        sf:LOC023_MonthlyTraining_05,
+        sf:LOC023_MonthlyTraining_06,
+        sf:LOC023_MonthlyTraining_07,
+        sf:LOC023_MonthlyTraining_08,
+        sf:LOC023_MonthlyTraining_09,
+        sf:LOC023_MonthlyTraining_10,
+        sf:LOC023_MonthlyTraining_11,
+        sf:LOC023_MonthlyTraining_12 ;
+    sf:meanDailyPrecipitation 1.033959e+01 ;
+    sf:meanDailySolarRadiation 1.492521e+01 ;
+    sf:meanDailyTemperature 2.025178e+01 ;
+    sf:monthlyRainfallCoefficientOfVariation 2.588019e-01 ;
+    sf:monthlyRainfallPeakMonth 12 ;
+    sf:monthlyRainfallPeakToTroughMm 2.7865e+02 ;
+    sf:monthlyRainfallTroughMonth 6 ;
+    sf:trainingEndDate "2023-12-31"^^xsd:date ;
+    sf:trainingRecords 730 ;
+    sf:trainingStartDate "2022-01-01"^^xsd:date .
+
+sf:LOC023_TrainingRainfallSpectrum a sf:RainfallSeasonalityProfile ;
+    sf:annualRainfallAmplitudeMm 86.783753 ;
+    sf:dominantRainfallHarmonic "ANNUAL" ;
+    sf:semiannualRainfallAmplitudeMm 43.314505 ;
+    sf:semiannualToAnnualRatio 0.499108 .
+
+sf:LOC024_ERA5Grid a sosa:FeatureOfInterest,
+        sf:ERA5GridPoint ;
+    geo:asWKT "POINT (140.5 -8.5)"^^geo:wktLiteral ;
+    geo:hasGeometry sf:LOC024_GridGeometry ;
+    sf:gridProvenance "download_manifest" ;
+    sf:isDuplicateGrid false ;
+    sf:latitudeGrid -8.5 ;
+    sf:longitudeGrid 140.5 .
+
+sf:LOC024_GridGeometry a geo:Geometry ;
+    geo:asWKT "POINT (140.500000 -8.500000)"^^geo:wktLiteral .
+
+sf:LOC024_MonthlyTraining_01 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 1 ;
+    sf:monthlyPrecipitationMeanMm 2.6875e+02 ;
+    sf:monthlySolarRadiationMean 1.830452e+01 .
+
+sf:LOC024_MonthlyTraining_02 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 2 ;
+    sf:monthlyPrecipitationMeanMm 2.779e+02 ;
+    sf:monthlySolarRadiationMean 1.775982e+01 .
+
+sf:LOC024_MonthlyTraining_03 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 3 ;
+    sf:monthlyPrecipitationMeanMm 3.111e+02 ;
+    sf:monthlySolarRadiationMean 1.824387e+01 .
+
+sf:LOC024_MonthlyTraining_04 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 4 ;
+    sf:monthlyPrecipitationMeanMm 2.224e+02 ;
+    sf:monthlySolarRadiationMean 1.727733e+01 .
+
+sf:LOC024_MonthlyTraining_05 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 5 ;
+    sf:monthlyPrecipitationMeanMm 1.628e+02 ;
+    sf:monthlySolarRadiationMean 1.578968e+01 .
+
+sf:LOC024_MonthlyTraining_06 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 6 ;
+    sf:monthlyPrecipitationMeanMm 8.64e+01 ;
+    sf:monthlySolarRadiationMean 1.557667e+01 .
+
+sf:LOC024_MonthlyTraining_07 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 7 ;
+    sf:monthlyPrecipitationMeanMm 5.9e+01 ;
+    sf:monthlySolarRadiationMean 1.482532e+01 .
+
+sf:LOC024_MonthlyTraining_08 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 8 ;
+    sf:monthlyPrecipitationMeanMm 2.735e+01 ;
+    sf:monthlySolarRadiationMean 1.684984e+01 .
+
+sf:LOC024_MonthlyTraining_09 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 9 ;
+    sf:monthlyPrecipitationMeanMm 8.085e+01 ;
+    sf:monthlySolarRadiationMean 1.932883e+01 .
+
+sf:LOC024_MonthlyTraining_10 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 10 ;
+    sf:monthlyPrecipitationMeanMm 8.815e+01 ;
+    sf:monthlySolarRadiationMean 2.095677e+01 .
+
+sf:LOC024_MonthlyTraining_11 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 11 ;
+    sf:monthlyPrecipitationMeanMm 1.161e+02 ;
+    sf:monthlySolarRadiationMean 2.174783e+01 .
+
+sf:LOC024_MonthlyTraining_12 a sf:MonthlyTrainingClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:monthNumber 12 ;
+    sf:monthlyPrecipitationMeanMm 2.0655e+02 ;
+    sf:monthlySolarRadiationMean 1.954613e+01 .
+
+sf:LOC024_RequestedGeometry a geo:Geometry ;
+    geo:asWKT "POINT (140.400000 -8.490000)"^^geo:wktLiteral .
+
+sf:LOC024_TrainingClimatology_2022_2023 a sf:TrainingPeriodClimatology ;
+    prov:wasDerivedFrom sf:Source_ERA5_Training_2022_2023 ;
+    sf:annualizedPrecipitationMm 1.90735e+03 ;
+    sf:hasMonthlyClimatology sf:LOC024_MonthlyTraining_01,
+        sf:LOC024_MonthlyTraining_02,
+        sf:LOC024_MonthlyTraining_03,
+        sf:LOC024_MonthlyTraining_04,
+        sf:LOC024_MonthlyTraining_05,
+        sf:LOC024_MonthlyTraining_06,
+        sf:LOC024_MonthlyTraining_07,
+        sf:LOC024_MonthlyTraining_08,
+        sf:LOC024_MonthlyTraining_09,
+        sf:LOC024_MonthlyTraining_10,
+        sf:LOC024_MonthlyTraining_11,
+        sf:LOC024_MonthlyTraining_12 ;
+    sf:meanDailyPrecipitation 5.225616e+00 ;
+    sf:meanDailySolarRadiation 1.801423e+01 ;
+    sf:meanDailyTemperature 2.70474e+01 ;
+    sf:monthlyRainfallCoefficientOfVariation 5.777117e-01 ;
+    sf:monthlyRainfallPeakMonth 3 ;
+    sf:monthlyRainfallPeakToTroughMm 2.8375e+02 ;
+    sf:monthlyRainfallTroughMonth 8 ;
+    sf:trainingEndDate "2023-12-31"^^xsd:date ;
+    sf:trainingRecords 730 ;
+    sf:trainingStartDate "2022-01-01"^^xsd:date .
+
+sf:LOC024_TrainingRainfallSpectrum a sf:RainfallSeasonalityProfile ;
+    sf:annualRainfallAmplitudeMm 126.991083 ;
+    sf:dominantRainfallHarmonic "ANNUAL" ;
+    sf:semiannualRainfallAmplitudeMm 18.371349 ;
+    sf:semiannualToAnnualRatio 0.144666 .
+
+sf:MeanRelativeHumidity a sf:MeteorologicalVariable ;
+    rdfs:label "MeanRelativeHumidity" ;
+    rdfs:comment "daily mean relative humidity" ;
+    sf:datasetColumn "relative_humidity_2m_mean" ;
+    sf:mayBeAssociatedWith sf:MeanCloudCover ;
+    sf:unitText "%" .
+
+sf:MonsoonRegime a owl:Class ;
+    rdfs:comment "Climatological monsoon regime, assignment requires independent evidence." .
+
+sf:Rainfall_Equatorial a sf:RainfallPattern ;
+    rdfs:label "Equatorial rainfall pattern" .
+
+sf:Rainfall_Local a sf:RainfallPattern ;
+    rdfs:label "Local rainfall pattern" .
+
+sf:Rainfall_Monsoonal a sf:RainfallPattern ;
+    rdfs:label "Monsoonal rainfall pattern" .
+
+sf:Region_Maluku a sf:GeographicRegion ;
+    rdfs:label "Maluku" .
+
+sf:ShortwaveRadiationSum a sf:SolarRadiationVariable ;
+    rdfs:label "ShortwaveRadiationSum" ;
+    rdfs:comment "daily total downward shortwave radiation, forecasting target" ;
+    sf:datasetColumn "shortwave_radiation_sum" ;
+    sf:unitText "MJ/m²/day" .
+
+sf:SolarRadiationVariable a owl:Class ;
+    rdfs:comment "Solar radiation quantity used as target." ;
+    rdfs:subClassOf sosa:ObservableProperty,
+        sf:MeteorologicalVariable .
+
+sf:TopographicCharacteristic a owl:Class ;
+    rdfs:comment "Elevation, terrain, coastal/inland status, only when independently verified." .
+
+sf:EvidenceSource a owl:Class .
+
+sf:LOC002 a geo:Feature,
+        sf:Location ;
+    rdfs:label "Medan" ;
+    dcterms:source <https://doi.org/10.1038/sdata.2018.214> ;
+    geo:hasGeometry sf:LOC002_RequestedGeometry ;
+    prov:wasDerivedFrom <https://open-meteo.com/en/docs/historical-weather-api> ;
+    extclim:koppenGeigerClass "Af" ;
+    sf:absoluteLatitude 3.5 ;
+    sf:annualRainfallAmplitudeMm 67.426149 ;
+    sf:belongsToRegion sf:Region_Sumatra ;
+    sf:bmkgEvidenceStatus "PIXEL_SPECIFIC_ZOM_NOT_VALIDATED" ;
+    sf:classificationVerificationStatus "EXTERNAL_RASTER_NOT_SAMPLED" ;
+    sf:climateClassificationStatus "unassigned_pending_geospatial_validation" ;
+    sf:datasetRegion "Sumatra" ;
+    sf:distanceToNearestGridKm 447.183 ;
+    sf:dominantRainfallHarmonic "ANNUAL" ;
+    sf:elevationEvidenceStatus "VERIFIED_FROM_ARCHIVED_OPENMETEO_RESPONSE" ;
+    sf:hasGridPoint sf:LOC002_ERA5Grid ;
+    sf:hasLatitudeBand sf:LatitudeBand_EquatorialProximity ;
+    sf:hasTrainingClimatology sf:LOC002_TrainingClimatology_2022_2023 ;
+    sf:hasTrainingRainfallSpectrum sf:LOC002_TrainingRainfallSpectrum ;
+    sf:koppenEvidenceStatus "NOT_SAMPLED_FROM_RASTER" ;
+    sf:latitudeRequested 3.59 ;
+    sf:locationID "LOC002" ;
+    sf:longitudeRequested 98.67 ;
+    sf:nearestGridLocation sf:LOC001,
+        sf:LOC003,
+        sf:LOC004 ;
+    sf:nearestNeighborCount 3 ;
+    sf:openMeteoElevationMeters 26.0 ;
+    sf:semiannualRainfallAmplitudeMm 65.813455 ;
+    sf:semiannualToAnnualRatio 0.976082 ;
+    sf:trainingDerivedRainfallPatternStatus "TRAINING_DERIVED_SPECTRAL_PROXY_NOT_BMKG_ZOM" .
+
+sf:LOC003 a geo:Feature,
+        sf:Location ;
+    rdfs:label "Padang" ;
+    geo:hasGeometry sf:LOC003_RequestedGeometry ;
+    prov:wasDerivedFrom <https://open-meteo.com/en/docs/historical-weather-api> ;
+    sf:absoluteLatitude 1.0 ;
+    sf:annualRainfallAmplitudeMm 75.288512 ;
+    sf:belongsToRegion sf:Region_Sumatra ;
+    sf:bmkgEvidenceStatus "PIXEL_SPECIFIC_ZOM_NOT_VALIDATED" ;
+    sf:classificationVerificationStatus "EXTERNAL_RASTER_NOT_SAMPLED" ;
+    sf:climateClassificationStatus "unassigned_pending_geospatial_validation" ;
+    sf:datasetRegion "Sumatra" ;
+    sf:distanceToNearestGridKm 527.418 ;
+    sf:dominantRainfallHarmonic "ANNUAL" ;
+    sf:elevationEvidenceStatus "VERIFIED_FROM_ARCHIVED_OPENMETEO_RESPONSE" ;
+    sf:hasGridPoint sf:LOC003_ERA5Grid ;
+    sf:hasLatitudeBand sf:LatitudeBand_EquatorialProximity ;
+    sf:hasTrainingClimatology sf:LOC003_TrainingClimatology_2022_2023 ;
+    sf:hasTrainingRainfallSpectrum sf:LOC003_TrainingRainfallSpectrum ;
+    sf:koppenEvidenceStatus "NOT_SAMPLED_FROM_RASTER" ;
+    sf:latitudeRequested -0.95 ;
+    sf:locationID "LOC003" ;
+    sf:longitudeRequested 100.35 ;
+    sf:nearestGridLocation sf:LOC002,
+        sf:LOC004,
+        sf:LOC005 ;
+    sf:nearestNeighborCount 3 ;
+    sf:openMeteoElevationMeters 0.0 ;
+    sf:semiannualRainfallAmplitudeMm 51.477245 ;
+    sf:semiannualToAnnualRatio 0.683733 ;
+    sf:trainingDerivedRainfallPatternStatus "TRAINING_DERIVED_SPECTRAL_PROXY_NOT_BMKG_ZOM" .
+
+sf:LOC010 a geo:Feature,
+        sf:Location ;
+    rdfs:label "Denpasar" ;
+    dcterms:source <https://doi.org/10.1038/sdata.2018.214> ;
+    geo:hasGeometry sf:LOC010_RequestedGeometry ;
+    prov:wasDerivedFrom <https://open-meteo.com/en/docs/historical-weather-api> ;
+    extclim:koppenGeigerClass "Af" ;
+    sf:absoluteLatitude 8.5 ;
+    sf:annualRainfallAmplitudeMm 137.570704 ;
+    sf:belongsToRegion sf:Region_Bali_Nusa_Tenggara ;
+    sf:bmkgEvidenceStatus "PIXEL_SPECIFIC_ZOM_NOT_VALIDATED" ;
+    sf:classificationVerificationStatus "EXTERNAL_RASTER_NOT_SAMPLED" ;
+    sf:climateClassificationStatus "unassigned_pending_geospatial_validation" ;
+    sf:datasetRegion "Bali_Nusa_Tenggara" ;
+    sf:distanceToNearestGridKm 109.974 ;
+    sf:dominantRainfallHarmonic "ANNUAL" ;
+    sf:elevationEvidenceStatus "VERIFIED_FROM_ARCHIVED_OPENMETEO_RESPONSE" ;
+    sf:hasGridPoint sf:LOC010_ERA5Grid ;
+    sf:hasLatitudeBand sf:LatitudeBand_Outside5Degrees ;
+    sf:hasTrainingClimatology sf:LOC010_TrainingClimatology_2022_2023 ;
+    sf:hasTrainingRainfallSpectrum sf:LOC010_TrainingRainfallSpectrum ;
+    sf:koppenEvidenceStatus "NOT_SAMPLED_FROM_RASTER" ;
+    sf:latitudeRequested -8.65 ;
+    sf:locationID "LOC010" ;
+    sf:longitudeRequested 115.22 ;
+    sf:nearestGridLocation sf:LOC008,
+        sf:LOC009,
+        sf:LOC011 ;
+    sf:nearestNeighborCount 3 ;
+    sf:openMeteoElevationMeters 36.0 ;
+    sf:semiannualRainfallAmplitudeMm 19.455057 ;
+    sf:semiannualToAnnualRatio 0.141419 ;
+    sf:trainingDerivedRainfallPatternStatus "TRAINING_DERIVED_SPECTRAL_PROXY_NOT_BMKG_ZOM" .
+
+sf:LOC022 a geo:Feature,
+        sf:Location ;
+    rdfs:label "Jayapura" ;
+    dcterms:source <https://doi.org/10.1038/sdata.2018.214> ;
+    geo:hasGeometry sf:LOC022_RequestedGeometry ;
+    prov:wasDerivedFrom <https://open-meteo.com/en/docs/historical-weather-api> ;
+    extclim:koppenGeigerClass "Af" ;
+    sf:absoluteLatitude 2.75 ;
+    sf:annualRainfallAmplitudeMm 41.852357 ;
+    sf:belongsToRegion sf:Region_Papua ;
+    sf:bmkgEvidenceStatus "PIXEL_SPECIFIC_ZOM_NOT_VALIDATED" ;
+    sf:classificationVerificationStatus "EXTERNAL_RASTER_NOT_SAMPLED" ;
+    sf:climateClassificationStatus "unassigned_pending_geospatial_validation" ;
+    sf:datasetRegion "Papua" ;
+    sf:distanceToNearestGridKm 238.856 ;
+    sf:dominantRainfallHarmonic "ANNUAL" ;
+    sf:elevationEvidenceStatus "VERIFIED_FROM_ARCHIVED_OPENMETEO_RESPONSE" ;
+    sf:hasGridPoint sf:LOC022_ERA5Grid ;
+    sf:hasLatitudeBand sf:LatitudeBand_EquatorialProximity ;
+    sf:hasTrainingClimatology sf:LOC022_TrainingClimatology_2022_2023 ;
+    sf:hasTrainingRainfallSpectrum sf:LOC022_TrainingRainfallSpectrum ;
+    sf:koppenEvidenceStatus "NOT_SAMPLED_FROM_RASTER" ;
+    sf:latitudeRequested -2.65 ;
+    sf:locationID "LOC022" ;
+    sf:longitudeRequested 140.77 ;
+    sf:nearestGridLocation sf:LOC021,
+        sf:LOC023,
+        sf:LOC024 ;
+    sf:nearestNeighborCount 3 ;
+    sf:openMeteoElevationMeters 12.0 ;
+    sf:semiannualRainfallAmplitudeMm 21.171395 ;
+    sf:semiannualToAnnualRatio 0.505859 ;
+    sf:trainingDerivedRainfallPatternStatus "TRAINING_DERIVED_SPECTRAL_PROXY_NOT_BMKG_ZOM" .
+
+sf:LOC023 a geo:Feature,
+        sf:Location ;
+    rdfs:label "Wamena" ;
+    dcterms:source <https://doi.org/10.1038/sdata.2018.214> ;
+    geo:hasGeometry sf:LOC023_RequestedGeometry ;
+    prov:wasDerivedFrom <https://open-meteo.com/en/docs/historical-weather-api> ;
+    extclim:koppenGeigerClass "Cfb" ;
+    sf:absoluteLatitude 4.0 ;
+    sf:annualRainfallAmplitudeMm 86.783753 ;
+    sf:belongsToRegion sf:Region_Papua ;
+    sf:bmkgEvidenceStatus "PIXEL_SPECIFIC_ZOM_NOT_VALIDATED" ;
+    sf:classificationVerificationStatus "EXTERNAL_RASTER_NOT_SAMPLED" ;
+    sf:climateClassificationStatus "unassigned_pending_geospatial_validation" ;
+    sf:datasetRegion "Papua" ;
+    sf:distanceToNearestGridKm 238.856 ;
+    sf:dominantRainfallHarmonic "ANNUAL" ;
+    sf:elevationEvidenceStatus "VERIFIED_FROM_ARCHIVED_OPENMETEO_RESPONSE" ;
+    sf:hasGridPoint sf:LOC023_ERA5Grid ;
+    sf:hasLatitudeBand sf:LatitudeBand_EquatorialProximity ;
+    sf:hasTrainingClimatology sf:LOC023_TrainingClimatology_2022_2023 ;
+    sf:hasTrainingRainfallSpectrum sf:LOC023_TrainingRainfallSpectrum ;
+    sf:koppenEvidenceStatus "NOT_SAMPLED_FROM_RASTER" ;
+    sf:latitudeRequested -4.1 ;
+    sf:locationID "LOC023" ;
+    sf:longitudeRequested 138.95 ;
+    sf:nearestGridLocation sf:LOC021,
+        sf:LOC022,
+        sf:LOC024 ;
+    sf:nearestNeighborCount 3 ;
+    sf:openMeteoElevationMeters 1654.0 ;
+    sf:semiannualRainfallAmplitudeMm 43.314505 ;
+    sf:semiannualToAnnualRatio 0.499108 ;
+    sf:trainingDerivedRainfallPatternStatus "TRAINING_DERIVED_SPECTRAL_PROXY_NOT_BMKG_ZOM" .
+
+sf:LOC024 a geo:Feature,
+        sf:Location ;
+    rdfs:label "Merauke" ;
+    dcterms:source <https://doi.org/10.1038/sdata.2018.214> ;
+    geo:hasGeometry sf:LOC024_RequestedGeometry ;
+    prov:wasDerivedFrom <https://open-meteo.com/en/docs/historical-weather-api> ;
+    extclim:koppenGeigerClass "Aw" ;
+    sf:absoluteLatitude 8.5 ;
+    sf:annualRainfallAmplitudeMm 126.991083 ;
+    sf:belongsToRegion sf:Region_Papua ;
+    sf:bmkgEvidenceStatus "PIXEL_SPECIFIC_ZOM_NOT_VALIDATED" ;
+    sf:classificationVerificationStatus "EXTERNAL_RASTER_NOT_SAMPLED" ;
+    sf:climateClassificationStatus "unassigned_pending_geospatial_validation" ;
+    sf:datasetRegion "Papua" ;
+    sf:distanceToNearestGridKm 527.118 ;
+    sf:dominantRainfallHarmonic "ANNUAL" ;
+    sf:elevationEvidenceStatus "VERIFIED_FROM_ARCHIVED_OPENMETEO_RESPONSE" ;
+    sf:hasGridPoint sf:LOC024_ERA5Grid ;
+    sf:hasLatitudeBand sf:LatitudeBand_Outside5Degrees ;
+    sf:hasTrainingClimatology sf:LOC024_TrainingClimatology_2022_2023 ;
+    sf:hasTrainingRainfallSpectrum sf:LOC024_TrainingRainfallSpectrum ;
+    sf:koppenEvidenceStatus "NOT_SAMPLED_FROM_RASTER" ;
+    sf:latitudeRequested -8.49 ;
+    sf:locationID "LOC024" ;
+    sf:longitudeRequested 140.4 ;
+    sf:nearestGridLocation sf:LOC021,
+        sf:LOC022,
+        sf:LOC023 ;
+    sf:nearestNeighborCount 3 ;
+    sf:openMeteoElevationMeters 4.0 ;
+    sf:semiannualRainfallAmplitudeMm 18.371349 ;
+    sf:semiannualToAnnualRatio 0.144666 ;
+    sf:trainingDerivedRainfallPatternStatus "TRAINING_DERIVED_SPECTRAL_PROXY_NOT_BMKG_ZOM" .
+
+sf:LatitudeBand a owl:Class .
+
+sf:LOC014 a geo:Feature,
+        sf:Location ;
+    rdfs:label "Palangka Raya" ;
+    dcterms:source <https://doi.org/10.1038/sdata.2018.214> ;
+    geo:hasGeometry sf:LOC014_RequestedGeometry ;
+    prov:wasDerivedFrom <https://open-meteo.com/en/docs/historical-weather-api> ;
+    extclim:koppenGeigerClass "Af" ;
+    sf:absoluteLatitude 2.25 ;
+    sf:annualRainfallAmplitudeMm 90.422237 ;
+    sf:belongsToRegion sf:Region_Kalimantan ;
+    sf:bmkgEvidenceStatus "PIXEL_SPECIFIC_ZOM_NOT_VALIDATED" ;
+    sf:classificationVerificationStatus "EXTERNAL_RASTER_NOT_SAMPLED" ;
+    sf:climateClassificationStatus "unassigned_pending_geospatial_validation" ;
+    sf:datasetRegion "Kalimantan" ;
+    sf:distanceToNearestGridKm 124.291 ;
+    sf:dominantRainfallHarmonic "ANNUAL" ;
+    sf:elevationEvidenceStatus "VERIFIED_FROM_ARCHIVED_OPENMETEO_RESPONSE" ;
+    sf:hasGridPoint sf:LOC014_ERA5Grid ;
+    sf:hasLatitudeBand sf:LatitudeBand_EquatorialProximity ;
+    sf:hasTrainingClimatology sf:LOC014_TrainingClimatology_2022_2023 ;
+    sf:hasTrainingRainfallSpectrum sf:LOC014_TrainingRainfallSpectrum ;
+    sf:koppenEvidenceStatus "NOT_SAMPLED_FROM_RASTER" ;
+    sf:latitudeRequested -2.2 ;
+    sf:locationID "LOC014" ;
+    sf:longitudeRequested 113.91 ;
+    sf:nearestGridLocation sf:LOC009,
+        sf:LOC015,
+        sf:LOC016 ;
+    sf:nearestNeighborCount 3 ;
+    sf:openMeteoElevationMeters 12.0 ;
+    sf:semiannualRainfallAmplitudeMm 50.192798 ;
+    sf:semiannualToAnnualRatio 0.555094 ;
+    sf:trainingDerivedRainfallPatternStatus "TRAINING_DERIVED_SPECTRAL_PROXY_NOT_BMKG_ZOM" .
+
+sf:LOC015 a geo:Feature,
+        sf:Location ;
+    rdfs:label "Banjarmasin" ;
+    dcterms:source <https://doi.org/10.1038/sdata.2018.214> ;
+    geo:hasGeometry sf:LOC015_RequestedGeometry ;
+    prov:wasDerivedFrom <https://open-meteo.com/en/docs/historical-weather-api> ;
+    extclim:koppenGeigerClass "Af" ;
+    sf:absoluteLatitude 3.25 ;
+    sf:annualRainfallAmplitudeMm 114.88816 ;
+    sf:belongsToRegion sf:Region_Kalimantan ;
+    sf:bmkgEvidenceStatus "PIXEL_SPECIFIC_ZOM_NOT_VALIDATED" ;
+    sf:classificationVerificationStatus "EXTERNAL_RASTER_NOT_SAMPLED" ;
+    sf:climateClassificationStatus "unassigned_pending_geospatial_validation" ;
+    sf:datasetRegion "Kalimantan" ;
+    sf:distanceToNearestGridKm 124.291 ;
+    sf:dominantRainfallHarmonic "ANNUAL" ;
+    sf:elevationEvidenceStatus "VERIFIED_FROM_ARCHIVED_OPENMETEO_RESPONSE" ;
+    sf:hasGridPoint sf:LOC015_ERA5Grid ;
+    sf:hasLatitudeBand sf:LatitudeBand_EquatorialProximity ;
+    sf:hasTrainingClimatology sf:LOC015_TrainingClimatology_2022_2023 ;
+    sf:hasTrainingRainfallSpectrum sf:LOC015_TrainingRainfallSpectrum ;
+    sf:koppenEvidenceStatus "NOT_SAMPLED_FROM_RASTER" ;
+    sf:latitudeRequested -3.32 ;
+    sf:locationID "LOC015" ;
+    sf:longitudeRequested 114.59 ;
+    sf:nearestGridLocation sf:LOC009,
+        sf:LOC014,
+        sf:LOC016 ;
+    sf:nearestNeighborCount 3 ;
+    sf:openMeteoElevationMeters 5.0 ;
+    sf:semiannualRainfallAmplitudeMm 6.711267 ;
+    sf:semiannualToAnnualRatio 0.058416 ;
+    sf:trainingDerivedRainfallPatternStatus "TRAINING_DERIVED_SPECTRAL_PROXY_NOT_BMKG_ZOM" .
+
+sf:LOC016 a geo:Feature,
+        sf:Location ;
+    rdfs:label "Balikpapan" ;
+    dcterms:source <https://doi.org/10.1038/sdata.2018.214> ;
+    geo:hasGeometry sf:LOC016_RequestedGeometry ;
+    extclim:koppenGeigerClass "Af" ;
+    sf:absoluteLatitude 1.25 ;
+    sf:annualRainfallAmplitudeMm 85.101144 ;
+    sf:belongsToRegion sf:Region_Kalimantan ;
+    sf:bmkgEvidenceStatus "PIXEL_SPECIFIC_ZOM_NOT_VALIDATED" ;
+    sf:classificationVerificationStatus "EXTERNAL_RASTER_NOT_SAMPLED" ;
+    sf:climateClassificationStatus "unassigned_pending_geospatial_validation" ;
+    sf:datasetRegion "Kalimantan" ;
+    sf:distanceToNearestGridKm 325.239 ;
+    sf:dominantRainfallHarmonic "ANNUAL" ;
+    sf:elevationEvidenceStatus "API_RESPONSE_NOT_ARCHIVED" ;
+    sf:hasGridPoint sf:LOC016_ERA5Grid ;
+    sf:hasLatitudeBand sf:LatitudeBand_EquatorialProximity ;
+    sf:hasTrainingClimatology sf:LOC016_TrainingClimatology_2022_2023 ;
+    sf:hasTrainingRainfallSpectrum sf:LOC016_TrainingRainfallSpectrum ;
+    sf:koppenEvidenceStatus "NOT_SAMPLED_FROM_RASTER" ;
+    sf:latitudeRequested -1.27 ;
+    sf:locationID "LOC016" ;
+    sf:longitudeRequested 116.83 ;
+    sf:nearestGridLocation sf:LOC014,
+        sf:LOC015,
+        sf:LOC018 ;
+    sf:nearestNeighborCount 3 ;
+    sf:semiannualRainfallAmplitudeMm 23.722758 ;
+    sf:semiannualToAnnualRatio 0.27876 ;
+    sf:trainingDerivedRainfallPatternStatus "TRAINING_DERIVED_SPECTRAL_PROXY_NOT_BMKG_ZOM" .
+
+sf:MeanCloudCover a sf:MeteorologicalVariable ;
+    rdfs:label "MeanCloudCover" ;
+    rdfs:comment "daily mean cloud cover" ;
+    sf:datasetColumn "cloud_cover_mean" ;
+    sf:mayInfluence sf:ShortwaveRadiationSum ;
+    sf:unitText "%" .
+
+sf:RainfallPattern a owl:Class .
+
+sf:Region_Bali_Nusa_Tenggara a sf:GeographicRegion ;
+    rdfs:label "Bali_Nusa_Tenggara" .
+
+sf:Region_Papua a sf:GeographicRegion ;
+    rdfs:label "Papua" .
+
+sf:Source_BMKG_RainfallPattern a sf:EvidenceSource ;
+    dcterms:source "https://iklim.bmkg.go.id/publikasi-klimat/ftp/brosur/LEAFLETINGGRISB.pdf" .
+
+sf:LOC005 a geo:Feature,
+        sf:Location ;
+    rdfs:label "Bandar Lampung" ;
+    dcterms:source <https://doi.org/10.1038/sdata.2018.214> ;
+    geo:hasGeometry sf:LOC005_RequestedGeometry ;
+    prov:wasDerivedFrom <https://open-meteo.com/en/docs/historical-weather-api> ;
+    extclim:koppenGeigerClass "Af" ;
+    sf:absoluteLatitude 5.5 ;
+    sf:annualRainfallAmplitudeMm 47.159447 ;
+    sf:belongsToRegion sf:Region_Sumatra ;
+    sf:bmkgEvidenceStatus "PIXEL_SPECIFIC_ZOM_NOT_VALIDATED" ;
+    sf:classificationVerificationStatus "EXTERNAL_RASTER_NOT_SAMPLED" ;
+    sf:climateClassificationStatus "unassigned_pending_geospatial_validation" ;
+    sf:datasetRegion "Sumatra" ;
+    sf:distanceToNearestGridKm 185.696 ;
+    sf:dominantRainfallHarmonic "ANNUAL" ;
+    sf:elevationEvidenceStatus "VERIFIED_FROM_ARCHIVED_OPENMETEO_RESPONSE" ;
+    sf:hasGridPoint sf:LOC005_ERA5Grid ;
+    sf:hasLatitudeBand sf:LatitudeBand_Outside5Degrees ;
+    sf:hasTrainingClimatology sf:LOC005_TrainingClimatology_2022_2023 ;
+    sf:hasTrainingRainfallSpectrum sf:LOC005_TrainingRainfallSpectrum ;
+    sf:koppenEvidenceStatus "NOT_SAMPLED_FROM_RASTER" ;
+    sf:latitudeRequested -5.43 ;
+    sf:locationID "LOC005" ;
+    sf:longitudeRequested 105.26 ;
+    sf:nearestGridLocation sf:LOC004,
+        sf:LOC006,
+        sf:LOC007 ;
+    sf:nearestNeighborCount 3 ;
+    sf:openMeteoElevationMeters 96.0 ;
+    sf:semiannualRainfallAmplitudeMm 11.663416 ;
+    sf:semiannualToAnnualRatio 0.247319 ;
+    sf:trainingDerivedRainfallPatternStatus "TRAINING_DERIVED_SPECTRAL_PROXY_NOT_BMKG_ZOM" .
+
+sf:LOC006 a geo:Feature,
+        sf:Location ;
+    rdfs:label "Jakarta" ;
+    dcterms:source <https://doi.org/10.1038/sdata.2018.214> ;
+    geo:hasGeometry sf:LOC006_RequestedGeometry ;
+    prov:wasDerivedFrom <https://open-meteo.com/en/docs/historical-weather-api> ;
+    extclim:koppenGeigerClass "Af" ;
+    sf:absoluteLatitude 6.25 ;
+    sf:annualRainfallAmplitudeMm 65.785422 ;
+    sf:belongsToRegion sf:Region_Java ;
+    sf:bmkgEvidenceStatus "PIXEL_SPECIFIC_ZOM_NOT_VALIDATED" ;
+    sf:classificationVerificationStatus "EXTERNAL_RASTER_NOT_SAMPLED" ;
+    sf:climateClassificationStatus "rainfall_archetype_bmkg_example_only" ;
+    sf:datasetRegion "Java" ;
+    sf:distanceToNearestGridKm 117.547 ;
+    sf:dominantRainfallHarmonic "ANNUAL" ;
+    sf:elevationEvidenceStatus "VERIFIED_FROM_ARCHIVED_OPENMETEO_RESPONSE" ;
+    sf:hasClimateEvidence sf:Source_BMKG_RainfallPattern ;
+    sf:hasGridPoint sf:LOC006_ERA5Grid ;
+    sf:hasLatitudeBand sf:LatitudeBand_Outside5Degrees ;
+    sf:hasRainfallPattern sf:Rainfall_Monsoonal ;
+    sf:hasTrainingClimatology sf:LOC006_TrainingClimatology_2022_2023 ;
+    sf:hasTrainingRainfallSpectrum sf:LOC006_TrainingRainfallSpectrum ;
+    sf:koppenEvidenceStatus "NOT_SAMPLED_FROM_RASTER" ;
+    sf:latitudeRequested -6.18 ;
+    sf:locationID "LOC006" ;
+    sf:longitudeRequested 106.83 ;
+    sf:nearestGridLocation sf:LOC005,
+        sf:LOC007,
+        sf:LOC008 ;
+    sf:nearestNeighborCount 3 ;
+    sf:openMeteoElevationMeters 12.0 ;
+    sf:patternAssignmentBasis "BMKG illustrative city example; rainfall-pattern archetype, not pixel-level Koppen climate class" ;
+    sf:semiannualRainfallAmplitudeMm 6.610067 ;
+    sf:semiannualToAnnualRatio 0.100479 ;
+    sf:trainingDerivedRainfallPatternStatus "TRAINING_DERIVED_SPECTRAL_PROXY_NOT_BMKG_ZOM" .
+
+sf:LOC007 a geo:Feature,
+        sf:Location ;
+    rdfs:label "Bandung" ;
+    dcterms:source <https://doi.org/10.1038/sdata.2018.214> ;
+    geo:hasGeometry sf:LOC007_RequestedGeometry ;
+    prov:wasDerivedFrom <https://open-meteo.com/en/docs/historical-weather-api> ;
+    extclim:koppenGeigerClass "Af" ;
+    sf:absoluteLatitude 7.0 ;
+    sf:annualRainfallAmplitudeMm 122.820381 ;
+    sf:belongsToRegion sf:Region_Java ;
+    sf:bmkgEvidenceStatus "PIXEL_SPECIFIC_ZOM_NOT_VALIDATED" ;
+    sf:classificationVerificationStatus "EXTERNAL_RASTER_NOT_SAMPLED" ;
+    sf:climateClassificationStatus "unassigned_pending_geospatial_validation" ;
+    sf:datasetRegion "Java" ;
+    sf:distanceToNearestGridKm 117.547 ;
+    sf:dominantRainfallHarmonic "ANNUAL" ;
+    sf:elevationEvidenceStatus "VERIFIED_FROM_ARCHIVED_OPENMETEO_RESPONSE" ;
+    sf:hasGridPoint sf:LOC007_ERA5Grid ;
+    sf:hasLatitudeBand sf:LatitudeBand_Outside5Degrees ;
+    sf:hasTrainingClimatology sf:LOC007_TrainingClimatology_2022_2023 ;
+    sf:hasTrainingRainfallSpectrum sf:LOC007_TrainingRainfallSpectrum ;
+    sf:koppenEvidenceStatus "NOT_SAMPLED_FROM_RASTER" ;
+    sf:latitudeRequested -6.92 ;
+    sf:locationID "LOC007" ;
+    sf:longitudeRequested 107.61 ;
+    sf:nearestGridLocation sf:LOC005,
+        sf:LOC006,
+        sf:LOC008 ;
+    sf:nearestNeighborCount 3 ;
+    sf:openMeteoElevationMeters 707.0 ;
+    sf:semiannualRainfallAmplitudeMm 63.253045 ;
+    sf:semiannualToAnnualRatio 0.515004 ;
+    sf:trainingDerivedRainfallPatternStatus "TRAINING_DERIVED_SPECTRAL_PROXY_NOT_BMKG_ZOM" .
+
+sf:LOC008 a geo:Feature,
+        sf:Location ;
+    rdfs:label "Semarang" ;
+    dcterms:source <https://doi.org/10.1038/sdata.2018.214> ;
+    geo:hasGeometry sf:LOC008_RequestedGeometry ;
+    prov:wasDerivedFrom <https://open-meteo.com/en/docs/historical-weather-api> ;
+    extclim:koppenGeigerClass "Am" ;
+    sf:absoluteLatitude 7.0 ;
+    sf:annualRainfallAmplitudeMm 168.19485 ;
+    sf:belongsToRegion sf:Region_Java ;
+    sf:bmkgEvidenceStatus "PIXEL_SPECIFIC_ZOM_NOT_VALIDATED" ;
+    sf:classificationVerificationStatus "EXTERNAL_RASTER_NOT_SAMPLED" ;
+    sf:climateClassificationStatus "unassigned_pending_geospatial_validation" ;
+    sf:datasetRegion "Java" ;
+    sf:distanceToNearestGridKm 249.808 ;
+    sf:dominantRainfallHarmonic "ANNUAL" ;
+    sf:elevationEvidenceStatus "VERIFIED_FROM_ARCHIVED_OPENMETEO_RESPONSE" ;
+    sf:hasGridPoint sf:LOC008_ERA5Grid ;
+    sf:hasLatitudeBand sf:LatitudeBand_Outside5Degrees ;
+    sf:hasTrainingClimatology sf:LOC008_TrainingClimatology_2022_2023 ;
+    sf:hasTrainingRainfallSpectrum sf:LOC008_TrainingRainfallSpectrum ;
+    sf:koppenEvidenceStatus "NOT_SAMPLED_FROM_RASTER" ;
+    sf:latitudeRequested -6.99 ;
+    sf:locationID "LOC008" ;
+    sf:longitudeRequested 110.42 ;
+    sf:nearestGridLocation sf:LOC006,
+        sf:LOC007,
+        sf:LOC009 ;
+    sf:nearestNeighborCount 3 ;
+    sf:openMeteoElevationMeters 8.0 ;
+    sf:semiannualRainfallAmplitudeMm 13.933303 ;
+    sf:semiannualToAnnualRatio 0.08284 ;
+    sf:trainingDerivedRainfallPatternStatus "TRAINING_DERIVED_SPECTRAL_PROXY_NOT_BMKG_ZOM" .
+
+sf:LOC011 a geo:Feature,
+        sf:Location ;
+    rdfs:label "Mataram" ;
+    dcterms:source <https://doi.org/10.1038/sdata.2018.214> ;
+    geo:hasGeometry sf:LOC011_RequestedGeometry ;
+    prov:wasDerivedFrom <https://open-meteo.com/en/docs/historical-weather-api> ;
+    extclim:koppenGeigerClass "Am" ;
+    sf:absoluteLatitude 8.5 ;
+    sf:annualRainfallAmplitudeMm 159.379399 ;
+    sf:belongsToRegion sf:Region_Bali_Nusa_Tenggara ;
+    sf:bmkgEvidenceStatus "PIXEL_SPECIFIC_ZOM_NOT_VALIDATED" ;
+    sf:classificationVerificationStatus "EXTERNAL_RASTER_NOT_SAMPLED" ;
+    sf:climateClassificationStatus "unassigned_pending_geospatial_validation" ;
+    sf:datasetRegion "Bali_Nusa_Tenggara" ;
+    sf:distanceToNearestGridKm 109.974 ;
+    sf:dominantRainfallHarmonic "ANNUAL" ;
+    sf:elevationEvidenceStatus "VERIFIED_FROM_ARCHIVED_OPENMETEO_RESPONSE" ;
+    sf:hasGridPoint sf:LOC011_ERA5Grid ;
+    sf:hasLatitudeBand sf:LatitudeBand_Outside5Degrees ;
+    sf:hasTrainingClimatology sf:LOC011_TrainingClimatology_2022_2023 ;
+    sf:hasTrainingRainfallSpectrum sf:LOC011_TrainingRainfallSpectrum ;
+    sf:koppenEvidenceStatus "NOT_SAMPLED_FROM_RASTER" ;
+    sf:latitudeRequested -8.58 ;
+    sf:locationID "LOC011" ;
+    sf:longitudeRequested 116.14 ;
+    sf:nearestGridLocation sf:LOC009,
+        sf:LOC010,
+        sf:LOC017 ;
+    sf:nearestNeighborCount 3 ;
+    sf:openMeteoElevationMeters 38.0 ;
+    sf:semiannualRainfallAmplitudeMm 28.900519 ;
+    sf:semiannualToAnnualRatio 0.181332 ;
+    sf:trainingDerivedRainfallPatternStatus "TRAINING_DERIVED_SPECTRAL_PROXY_NOT_BMKG_ZOM" .
+
+sf:LOC017 a geo:Feature,
+        sf:Location ;
+    rdfs:label "Makassar" ;
+    dcterms:source <https://doi.org/10.1038/sdata.2018.214> ;
+    geo:hasGeometry sf:LOC017_RequestedGeometry ;
+    prov:wasDerivedFrom <https://open-meteo.com/en/docs/historical-weather-api> ;
+    extclim:koppenGeigerClass "Am" ;
+    sf:absoluteLatitude 5.25 ;
+    sf:annualRainfallAmplitudeMm 127.944882 ;
+    sf:belongsToRegion sf:Region_Sulawesi ;
+    sf:bmkgEvidenceStatus "PIXEL_SPECIFIC_ZOM_NOT_VALIDATED" ;
+    sf:classificationVerificationStatus "EXTERNAL_RASTER_NOT_SAMPLED" ;
+    sf:climateClassificationStatus "unassigned_pending_geospatial_validation" ;
+    sf:datasetRegion "Sulawesi" ;
+    sf:distanceToNearestGridKm 360.375 ;
+    sf:dominantRainfallHarmonic "ANNUAL" ;
+    sf:elevationEvidenceStatus "VERIFIED_FROM_ARCHIVED_OPENMETEO_RESPONSE" ;
+    sf:hasGridPoint sf:LOC017_ERA5Grid ;
+    sf:hasLatitudeBand sf:LatitudeBand_Outside5Degrees ;
+    sf:hasTrainingClimatology sf:LOC017_TrainingClimatology_2022_2023 ;
+    sf:hasTrainingRainfallSpectrum sf:LOC017_TrainingRainfallSpectrum ;
+    sf:koppenEvidenceStatus "NOT_SAMPLED_FROM_RASTER" ;
+    sf:latitudeRequested -5.15 ;
+    sf:locationID "LOC017" ;
+    sf:longitudeRequested 119.43 ;
+    sf:nearestGridLocation sf:LOC011,
+        sf:LOC018,
+        sf:LOC020 ;
+    sf:nearestNeighborCount 3 ;
+    sf:openMeteoElevationMeters 5.0 ;
+    sf:semiannualRainfallAmplitudeMm 59.00318 ;
+    sf:semiannualToAnnualRatio 0.461161 ;
+    sf:trainingDerivedRainfallPatternStatus "TRAINING_DERIVED_SPECTRAL_PROXY_NOT_BMKG_ZOM" .
+
+sf:LOC018 a geo:Feature,
+        sf:Location ;
+    rdfs:label "Palu" ;
+    dcterms:source <https://doi.org/10.1038/sdata.2018.214> ;
+    geo:hasGeometry sf:LOC018_RequestedGeometry ;
+    prov:wasDerivedFrom <https://open-meteo.com/en/docs/historical-weather-api> ;
+    extclim:koppenGeigerClass "Af" ;
+    sf:absoluteLatitude 1.0 ;
+    sf:annualRainfallAmplitudeMm 93.920436 ;
+    sf:belongsToRegion sf:Region_Sulawesi ;
+    sf:bmkgEvidenceStatus "PIXEL_SPECIFIC_ZOM_NOT_VALIDATED" ;
+    sf:classificationVerificationStatus "EXTERNAL_RASTER_NOT_SAMPLED" ;
+    sf:climateClassificationStatus "unassigned_pending_geospatial_validation" ;
+    sf:datasetRegion "Sulawesi" ;
+    sf:distanceToNearestGridKm 334.677 ;
+    sf:dominantRainfallHarmonic "ANNUAL" ;
+    sf:elevationEvidenceStatus "VERIFIED_FROM_ARCHIVED_OPENMETEO_RESPONSE" ;
+    sf:hasGridPoint sf:LOC018_ERA5Grid ;
+    sf:hasLatitudeBand sf:LatitudeBand_EquatorialProximity ;
+    sf:hasTrainingClimatology sf:LOC018_TrainingClimatology_2022_2023 ;
+    sf:hasTrainingRainfallSpectrum sf:LOC018_TrainingRainfallSpectrum ;
+    sf:koppenEvidenceStatus "NOT_SAMPLED_FROM_RASTER" ;
+    sf:latitudeRequested -0.9 ;
+    sf:locationID "LOC018" ;
+    sf:longitudeRequested 119.87 ;
+    sf:nearestGridLocation sf:LOC016,
+        sf:LOC017,
+        sf:LOC020 ;
+    sf:nearestNeighborCount 3 ;
+    sf:openMeteoElevationMeters 8.0 ;
+    sf:semiannualRainfallAmplitudeMm 43.007063 ;
+    sf:semiannualToAnnualRatio 0.45791 ;
+    sf:trainingDerivedRainfallPatternStatus "TRAINING_DERIVED_SPECTRAL_PROXY_NOT_BMKG_ZOM" .
+
+sf:Region_Java a sf:GeographicRegion ;
+    rdfs:label "Java" .
+
+sf:Region_Kalimantan a sf:GeographicRegion ;
+    rdfs:label "Kalimantan" .
+
+sf:Region_Sulawesi a sf:GeographicRegion ;
+    rdfs:label "Sulawesi" .
+
+sf:ClimateZone a owl:Class ;
+    rdfs:comment "Climate classification, requiring an externally justified classification method." .
+
+sf:LOC004 a geo:Feature,
+        sf:Location ;
+    rdfs:label "Palembang" ;
+    dcterms:source <https://doi.org/10.1038/sdata.2018.214> ;
+    geo:hasGeometry sf:LOC004_RequestedGeometry ;
+    prov:wasDerivedFrom <https://open-meteo.com/en/docs/historical-weather-api> ;
+    extclim:koppenGeigerClass "Af" ;
+    sf:absoluteLatitude 3.0 ;
+    sf:annualRainfallAmplitudeMm 50.845569 ;
+    sf:belongsToRegion sf:Region_Sumatra ;
+    sf:bmkgEvidenceStatus "PIXEL_SPECIFIC_ZOM_NOT_VALIDATED" ;
+    sf:classificationVerificationStatus "EXTERNAL_RASTER_NOT_SAMPLED" ;
+    sf:climateClassificationStatus "unassigned_pending_geospatial_validation" ;
+    sf:datasetRegion "Sumatra" ;
+    sf:distanceToNearestGridKm 283.462 ;
+    sf:dominantRainfallHarmonic "ANNUAL" ;
+    sf:elevationEvidenceStatus "VERIFIED_FROM_ARCHIVED_OPENMETEO_RESPONSE" ;
+    sf:hasGridPoint sf:LOC004_ERA5Grid ;
+    sf:hasLatitudeBand sf:LatitudeBand_EquatorialProximity ;
+    sf:hasTrainingClimatology sf:LOC004_TrainingClimatology_2022_2023 ;
+    sf:hasTrainingRainfallSpectrum sf:LOC004_TrainingRainfallSpectrum ;
+    sf:koppenEvidenceStatus "NOT_SAMPLED_FROM_RASTER" ;
+    sf:latitudeRequested -2.92 ;
+    sf:locationID "LOC004" ;
+    sf:longitudeRequested 104.75 ;
+    sf:nearestGridLocation sf:LOC005,
+        sf:LOC006,
+        sf:LOC007 ;
+    sf:nearestNeighborCount 3 ;
+    sf:openMeteoElevationMeters 3.0 ;
+    sf:semiannualRainfallAmplitudeMm 43.749727 ;
+    sf:semiannualToAnnualRatio 0.860443 ;
+    sf:trainingDerivedRainfallPatternStatus "TRAINING_DERIVED_SPECTRAL_PROXY_NOT_BMKG_ZOM" .
+
+sf:LOC009 a geo:Feature,
+        sf:Location ;
+    rdfs:label "Surabaya" ;
+    dcterms:source <https://doi.org/10.1038/sdata.2018.214> ;
+    geo:hasGeometry sf:LOC009_RequestedGeometry ;
+    prov:wasDerivedFrom <https://open-meteo.com/en/docs/historical-weather-api> ;
+    extclim:koppenGeigerClass "Aw" ;
+    sf:absoluteLatitude 7.25 ;
+    sf:annualRainfallAmplitudeMm 128.546256 ;
+    sf:belongsToRegion sf:Region_Java ;
+    sf:bmkgEvidenceStatus "PIXEL_SPECIFIC_ZOM_NOT_VALIDATED" ;
+    sf:classificationVerificationStatus "EXTERNAL_RASTER_NOT_SAMPLED" ;
+    sf:climateClassificationStatus "unassigned_pending_geospatial_validation" ;
+    sf:datasetRegion "Java" ;
+    sf:distanceToNearestGridKm 249.808 ;
+    sf:dominantRainfallHarmonic "ANNUAL" ;
+    sf:elevationEvidenceStatus "VERIFIED_FROM_ARCHIVED_OPENMETEO_RESPONSE" ;
+    sf:hasGridPoint sf:LOC009_ERA5Grid ;
+    sf:hasLatitudeBand sf:LatitudeBand_Outside5Degrees ;
+    sf:hasTrainingClimatology sf:LOC009_TrainingClimatology_2022_2023 ;
+    sf:hasTrainingRainfallSpectrum sf:LOC009_TrainingRainfallSpectrum ;
+    sf:koppenEvidenceStatus "NOT_SAMPLED_FROM_RASTER" ;
+    sf:latitudeRequested -7.25 ;
+    sf:locationID "LOC009" ;
+    sf:longitudeRequested 112.75 ;
+    sf:nearestGridLocation sf:LOC008,
+        sf:LOC010,
+        sf:LOC011 ;
+    sf:nearestNeighborCount 3 ;
+    sf:openMeteoElevationMeters 10.0 ;
+    sf:semiannualRainfallAmplitudeMm 17.063491 ;
+    sf:semiannualToAnnualRatio 0.132742 ;
+    sf:trainingDerivedRainfallPatternStatus "TRAINING_DERIVED_SPECTRAL_PROXY_NOT_BMKG_ZOM" .
+
+sf:LOC020 a geo:Feature,
+        sf:Location ;
+    rdfs:label "Kendari" ;
+    dcterms:source <https://doi.org/10.1038/sdata.2018.214> ;
+    geo:hasGeometry sf:LOC020_RequestedGeometry ;
+    prov:wasDerivedFrom <https://open-meteo.com/en/docs/historical-weather-api> ;
+    extclim:koppenGeigerClass "Af" ;
+    sf:absoluteLatitude 4.0 ;
+    sf:annualRainfallAmplitudeMm 94.009986 ;
+    sf:belongsToRegion sf:Region_Sulawesi ;
+    sf:bmkgEvidenceStatus "PIXEL_SPECIFIC_ZOM_NOT_VALIDATED" ;
+    sf:classificationVerificationStatus "EXTERNAL_RASTER_NOT_SAMPLED" ;
+    sf:climateClassificationStatus "unassigned_pending_geospatial_validation" ;
+    sf:datasetRegion "Sulawesi" ;
+    sf:distanceToNearestGridKm 360.375 ;
+    sf:dominantRainfallHarmonic "ANNUAL" ;
+    sf:elevationEvidenceStatus "VERIFIED_FROM_ARCHIVED_OPENMETEO_RESPONSE" ;
+    sf:hasGridPoint sf:LOC020_ERA5Grid ;
+    sf:hasLatitudeBand sf:LatitudeBand_EquatorialProximity ;
+    sf:hasTrainingClimatology sf:LOC020_TrainingClimatology_2022_2023 ;
+    sf:hasTrainingRainfallSpectrum sf:LOC020_TrainingRainfallSpectrum ;
+    sf:koppenEvidenceStatus "NOT_SAMPLED_FROM_RASTER" ;
+    sf:latitudeRequested -3.96 ;
+    sf:locationID "LOC020" ;
+    sf:longitudeRequested 122.55 ;
+    sf:nearestGridLocation sf:LOC017,
+        sf:LOC018,
+        sf:LOC021 ;
+    sf:nearestNeighborCount 3 ;
+    sf:openMeteoElevationMeters 92.0 ;
+    sf:semiannualRainfallAmplitudeMm 47.94639 ;
+    sf:semiannualToAnnualRatio 0.510014 ;
+    sf:trainingDerivedRainfallPatternStatus "TRAINING_DERIVED_SPECTRAL_PROXY_NOT_BMKG_ZOM" .
+
+sf:LOC021 a geo:Feature,
+        sf:Location ;
+    rdfs:label "Ambon" ;
+    geo:hasGeometry sf:LOC021_RequestedGeometry ;
+    prov:wasDerivedFrom <https://open-meteo.com/en/docs/historical-weather-api> ;
+    sf:absoluteLatitude 3.75 ;
+    sf:annualRainfallAmplitudeMm 79.887756 ;
+    sf:belongsToRegion sf:Region_Maluku ;
+    sf:bmkgEvidenceStatus "PIXEL_SPECIFIC_ZOM_NOT_VALIDATED" ;
+    sf:classificationVerificationStatus "EXTERNAL_RASTER_NOT_SAMPLED" ;
+    sf:climateClassificationStatus "rainfall_archetype_bmkg_example_only" ;
+    sf:datasetRegion "Maluku" ;
+    sf:distanceToNearestGridKm 638.514 ;
+    sf:dominantRainfallHarmonic "ANNUAL" ;
+    sf:elevationEvidenceStatus "VERIFIED_FROM_ARCHIVED_OPENMETEO_RESPONSE" ;
+    sf:hasClimateEvidence sf:Source_BMKG_RainfallPattern ;
+    sf:hasGridPoint sf:LOC021_ERA5Grid ;
+    sf:hasLatitudeBand sf:LatitudeBand_EquatorialProximity ;
+    sf:hasRainfallPattern sf:Rainfall_Local ;
+    sf:hasTrainingClimatology sf:LOC021_TrainingClimatology_2022_2023 ;
+    sf:hasTrainingRainfallSpectrum sf:LOC021_TrainingRainfallSpectrum ;
+    sf:koppenEvidenceStatus "NOT_SAMPLED_FROM_RASTER" ;
+    sf:latitudeRequested -3.7 ;
+    sf:locationID "LOC021" ;
+    sf:longitudeRequested 128.16 ;
+    sf:nearestGridLocation sf:LOC012,
+        sf:LOC019,
+        sf:LOC020 ;
+    sf:nearestNeighborCount 3 ;
+    sf:openMeteoElevationMeters 0.0 ;
+    sf:patternAssignmentBasis "BMKG illustrative city example; rainfall-pattern archetype, not pixel-level Koppen climate class" ;
+    sf:semiannualRainfallAmplitudeMm 46.462418 ;
+    sf:semiannualToAnnualRatio 0.581596 ;
+    sf:trainingDerivedRainfallPatternStatus "TRAINING_DERIVED_SPECTRAL_PROXY_NOT_BMKG_ZOM" .
+
+sf:Region_Sumatra a sf:GeographicRegion ;
+    rdfs:label "Sumatra" .
+
+sf:GeographicRegion a owl:Class ;
+    rdfs:comment "Coarse island-region grouping in the source dataset." ;
+    rdfs:subClassOf geo:Feature .
+
+sf:LatitudeBand_Outside5Degrees a sf:LatitudeBand ;
+    rdfs:label "More than five degrees from equator (geometric criterion)" .
+
+sf:LatitudeBand_EquatorialProximity a sf:LatitudeBand ;
+    rdfs:label "Within five degrees of equator (geometric criterion)" .
+
+sf:MeteorologicalVariable a owl:Class ;
+    rdfs:comment "Observable meteorological quantity." ;
+    rdfs:subClassOf sosa:ObservableProperty .
+
+sf:RainfallSeasonalityProfile a owl:Class .
+
+sf:TrainingPeriodClimatology a owl:Class .
+
+sf:ERA5GridPoint a owl:Class ;
+    rdfs:comment "ERA5 returned grid coordinates for a site." ;
+    rdfs:subClassOf geo:Feature,
+        sosa:FeatureOfInterest .
+
+sf:Location a owl:Class ;
+    rdfs:comment "Geographic study site; metadata coordinates are ERA5 grid-point coordinates, not city centroids." ;
+    rdfs:subClassOf geo:Feature,
+        sosa:FeatureOfInterest .
+
+sf:MonthlyTrainingClimatology a owl:Class .
+
+sf:Source_ERA5_Training_2022_2023 a prov:Entity ;
+    dcterms:source "Open-Meteo ERA5, locally archived 02_data.zip; training split only (2022-01-01 to 2023-12-31)" ;
+    sf:rainfallProfileMethod "Mean across per-year calendar-month precipitation totals (2022-2023), not an official BMKG rainfall regime or Köppen-Geiger class." .
+

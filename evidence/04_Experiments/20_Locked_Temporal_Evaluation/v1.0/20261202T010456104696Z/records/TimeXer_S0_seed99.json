@@ -1,0 +1,18 @@
+{
+  "MAE": 2.4866005273170124,
+  "RMSE": 3.2455375415989764,
+  "backbone": "TimeXer",
+  "checkpoint_sha256": "b358a53c963257516b7f824d576cb51e94477e46ef01ce133c430c6c3a77fb3d",
+  "evaluation": "LOCKED_INDEPENDENT_TEMPORAL_HOLDOUT",
+  "inference_device": "Tesla T4",
+  "lock_sha256": "8557f13ed723f8f8775a7b304fa827278232455a9a9601dc5531a0e305ebde35",
+  "n": 8760,
+  "parameters": 106852,
+  "pred_sha256": "7fd29bf359f98f14fed7009201a91e261043e6074aaac3c65f7d0c5627ed67f3",
+  "seed": 99,
+  "session": "20261202T010456134712Z",
+  "source_notebook": 19,
+  "status": "COMPLETE",
+  "tag": "TimeXer_S0_seed99",
+  "variant": "S0"
+}

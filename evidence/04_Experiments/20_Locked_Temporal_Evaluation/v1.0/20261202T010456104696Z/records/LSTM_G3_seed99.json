@@ -1,0 +1,18 @@
+{
+  "MAE": 2.5119492080657992,
+  "RMSE": 3.257265315386835,
+  "backbone": "LSTM",
+  "checkpoint_sha256": "4f3ce4ea31542151fcb3f08713cc92eb4bffef869eec7464b5d9c080f4c75d51",
+  "evaluation": "LOCKED_INDEPENDENT_TEMPORAL_HOLDOUT",
+  "inference_device": "Tesla T4",
+  "lock_sha256": "8557f13ed723f8f8775a7b304fa827278232455a9a9601dc5531a0e305ebde35",
+  "n": 8760,
+  "parameters": 55480,
+  "pred_sha256": "8bf016e5c81f5c9a58730fd4b6e1a99317763c29c916e93f85f546b678f4d0bd",
+  "seed": 99,
+  "session": "20261202T010456134712Z",
+  "source_notebook": 18,
+  "status": "COMPLETE",
+  "tag": "LSTM_G3_seed99",
+  "variant": "G3"
+}

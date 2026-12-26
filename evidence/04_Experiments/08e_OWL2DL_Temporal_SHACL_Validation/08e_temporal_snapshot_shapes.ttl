@@ -1,0 +1,96 @@
+@prefix kg: <https://example.org/indonesia-solar-forecast-08d#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sf: <https://example.org/indonesia-solar-forecast-ontology#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+kg:TimeCausalEdgeShape a sh:NodeShape ;
+    sh:property [ sh:disjoint kg:targetLocation ;
+            sh:in ( sf:LOC001 sf:LOC002 sf:LOC003 sf:LOC004 sf:LOC005 sf:LOC006 sf:LOC007 sf:LOC008 sf:LOC009 sf:LOC010 sf:LOC011 sf:LOC012 sf:LOC013 sf:LOC014 sf:LOC015 sf:LOC016 sf:LOC017 sf:LOC018 sf:LOC019 sf:LOC020 sf:LOC021 sf:LOC022 sf:LOC023 sf:LOC024 ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path kg:sourceLocation ],
+        [ sh:in ( "spatial"^^xsd:string "climatology"^^xsd:string "koppen"^^xsd:string ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path kg:relationType ],
+        [ sh:datatype xsd:double ;
+            sh:maxCount 1 ;
+            sh:maxInclusive 1e+00 ;
+            sh:minCount 1 ;
+            sh:minExclusive 0e+00 ;
+            sh:path kg:edgeWeight ],
+        [ sh:in ( sf:LOC001 sf:LOC002 sf:LOC003 sf:LOC004 sf:LOC005 sf:LOC006 sf:LOC007 sf:LOC008 sf:LOC009 sf:LOC010 sf:LOC011 sf:LOC012 sf:LOC013 sf:LOC014 sf:LOC015 sf:LOC016 sf:LOC017 sf:LOC018 sf:LOC019 sf:LOC020 sf:LOC021 sf:LOC022 sf:LOC023 sf:LOC024 ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path kg:targetLocation ],
+        [ sh:class kg:TimeCausalGraphSnapshot ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path kg:graphSnapshot ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:maxInclusive 2 ;
+            sh:minCount 1 ;
+            sh:minInclusive 0 ;
+            sh:path kg:edgeTypeId ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path kg:evidenceSource ] ;
+    sh:targetClass kg:TimeCausalGraphEdgeAssertion .
+
+kg:TimeCausalLocationShape a sh:NodeShape ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path sf:locationID ] ;
+    sh:targetClass sf:Location .
+
+kg:TimeCausalSnapshotShape a sh:NodeShape ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:hasValue 24 ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path kg:nodeCount ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path kg:sourceArtifact ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path kg:constructionProtocol ],
+        [ sh:datatype xsd:integer ;
+            sh:hasValue 3 ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path kg:relationCount ],
+        [ sh:in ( "FALLBACK_EXTERNAL_ONLY"^^xsd:string "EXPANDING_PAST_ONLY"^^xsd:string ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path kg:climateStatus ],
+        [ sh:datatype xsd:date ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path kg:monthStart ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:maxInclusive 24 ;
+            sh:minCount 1 ;
+            sh:minInclusive 0 ;
+            sh:path kg:snapshotIndex ],
+        [ sh:datatype xsd:date ;
+            sh:lessThanOrEquals kg:cutoffDate ;
+            sh:maxCount 1 ;
+            sh:path kg:maxDataDate ],
+        [ sh:datatype xsd:date ;
+            sh:lessThan kg:monthStart ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path kg:cutoffDate ] ;
+    sh:targetClass kg:TimeCausalGraphSnapshot .
+

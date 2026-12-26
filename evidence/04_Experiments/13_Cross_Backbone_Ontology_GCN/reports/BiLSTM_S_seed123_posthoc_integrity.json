@@ -1,0 +1,10 @@
+{
+  "arm": "BiLSTM_S",
+  "seed": 123,
+  "rows": 4416,
+  "checkpoint_sha256": "ee7ebd496543f8160f8beeca0c6b12dd61f60e37bc81766e530c92524397f912",
+  "prediction_sha256": "e9833d5332505736c73ce6e7a0b53ed605abc03b15209f8ff267af141233b964",
+  "freeze_sha256": "fcd68c9bfdda2a2772c01684099c853719310be35f4c4cc04f264a8a20f400b9",
+  "posthoc_exploratory": true,
+  "evaluated_utc": "2026-10-14T09:45:04.443882+00:00"
+}

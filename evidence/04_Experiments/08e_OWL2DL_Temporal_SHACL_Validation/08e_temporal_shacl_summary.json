@@ -1,0 +1,11 @@
+{
+  "snapshot_count": 25,
+  "all_snapshots_shacl_conform": true,
+  "all_snapshots_tensor_roundtrip_bitexact": true,
+  "total_directed_edge_assertions": 12676,
+  "negative_controls_all_rejected": true,
+  "violating_snapshots": [],
+  "tensor_coverage": "(25, 3, 24, 24)",
+  "static_08d_shacl_is_separate": true,
+  "not_checked": "SHACL does not establish OWL consistency or recreate time-series provenance from raw ERA5"
+}

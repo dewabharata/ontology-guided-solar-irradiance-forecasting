@@ -1,0 +1,11 @@
+{
+  "arm": "G11_spatial_only_gcn",
+  "seed": 7,
+  "exploratory": true,
+  "independent_confirmation": false,
+  "freeze_sha256": "98f5f164085dd0b40ae00dac720c4e020eaa8dd50f2651858b93d86fe3f26821",
+  "checkpoint_sha256": "ebbaf459792eb16634fff5015292ee473d4270a390defb45cf070767521e6f1d",
+  "prediction_sha256": "627a17b2c35a0a94d66a6142509bc1af12c124500ca13b7c21cf865deb6e9dd4",
+  "rows": 4416,
+  "evaluated_utc": "2026-10-14T08:32:21.472582+00:00"
+}

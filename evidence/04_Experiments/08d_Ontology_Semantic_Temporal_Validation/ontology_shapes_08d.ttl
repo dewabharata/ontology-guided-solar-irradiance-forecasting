@@ -1,0 +1,93 @@
+@prefix ext: <https://example.org/indonesia-solar-forecast-external#> .
+@prefix kg: <https://example.org/indonesia-solar-forecast-08d#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sf: <https://example.org/indonesia-solar-forecast-ontology#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+owl:Class rdfs:subClassOf rdfs:Class .
+
+owl:DatatypeProperty rdfs:subClassOf rdf:Property .
+
+kg:GraphEdgeShape a sh:NodeShape ;
+    sh:property [ sh:datatype xsd:double ;
+            sh:maxCount 1 ;
+            sh:maxInclusive 1e+00 ;
+            sh:minCount 1 ;
+            sh:minExclusive 0e+00 ;
+            sh:path kg:edgeWeight ],
+        [ sh:disjoint kg:targetLocation ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path kg:sourceLocation ],
+        [ sh:datatype xsd:boolean ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path kg:hasSpatialProxy ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path kg:evidenceSource ],
+        [ sh:datatype xsd:string ;
+            sh:in ( "spatial"^^xsd:string "climatology"^^xsd:string "koppen"^^xsd:string "typed_hybrid_combined"^^xsd:string ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path kg:relationType ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path kg:graphProtocol ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path kg:targetLocation ] ;
+    sh:targetClass kg:GraphEdgeAssertion .
+
+sf:LocationShape_07 a sh:NodeShape ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path ext:koppenGeigerClass ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path sf:locationID ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path sf:hasGridPoint ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path ext:koppenSamplingMethod ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path ext:koppenEvidenceStatus ] ;
+    sh:targetNode sf:LOC001,
+        sf:LOC002,
+        sf:LOC003,
+        sf:LOC004,
+        sf:LOC005,
+        sf:LOC006,
+        sf:LOC007,
+        sf:LOC008,
+        sf:LOC009,
+        sf:LOC010,
+        sf:LOC011,
+        sf:LOC012,
+        sf:LOC013,
+        sf:LOC014,
+        sf:LOC015,
+        sf:LOC016,
+        sf:LOC017,
+        sf:LOC018,
+        sf:LOC019,
+        sf:LOC020,
+        sf:LOC021,
+        sf:LOC022,
+        sf:LOC023,
+        sf:LOC024 .
+

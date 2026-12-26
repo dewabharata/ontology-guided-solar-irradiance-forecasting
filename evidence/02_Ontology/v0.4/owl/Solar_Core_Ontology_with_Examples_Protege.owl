@@ -1,0 +1,780 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:edge08d="https://example.org/indonesia-solar-forecast-08d#"
+   xmlns:fig="https://example.org/indonesia-solar-forecast-protege-figure#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+   xmlns:sif="https://example.org/indonesia-solar-forecast-ontology#"
+   xmlns:sifext="https://example.org/indonesia-solar-forecast-external#"
+>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-08d#edge_0263">
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-08d#GraphEdgeAssertion"/>
+    <edge08d:edgeWeight rdf:datatype="http://www.w3.org/2001/XMLSchema#double">0.3705534</edge08d:edgeWeight>
+    <edge08d:graphProtocol rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RETROSPECTIVE_FULL_TRAINING_08C</edge08d:graphProtocol>
+    <edge08d:hasSpatialProxy rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edge08d:hasSpatialProxy>
+    <edge08d:relationType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">typed_hybrid_combined</edge08d:relationType>
+    <edge08d:sourceLocation rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC001"/>
+    <edge08d:targetLocation rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC002"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#latitudeGrid">
+    <fig:sourceAssertionCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">24</fig:sourceAssertionCount>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:domain rdf:resource="https://example.org/indonesia-solar-forecast-ontology#ERA5GridPoint"/>
+    <rdfs:label xml:lang="en">latitudeGrid</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-08d#edge_0137">
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-08d#GraphEdgeAssertion"/>
+    <edge08d:edgeWeight rdf:datatype="http://www.w3.org/2001/XMLSchema#double">0.5</edge08d:edgeWeight>
+    <edge08d:graphProtocol rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RETROSPECTIVE_FULL_TRAINING_08C</edge08d:graphProtocol>
+    <edge08d:hasSpatialProxy rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</edge08d:hasSpatialProxy>
+    <edge08d:relationType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">koppen</edge08d:relationType>
+    <edge08d:sourceLocation rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC002"/>
+    <edge08d:targetLocation rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC003"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#LOC001_MonthlyTraining_07">
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-ontology#MonthlyTrainingClimatology"/>
+    <sif:monthlyPrecipitationMeanMm rdf:datatype="http://www.w3.org/2001/XMLSchema#double">144.8</sif:monthlyPrecipitationMeanMm>
+    <sif:monthlySolarRadiationMean rdf:datatype="http://www.w3.org/2001/XMLSchema#double">19.09758</sif:monthlySolarRadiationMean>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#LOC001_TrainingClimatology_2022_2023">
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-ontology#TrainingPeriodClimatology"/>
+    <sif:hasMonthlyClimatology rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC001_MonthlyTraining_01"/>
+    <sif:hasMonthlyClimatology rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC001_MonthlyTraining_07"/>
+    <sif:meanDailyPrecipitation rdf:datatype="http://www.w3.org/2001/XMLSchema#double">6.692466</sif:meanDailyPrecipitation>
+    <sif:meanDailySolarRadiation rdf:datatype="http://www.w3.org/2001/XMLSchema#double">17.78026</sif:meanDailySolarRadiation>
+    <sif:meanDailyTemperature rdf:datatype="http://www.w3.org/2001/XMLSchema#double">27.50219</sif:meanDailyTemperature>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#mayBeAssociatedWith">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/indonesia-solar-forecast-ontology#MeteorologicalVariable"/>
+    <rdfs:comment>Domain-level possible association; not a measured correlation.</rdfs:comment>
+    <fig:sourceAssertionCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</fig:sourceAssertionCount>
+    <rdfs:label xml:lang="en">mayBeAssociatedWith</rdfs:label>
+    <rdfs:range rdf:resource="https://example.org/indonesia-solar-forecast-ontology#MeteorologicalVariable"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#Location">
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/FeatureOfInterest"/>
+    <rdfs:subClassOf rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Location</rdfs:label>
+    <rdfs:comment>Geographic study site; metadata coordinates are ERA5 grid-point coordinates, not city centroids.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#ERA5GridPoint">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/FeatureOfInterest"/>
+    <rdfs:subClassOf rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdfs:label xml:lang="en">ERA5GridPoint</rdfs:label>
+    <rdfs:comment>ERA5 returned grid coordinates for a site.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#trainingEndDate">
+    <rdfs:label xml:lang="en">trainingEndDate</rdfs:label>
+    <fig:sourceAssertionCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">24</fig:sourceAssertionCount>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#unitText">
+    <rdfs:domain rdf:resource="https://example.org/indonesia-solar-forecast-ontology#MeteorologicalVariable"/>
+    <rdfs:label xml:lang="en">unitText</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <fig:sourceAssertionCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</fig:sourceAssertionCount>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-08d#edge_0043">
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-08d#GraphEdgeAssertion"/>
+    <edge08d:edgeWeight rdf:datatype="http://www.w3.org/2001/XMLSchema#double">0.0005040432</edge08d:edgeWeight>
+    <edge08d:graphProtocol rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RETROSPECTIVE_FULL_TRAINING_08C</edge08d:graphProtocol>
+    <edge08d:hasSpatialProxy rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</edge08d:hasSpatialProxy>
+    <edge08d:relationType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">spatial</edge08d:relationType>
+    <edge08d:sourceLocation rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC021"/>
+    <edge08d:targetLocation rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC024"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#LOC001_ERA5Grid">
+    <rdf:type rdf:resource="http://www.w3.org/ns/sosa/FeatureOfInterest"/>
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-ontology#ERA5GridPoint"/>
+    <sif:latitudeGrid rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.5</sif:latitudeGrid>
+    <sif:longitudeGrid rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">95.25</sif:longitudeGrid>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#LOC021_MonthlyTraining_01">
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-ontology#MonthlyTrainingClimatology"/>
+    <sif:monthlyPrecipitationMeanMm rdf:datatype="http://www.w3.org/2001/XMLSchema#double">149.05</sif:monthlyPrecipitationMeanMm>
+    <sif:monthlySolarRadiationMean rdf:datatype="http://www.w3.org/2001/XMLSchema#double">20.09145</sif:monthlySolarRadiationMean>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#ClimateZone">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">ClimateZone</rdfs:label>
+    <rdfs:comment>Climate classification, requiring an externally justified classification method.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#GeographicRegion">
+    <rdfs:subClassOf rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdfs:comment>Coarse island-region grouping in the source dataset.</rdfs:comment>
+    <rdfs:label xml:lang="en">GeographicRegion</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-08d#edge_0122">
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-08d#GraphEdgeAssertion"/>
+    <edge08d:edgeWeight rdf:datatype="http://www.w3.org/2001/XMLSchema#double">0.5</edge08d:edgeWeight>
+    <edge08d:graphProtocol rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RETROSPECTIVE_FULL_TRAINING_08C</edge08d:graphProtocol>
+    <edge08d:hasSpatialProxy rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</edge08d:hasSpatialProxy>
+    <edge08d:relationType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">koppen</edge08d:relationType>
+    <edge08d:sourceLocation rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC001"/>
+    <edge08d:targetLocation rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC003"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#LOC002_TrainingRainfallSpectrum">
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-ontology#RainfallSeasonalityProfile"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-08d#edge_0279">
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-08d#GraphEdgeAssertion"/>
+    <edge08d:edgeWeight rdf:datatype="http://www.w3.org/2001/XMLSchema#double">0.4127414</edge08d:edgeWeight>
+    <edge08d:graphProtocol rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RETROSPECTIVE_FULL_TRAINING_08C</edge08d:graphProtocol>
+    <edge08d:hasSpatialProxy rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</edge08d:hasSpatialProxy>
+    <edge08d:relationType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">typed_hybrid_combined</edge08d:relationType>
+    <edge08d:sourceLocation rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC002"/>
+    <edge08d:targetLocation rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC003"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-08d#edge_0306">
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-08d#GraphEdgeAssertion"/>
+    <edge08d:edgeWeight rdf:datatype="http://www.w3.org/2001/XMLSchema#double">0.1</edge08d:edgeWeight>
+    <edge08d:graphProtocol rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RETROSPECTIVE_FULL_TRAINING_08C</edge08d:graphProtocol>
+    <edge08d:hasSpatialProxy rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</edge08d:hasSpatialProxy>
+    <edge08d:relationType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">typed_hybrid_combined</edge08d:relationType>
+    <edge08d:sourceLocation rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC003"/>
+    <edge08d:targetLocation rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC021"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#LOC001_MonthlyTraining_01">
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-ontology#MonthlyTrainingClimatology"/>
+    <sif:monthlyPrecipitationMeanMm rdf:datatype="http://www.w3.org/2001/XMLSchema#double">101.2</sif:monthlyPrecipitationMeanMm>
+    <sif:monthlySolarRadiationMean rdf:datatype="http://www.w3.org/2001/XMLSchema#double">17.87419</sif:monthlySolarRadiationMean>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#LOC021">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-ontology#Location"/>
+    <rdfs:label>Ambon</rdfs:label>
+    <sifext:koppenEvidenceStatus>SPATIAL_PROXY_REQUIRES_REVIEW</sifext:koppenEvidenceStatus>
+    <sifext:koppenGeigerClass>Af</sifext:koppenGeigerClass>
+    <sif:belongsToRegion rdf:resource="https://example.org/indonesia-solar-forecast-ontology#Region_Maluku"/>
+    <sif:hasClimateEvidence rdf:resource="https://example.org/indonesia-solar-forecast-ontology#Source_BMKG_RainfallPattern"/>
+    <sif:hasGridPoint rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC021_ERA5Grid"/>
+    <sif:hasLatitudeBand rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LatitudeBand_EquatorialProximity"/>
+    <sif:hasRainfallPattern rdf:resource="https://example.org/indonesia-solar-forecast-ontology#Rainfall_Local"/>
+    <sif:hasTrainingClimatology rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC021_TrainingClimatology_2022_2023"/>
+    <sif:hasTrainingRainfallSpectrum rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC021_TrainingRainfallSpectrum"/>
+    <sif:latitudeRequested rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">-3.7</sif:latitudeRequested>
+    <sif:locationID>LOC021</sif:locationID>
+    <sif:longitudeRequested rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">128.16</sif:longitudeRequested>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-08d#edge_0264">
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-08d#GraphEdgeAssertion"/>
+    <edge08d:edgeWeight rdf:datatype="http://www.w3.org/2001/XMLSchema#double">0.1176663</edge08d:edgeWeight>
+    <edge08d:graphProtocol rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RETROSPECTIVE_FULL_TRAINING_08C</edge08d:graphProtocol>
+    <edge08d:hasSpatialProxy rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</edge08d:hasSpatialProxy>
+    <edge08d:relationType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">typed_hybrid_combined</edge08d:relationType>
+    <edge08d:sourceLocation rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC001"/>
+    <edge08d:targetLocation rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC003"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#latitudeRequested">
+    <rdfs:domain rdf:resource="https://example.org/indonesia-solar-forecast-ontology#Location"/>
+    <rdfs:label xml:lang="en">latitudeRequested</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <fig:sourceAssertionCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">24</fig:sourceAssertionCount>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#hasTrainingClimatology">
+    <rdfs:range rdf:resource="https://example.org/indonesia-solar-forecast-ontology#TrainingPeriodClimatology"/>
+    <rdfs:label xml:lang="en">hasTrainingClimatology</rdfs:label>
+    <fig:sourceAssertionCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">24</fig:sourceAssertionCount>
+    <fig:mappingStatus>domain/range inferred from observed 08d subject/object class types for visualization only</fig:mappingStatus>
+    <rdfs:domain rdf:resource="https://example.org/indonesia-solar-forecast-ontology#Location"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#LOC024">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-ontology#Location"/>
+    <rdfs:label>Merauke</rdfs:label>
+    <sifext:koppenEvidenceStatus>DIRECT_RASTER_PIXEL</sifext:koppenEvidenceStatus>
+    <sifext:koppenGeigerClass>Aw</sifext:koppenGeigerClass>
+    <sif:belongsToRegion rdf:resource="https://example.org/indonesia-solar-forecast-ontology#Region_Papua"/>
+    <sif:hasGridPoint rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC024_ERA5Grid"/>
+    <sif:hasLatitudeBand rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LatitudeBand_Outside5Degrees"/>
+    <sif:hasTrainingClimatology rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC024_TrainingClimatology_2022_2023"/>
+    <sif:hasTrainingRainfallSpectrum rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC024_TrainingRainfallSpectrum"/>
+    <sif:latitudeRequested rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">-8.49</sif:latitudeRequested>
+    <sif:locationID>LOC024</sif:locationID>
+    <sif:longitudeRequested rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">140.4</sif:longitudeRequested>
+    <sif:nearestGridLocation rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC021"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-08d#edge_0277">
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-08d#GraphEdgeAssertion"/>
+    <edge08d:edgeWeight rdf:datatype="http://www.w3.org/2001/XMLSchema#double">0.1</edge08d:edgeWeight>
+    <edge08d:graphProtocol rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RETROSPECTIVE_FULL_TRAINING_08C</edge08d:graphProtocol>
+    <edge08d:hasSpatialProxy rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</edge08d:hasSpatialProxy>
+    <edge08d:relationType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">typed_hybrid_combined</edge08d:relationType>
+    <edge08d:sourceLocation rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC001"/>
+    <edge08d:targetLocation rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC021"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-08d#graphProtocol">
+    <rdfs:comment xml:lang="en">Protocol recorded on 08d edge assertions; 25 monthly temporal snapshots are external to this schema view.</rdfs:comment>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">graphProtocol</rdfs:label>
+    <fig:sourceAssertionCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">440</fig:sourceAssertionCount>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#LOC003_ERA5Grid">
+    <rdf:type rdf:resource="http://www.w3.org/ns/sosa/FeatureOfInterest"/>
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-ontology#ERA5GridPoint"/>
+    <sif:latitudeGrid rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">-1.0</sif:latitudeGrid>
+    <sif:longitudeGrid rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">100.25</sif:longitudeGrid>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#LOC003">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-ontology#Location"/>
+    <rdfs:label>Padang</rdfs:label>
+    <sifext:koppenEvidenceStatus>SPATIAL_PROXY_REQUIRES_REVIEW</sifext:koppenEvidenceStatus>
+    <sifext:koppenGeigerClass>Af</sifext:koppenGeigerClass>
+    <sif:belongsToRegion rdf:resource="https://example.org/indonesia-solar-forecast-ontology#Region_Sumatra"/>
+    <sif:hasGridPoint rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC003_ERA5Grid"/>
+    <sif:hasLatitudeBand rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LatitudeBand_EquatorialProximity"/>
+    <sif:hasTrainingClimatology rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC003_TrainingClimatology_2022_2023"/>
+    <sif:hasTrainingRainfallSpectrum rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC003_TrainingRainfallSpectrum"/>
+    <sif:latitudeRequested rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">-0.95</sif:latitudeRequested>
+    <sif:locationID>LOC003</sif:locationID>
+    <sif:longitudeRequested rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">100.35</sif:longitudeRequested>
+    <sif:nearestGridLocation rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC002"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#longitudeGrid">
+    <rdfs:domain rdf:resource="https://example.org/indonesia-solar-forecast-ontology#ERA5GridPoint"/>
+    <rdfs:label xml:lang="en">longitudeGrid</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <fig:sourceAssertionCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">24</fig:sourceAssertionCount>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#hasGridPoint">
+    <rdfs:domain rdf:resource="https://example.org/indonesia-solar-forecast-ontology#Location"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">hasGridPoint</rdfs:label>
+    <fig:sourceAssertionCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">24</fig:sourceAssertionCount>
+    <rdfs:range rdf:resource="https://example.org/indonesia-solar-forecast-ontology#ERA5GridPoint"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#hasMeteorologicalVariable">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <fig:mappingStatus>schema declared but no property assertions in the 08d static graph</fig:mappingStatus>
+    <rdfs:domain rdf:resource="https://example.org/indonesia-solar-forecast-ontology#DailyObservationRecord"/>
+    <rdfs:range rdf:resource="https://example.org/indonesia-solar-forecast-ontology#MeteorologicalVariable"/>
+    <rdfs:label xml:lang="en">hasMeteorologicalVariable</rdfs:label>
+    <fig:sourceAssertionCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</fig:sourceAssertionCount>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#LOC002_TrainingClimatology_2022_2023">
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-ontology#TrainingPeriodClimatology"/>
+    <sif:hasMonthlyClimatology rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC002_MonthlyTraining_01"/>
+    <sif:hasMonthlyClimatology rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC002_MonthlyTraining_07"/>
+    <sif:meanDailyPrecipitation rdf:datatype="http://www.w3.org/2001/XMLSchema#double">10.03288</sif:meanDailyPrecipitation>
+    <sif:meanDailySolarRadiation rdf:datatype="http://www.w3.org/2001/XMLSchema#double">16.98307</sif:meanDailySolarRadiation>
+    <sif:meanDailyTemperature rdf:datatype="http://www.w3.org/2001/XMLSchema#double">26.91178</sif:meanDailyTemperature>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#hasStudyLocation">
+    <rdfs:domain rdf:resource="https://example.org/indonesia-solar-forecast-ontology#ForecastingExperiment"/>
+    <fig:sourceAssertionCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</fig:sourceAssertionCount>
+    <rdfs:label xml:lang="en">hasStudyLocation</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <fig:mappingStatus>schema declared but no property assertions in the 08d static graph</fig:mappingStatus>
+    <rdfs:range rdf:resource="https://example.org/indonesia-solar-forecast-ontology#Location"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#MeteorologicalVariable">
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/ObservableProperty"/>
+    <rdfs:label xml:lang="en">MeteorologicalVariable</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:comment>Observable meteorological quantity.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-08d#edge_0000">
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-08d#GraphEdgeAssertion"/>
+    <edge08d:edgeWeight rdf:datatype="http://www.w3.org/2001/XMLSchema#double">0.4872953</edge08d:edgeWeight>
+    <edge08d:graphProtocol rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RETROSPECTIVE_FULL_TRAINING_08C</edge08d:graphProtocol>
+    <edge08d:hasSpatialProxy rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edge08d:hasSpatialProxy>
+    <edge08d:relationType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">spatial</edge08d:relationType>
+    <edge08d:sourceLocation rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC001"/>
+    <edge08d:targetLocation rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC002"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#hasClimateEvidence">
+    <rdfs:domain rdf:resource="https://example.org/indonesia-solar-forecast-ontology#Location"/>
+    <fig:sourceAssertionCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</fig:sourceAssertionCount>
+    <rdfs:range rdf:resource="https://example.org/indonesia-solar-forecast-ontology#EvidenceSource"/>
+    <fig:mappingStatus>domain/range inferred from observed 08d subject/object class types for visualization only</fig:mappingStatus>
+    <rdfs:label xml:lang="en">hasClimateEvidence</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#LOC024_MonthlyTraining_07">
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-ontology#MonthlyTrainingClimatology"/>
+    <sif:monthlyPrecipitationMeanMm rdf:datatype="http://www.w3.org/2001/XMLSchema#double">59.0</sif:monthlyPrecipitationMeanMm>
+    <sif:monthlySolarRadiationMean rdf:datatype="http://www.w3.org/2001/XMLSchema#double">14.82532</sif:monthlySolarRadiationMean>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-protege-figure#sourceAssertionCount">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-08d#edge_0164">
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-08d#GraphEdgeAssertion"/>
+    <edge08d:edgeWeight rdf:datatype="http://www.w3.org/2001/XMLSchema#double">0.5</edge08d:edgeWeight>
+    <edge08d:graphProtocol rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RETROSPECTIVE_FULL_TRAINING_08C</edge08d:graphProtocol>
+    <edge08d:hasSpatialProxy rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</edge08d:hasSpatialProxy>
+    <edge08d:relationType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">koppen</edge08d:relationType>
+    <edge08d:sourceLocation rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC003"/>
+    <edge08d:targetLocation rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC021"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#RainfallSeasonalityProfile">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">RainfallSeasonalityProfile</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#hasMonthlyClimatology">
+    <rdfs:label xml:lang="en">hasMonthlyClimatology</rdfs:label>
+    <rdfs:range rdf:resource="https://example.org/indonesia-solar-forecast-ontology#MonthlyTrainingClimatology"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <fig:mappingStatus>domain/range inferred from observed 08d subject/object class types for visualization only</fig:mappingStatus>
+    <rdfs:domain rdf:resource="https://example.org/indonesia-solar-forecast-ontology#TrainingPeriodClimatology"/>
+    <fig:sourceAssertionCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">288</fig:sourceAssertionCount>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#hasTrainingRainfallSpectrum">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <fig:mappingStatus>domain/range inferred from observed 08d subject/object class types for visualization only</fig:mappingStatus>
+    <rdfs:label xml:lang="en">hasTrainingRainfallSpectrum</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/indonesia-solar-forecast-ontology#Location"/>
+    <fig:sourceAssertionCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">24</fig:sourceAssertionCount>
+    <rdfs:range rdf:resource="https://example.org/indonesia-solar-forecast-ontology#RainfallSeasonalityProfile"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-08d#edge_0150">
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-08d#GraphEdgeAssertion"/>
+    <edge08d:edgeWeight rdf:datatype="http://www.w3.org/2001/XMLSchema#double">0.5</edge08d:edgeWeight>
+    <edge08d:graphProtocol rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RETROSPECTIVE_FULL_TRAINING_08C</edge08d:graphProtocol>
+    <edge08d:hasSpatialProxy rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</edge08d:hasSpatialProxy>
+    <edge08d:relationType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">koppen</edge08d:relationType>
+    <edge08d:sourceLocation rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC002"/>
+    <edge08d:targetLocation rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC021"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#datasetColumn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">datasetColumn</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/indonesia-solar-forecast-ontology#MeteorologicalVariable"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <fig:sourceAssertionCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</fig:sourceAssertionCount>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#LOC002">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-ontology#Location"/>
+    <rdfs:label>Medan</rdfs:label>
+    <sifext:koppenEvidenceStatus>DIRECT_RASTER_PIXEL</sifext:koppenEvidenceStatus>
+    <sifext:koppenGeigerClass>Af</sifext:koppenGeigerClass>
+    <sif:belongsToRegion rdf:resource="https://example.org/indonesia-solar-forecast-ontology#Region_Sumatra"/>
+    <sif:hasGridPoint rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC002_ERA5Grid"/>
+    <sif:hasLatitudeBand rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LatitudeBand_EquatorialProximity"/>
+    <sif:hasTrainingClimatology rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC002_TrainingClimatology_2022_2023"/>
+    <sif:hasTrainingRainfallSpectrum rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC002_TrainingRainfallSpectrum"/>
+    <sif:latitudeRequested rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.59</sif:latitudeRequested>
+    <sif:locationID>LOC002</sif:locationID>
+    <sif:longitudeRequested rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">98.67</sif:longitudeRequested>
+    <sif:nearestGridLocation rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC001"/>
+    <sif:nearestGridLocation rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC003"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#belongsToRegion">
+    <rdfs:label xml:lang="en">belongsToRegion</rdfs:label>
+    <fig:sourceAssertionCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">24</fig:sourceAssertionCount>
+    <rdfs:domain rdf:resource="https://example.org/indonesia-solar-forecast-ontology#Location"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:range rdf:resource="https://example.org/indonesia-solar-forecast-ontology#GeographicRegion"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#ForecastingExperiment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:comment>Time series forecasting experiment and data split.</rdfs:comment>
+    <rdfs:label xml:lang="en">ForecastingExperiment</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#EvidenceSource">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">EvidenceSource</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/ns/sosa/ObservableProperty">
+    <rdfs:label xml:lang="en">http://www.w3.org/ns/sosa/ObservableProperty</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#LOC021_TrainingClimatology_2022_2023">
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-ontology#TrainingPeriodClimatology"/>
+    <sif:hasMonthlyClimatology rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC021_MonthlyTraining_01"/>
+    <sif:hasMonthlyClimatology rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC021_MonthlyTraining_07"/>
+    <sif:meanDailyPrecipitation rdf:datatype="http://www.w3.org/2001/XMLSchema#double">5.977397</sif:meanDailyPrecipitation>
+    <sif:meanDailySolarRadiation rdf:datatype="http://www.w3.org/2001/XMLSchema#double">19.31804</sif:meanDailySolarRadiation>
+    <sif:meanDailyTemperature rdf:datatype="http://www.w3.org/2001/XMLSchema#double">26.9937</sif:meanDailyTemperature>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#hasLatitudeBand">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/indonesia-solar-forecast-ontology#Location"/>
+    <fig:sourceAssertionCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">24</fig:sourceAssertionCount>
+    <fig:mappingStatus>domain/range inferred from observed 08d subject/object class types for visualization only</fig:mappingStatus>
+    <rdfs:label xml:lang="en">hasLatitudeBand</rdfs:label>
+    <rdfs:range rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LatitudeBand"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-08d#edge_0436">
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-08d#GraphEdgeAssertion"/>
+    <edge08d:edgeWeight rdf:datatype="http://www.w3.org/2001/XMLSchema#double">0.05961264</edge08d:edgeWeight>
+    <edge08d:graphProtocol rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RETROSPECTIVE_FULL_TRAINING_08C</edge08d:graphProtocol>
+    <edge08d:hasSpatialProxy rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</edge08d:hasSpatialProxy>
+    <edge08d:relationType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">typed_hybrid_combined</edge08d:relationType>
+    <edge08d:sourceLocation rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC021"/>
+    <edge08d:targetLocation rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC024"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#LOC001">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-ontology#Location"/>
+    <rdfs:label>Banda Aceh</rdfs:label>
+    <sifext:koppenEvidenceStatus>DIRECT_RASTER_PIXEL</sifext:koppenEvidenceStatus>
+    <sifext:koppenGeigerClass>Af</sifext:koppenGeigerClass>
+    <sif:belongsToRegion rdf:resource="https://example.org/indonesia-solar-forecast-ontology#Region_Sumatra"/>
+    <sif:hasGridPoint rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC001_ERA5Grid"/>
+    <sif:hasLatitudeBand rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LatitudeBand_Outside5Degrees"/>
+    <sif:hasTrainingClimatology rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC001_TrainingClimatology_2022_2023"/>
+    <sif:hasTrainingRainfallSpectrum rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC001_TrainingRainfallSpectrum"/>
+    <sif:latitudeRequested rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.55</sif:latitudeRequested>
+    <sif:locationID>LOC001</sif:locationID>
+    <sif:longitudeRequested rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">95.32</sif:longitudeRequested>
+    <sif:nearestGridLocation rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC002"/>
+    <sif:nearestGridLocation rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC003"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-08d#edge_0003">
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-08d#GraphEdgeAssertion"/>
+    <edge08d:edgeWeight rdf:datatype="http://www.w3.org/2001/XMLSchema#double">0.3678794</edge08d:edgeWeight>
+    <edge08d:graphProtocol rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RETROSPECTIVE_FULL_TRAINING_08C</edge08d:graphProtocol>
+    <edge08d:hasSpatialProxy rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</edge08d:hasSpatialProxy>
+    <edge08d:relationType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">spatial</edge08d:relationType>
+    <edge08d:sourceLocation rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC002"/>
+    <edge08d:targetLocation rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC003"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-08d#sourceLocation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:range rdf:resource="https://example.org/indonesia-solar-forecast-ontology#Location"/>
+    <rdfs:domain rdf:resource="https://example.org/indonesia-solar-forecast-08d#GraphEdgeAssertion"/>
+    <rdfs:label xml:lang="en">sourceLocation</rdfs:label>
+    <fig:mappingStatus>domain/range inferred from observed 08d subject/object class types for visualization only</fig:mappingStatus>
+    <fig:sourceAssertionCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">440</fig:sourceAssertionCount>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#LOC024_MonthlyTraining_01">
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-ontology#MonthlyTrainingClimatology"/>
+    <sif:monthlyPrecipitationMeanMm rdf:datatype="http://www.w3.org/2001/XMLSchema#double">268.75</sif:monthlyPrecipitationMeanMm>
+    <sif:monthlySolarRadiationMean rdf:datatype="http://www.w3.org/2001/XMLSchema#double">18.30452</sif:monthlySolarRadiationMean>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#nearestGridLocation">
+    <rdfs:comment>Directed 3-nearest-neighbor relation; neither climate similarity nor topological adjacency.</rdfs:comment>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <fig:mappingStatus>domain/range inferred from observed 08d subject/object class types for visualization only</fig:mappingStatus>
+    <rdfs:domain rdf:resource="https://example.org/indonesia-solar-forecast-ontology#Location"/>
+    <fig:sourceAssertionCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">72</fig:sourceAssertionCount>
+    <rdfs:range rdf:resource="https://example.org/indonesia-solar-forecast-ontology#Location"/>
+    <rdfs:label xml:lang="en">nearestGridLocation</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-protege-figure#mappingStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-08d#edge_0121">
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-08d#GraphEdgeAssertion"/>
+    <edge08d:edgeWeight rdf:datatype="http://www.w3.org/2001/XMLSchema#double">1.0</edge08d:edgeWeight>
+    <edge08d:graphProtocol rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RETROSPECTIVE_FULL_TRAINING_08C</edge08d:graphProtocol>
+    <edge08d:hasSpatialProxy rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edge08d:hasSpatialProxy>
+    <edge08d:relationType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">koppen</edge08d:relationType>
+    <edge08d:sourceLocation rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC001"/>
+    <edge08d:targetLocation rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC002"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#Region_Sumatra">
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-ontology#GeographicRegion"/>
+    <rdfs:label>Sumatra</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#meanDailyTemperature">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <fig:sourceAssertionCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">24</fig:sourceAssertionCount>
+    <rdfs:label xml:lang="en">meanDailyTemperature</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-protege-example">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <rdfs:comment xml:lang="en">Small demonstrative assertion projection copied from 08d (not a new simulated dataset). Read class schema from Core OWL. Graph edges are selected from original 08d assertions.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#hasRainfallPattern">
+    <rdfs:domain rdf:resource="https://example.org/indonesia-solar-forecast-ontology#Location"/>
+    <rdfs:label xml:lang="en">hasRainfallPattern</rdfs:label>
+    <fig:mappingStatus>domain/range inferred from observed 08d subject/object class types for visualization only</fig:mappingStatus>
+    <rdfs:range rdf:resource="https://example.org/indonesia-solar-forecast-ontology#RainfallPattern"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <fig:sourceAssertionCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</fig:sourceAssertionCount>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-08d#targetLocation">
+    <fig:sourceAssertionCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">440</fig:sourceAssertionCount>
+    <rdfs:domain rdf:resource="https://example.org/indonesia-solar-forecast-08d#GraphEdgeAssertion"/>
+    <fig:mappingStatus>domain/range inferred from observed 08d subject/object class types for visualization only</fig:mappingStatus>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">targetLocation</rdfs:label>
+    <rdfs:range rdf:resource="https://example.org/indonesia-solar-forecast-ontology#Location"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-08d#edge_0120">
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-08d#GraphEdgeAssertion"/>
+    <edge08d:edgeWeight rdf:datatype="http://www.w3.org/2001/XMLSchema#double">0.1320805</edge08d:edgeWeight>
+    <edge08d:graphProtocol rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RETROSPECTIVE_FULL_TRAINING_08C</edge08d:graphProtocol>
+    <edge08d:hasSpatialProxy rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</edge08d:hasSpatialProxy>
+    <edge08d:relationType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">climatology</edge08d:relationType>
+    <edge08d:sourceLocation rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC021"/>
+    <edge08d:targetLocation rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC024"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#LOC002_MonthlyTraining_01">
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-ontology#MonthlyTrainingClimatology"/>
+    <sif:monthlyPrecipitationMeanMm rdf:datatype="http://www.w3.org/2001/XMLSchema#double">246.55</sif:monthlyPrecipitationMeanMm>
+    <sif:monthlySolarRadiationMean rdf:datatype="http://www.w3.org/2001/XMLSchema#double">16.75645</sif:monthlySolarRadiationMean>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#LOC001_TrainingRainfallSpectrum">
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-ontology#RainfallSeasonalityProfile"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#meanDailyPrecipitation">
+    <fig:sourceAssertionCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">24</fig:sourceAssertionCount>
+    <rdfs:label xml:lang="en">meanDailyPrecipitation</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#LOC021_ERA5Grid">
+    <rdf:type rdf:resource="http://www.w3.org/ns/sosa/FeatureOfInterest"/>
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-ontology#ERA5GridPoint"/>
+    <sif:latitudeGrid rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">-3.75</sif:latitudeGrid>
+    <sif:longitudeGrid rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">128.25</sif:longitudeGrid>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#LOC003_MonthlyTraining_01">
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-ontology#MonthlyTrainingClimatology"/>
+    <sif:monthlyPrecipitationMeanMm rdf:datatype="http://www.w3.org/2001/XMLSchema#double">298.0</sif:monthlyPrecipitationMeanMm>
+    <sif:monthlySolarRadiationMean rdf:datatype="http://www.w3.org/2001/XMLSchema#double">16.26355</sif:monthlySolarRadiationMean>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#mayInfluence">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">mayInfluence</rdfs:label>
+    <rdfs:range rdf:resource="https://example.org/indonesia-solar-forecast-ontology#MeteorologicalVariable"/>
+    <rdfs:domain rdf:resource="https://example.org/indonesia-solar-forecast-ontology#MeteorologicalVariable"/>
+    <rdfs:comment>Domain-level hypothesized influence; not proven causal relation.</rdfs:comment>
+    <rdfs:comment>Domain-level qualitative possible influence; not an asserted causal magnitude, fixed sign, or time invariant effect.</rdfs:comment>
+    <fig:sourceAssertionCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</fig:sourceAssertionCount>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#monthlyPrecipitationMeanMm">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <fig:sourceAssertionCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">288</fig:sourceAssertionCount>
+    <rdfs:label xml:lang="en">monthlyPrecipitationMeanMm</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-08d#edge_0292">
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-08d#GraphEdgeAssertion"/>
+    <edge08d:edgeWeight rdf:datatype="http://www.w3.org/2001/XMLSchema#double">0.1</edge08d:edgeWeight>
+    <edge08d:graphProtocol rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RETROSPECTIVE_FULL_TRAINING_08C</edge08d:graphProtocol>
+    <edge08d:hasSpatialProxy rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</edge08d:hasSpatialProxy>
+    <edge08d:relationType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">typed_hybrid_combined</edge08d:relationType>
+    <edge08d:sourceLocation rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC002"/>
+    <edge08d:targetLocation rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC021"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#hasClimateZone">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <fig:mappingStatus>schema declared but no property assertions in the 08d static graph</fig:mappingStatus>
+    <rdfs:domain rdf:resource="https://example.org/indonesia-solar-forecast-ontology#Location"/>
+    <fig:sourceAssertionCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</fig:sourceAssertionCount>
+    <rdfs:range rdf:resource="https://example.org/indonesia-solar-forecast-ontology#ClimateZone"/>
+    <rdfs:label xml:lang="en">hasClimateZone</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#SolarRadiationVariable">
+    <rdfs:subClassOf rdf:resource="https://example.org/indonesia-solar-forecast-ontology#MeteorologicalVariable"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/ObservableProperty"/>
+    <rdfs:comment>Solar radiation quantity used as target.</rdfs:comment>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">SolarRadiationVariable</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-08d#edge_0135">
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-08d#GraphEdgeAssertion"/>
+    <edge08d:edgeWeight rdf:datatype="http://www.w3.org/2001/XMLSchema#double">0.5</edge08d:edgeWeight>
+    <edge08d:graphProtocol rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RETROSPECTIVE_FULL_TRAINING_08C</edge08d:graphProtocol>
+    <edge08d:hasSpatialProxy rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</edge08d:hasSpatialProxy>
+    <edge08d:relationType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">koppen</edge08d:relationType>
+    <edge08d:sourceLocation rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC001"/>
+    <edge08d:targetLocation rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC021"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#longitudeRequested">
+    <rdfs:label xml:lang="en">longitudeRequested</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/indonesia-solar-forecast-ontology#Location"/>
+    <fig:sourceAssertionCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">24</fig:sourceAssertionCount>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#observationDate">
+    <fig:mappingStatus>schema-only/no assertion in 08d</fig:mappingStatus>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">observationDate</rdfs:label>
+    <fig:sourceAssertionCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</fig:sourceAssertionCount>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#RainfallPattern">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">RainfallPattern</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#Rainfall_Local">
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-ontology#RainfallPattern"/>
+    <rdfs:label>Local rainfall pattern</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#LOC024_TrainingClimatology_2022_2023">
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-ontology#TrainingPeriodClimatology"/>
+    <sif:hasMonthlyClimatology rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC024_MonthlyTraining_01"/>
+    <sif:hasMonthlyClimatology rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC024_MonthlyTraining_07"/>
+    <sif:meanDailyPrecipitation rdf:datatype="http://www.w3.org/2001/XMLSchema#double">5.225616</sif:meanDailyPrecipitation>
+    <sif:meanDailySolarRadiation rdf:datatype="http://www.w3.org/2001/XMLSchema#double">18.01423</sif:meanDailySolarRadiation>
+    <sif:meanDailyTemperature rdf:datatype="http://www.w3.org/2001/XMLSchema#double">27.0474</sif:meanDailyTemperature>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-external#koppenEvidenceStatus">
+    <rdfs:label xml:lang="en">koppenEvidenceStatus</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <fig:sourceAssertionCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">24</fig:sourceAssertionCount>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-08d#GraphEdgeAssertion">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">GraphEdgeAssertion</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#LOC003_TrainingClimatology_2022_2023">
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-ontology#TrainingPeriodClimatology"/>
+    <sif:hasMonthlyClimatology rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC003_MonthlyTraining_01"/>
+    <sif:hasMonthlyClimatology rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC003_MonthlyTraining_07"/>
+    <sif:meanDailyPrecipitation rdf:datatype="http://www.w3.org/2001/XMLSchema#double">9.073973</sif:meanDailyPrecipitation>
+    <sif:meanDailySolarRadiation rdf:datatype="http://www.w3.org/2001/XMLSchema#double">16.8376</sif:meanDailySolarRadiation>
+    <sif:meanDailyTemperature rdf:datatype="http://www.w3.org/2001/XMLSchema#double">26.8637</sif:meanDailyTemperature>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-external#koppenGeigerClass">
+    <rdfs:label xml:lang="en">koppenGeigerClass</rdfs:label>
+    <rdfs:comment xml:lang="en">Köppen classes Af, Am, Aw, Cfb stored on Location as literal observations. No hasClimateZone assertions in canonical 08d.</rdfs:comment>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <fig:sourceAssertionCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">24</fig:sourceAssertionCount>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#LOC003_MonthlyTraining_07">
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-ontology#MonthlyTrainingClimatology"/>
+    <sif:monthlyPrecipitationMeanMm rdf:datatype="http://www.w3.org/2001/XMLSchema#double">225.4</sif:monthlyPrecipitationMeanMm>
+    <sif:monthlySolarRadiationMean rdf:datatype="http://www.w3.org/2001/XMLSchema#double">16.57</sif:monthlySolarRadiationMean>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#TrainingPeriodClimatology">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">TrainingPeriodClimatology</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-08d#relationType">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:comment xml:lang="en">Original 08d edges carry spatial/climatology/koppen/typed_hybrid_combined values.</rdfs:comment>
+    <rdfs:label xml:lang="en">relationType</rdfs:label>
+    <fig:sourceAssertionCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">440</fig:sourceAssertionCount>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#Region_Papua">
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-ontology#GeographicRegion"/>
+    <rdfs:label>Papua</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#locationID">
+    <rdfs:domain rdf:resource="https://example.org/indonesia-solar-forecast-ontology#Location"/>
+    <rdfs:label xml:lang="en">locationID</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <fig:sourceAssertionCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">24</fig:sourceAssertionCount>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#meanDailySolarRadiation">
+    <fig:sourceAssertionCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">24</fig:sourceAssertionCount>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">meanDailySolarRadiation</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#LOC003_TrainingRainfallSpectrum">
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-ontology#RainfallSeasonalityProfile"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-08d#edge_0001">
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-08d#GraphEdgeAssertion"/>
+    <edge08d:edgeWeight rdf:datatype="http://www.w3.org/2001/XMLSchema#double">0.05047509</edge08d:edgeWeight>
+    <edge08d:graphProtocol rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RETROSPECTIVE_FULL_TRAINING_08C</edge08d:graphProtocol>
+    <edge08d:hasSpatialProxy rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</edge08d:hasSpatialProxy>
+    <edge08d:relationType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">spatial</edge08d:relationType>
+    <edge08d:sourceLocation rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC001"/>
+    <edge08d:targetLocation rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC003"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-08d#edgeWeight">
+    <fig:sourceAssertionCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">440</fig:sourceAssertionCount>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">edgeWeight</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-08d#hasSpatialProxy">
+    <rdfs:label xml:lang="en">hasSpatialProxy</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <fig:sourceAssertionCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">440</fig:sourceAssertionCount>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-08d#edge_0051">
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-08d#GraphEdgeAssertion"/>
+    <edge08d:edgeWeight rdf:datatype="http://www.w3.org/2001/XMLSchema#double">0.4088524</edge08d:edgeWeight>
+    <edge08d:graphProtocol rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RETROSPECTIVE_FULL_TRAINING_08C</edge08d:graphProtocol>
+    <edge08d:hasSpatialProxy rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</edge08d:hasSpatialProxy>
+    <edge08d:relationType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">climatology</edge08d:relationType>
+    <edge08d:sourceLocation rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC002"/>
+    <edge08d:targetLocation rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LOC003"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#LOC002_ERA5Grid">
+    <rdf:type rdf:resource="http://www.w3.org/ns/sosa/FeatureOfInterest"/>
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-ontology#ERA5GridPoint"/>
+    <sif:latitudeGrid rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.5</sif:latitudeGrid>
+    <sif:longitudeGrid rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">98.75</sif:longitudeGrid>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/ns/sosa/Observation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">http://www.w3.org/ns/sosa/Observation</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#LOC002_MonthlyTraining_07">
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-ontology#MonthlyTrainingClimatology"/>
+    <sif:monthlyPrecipitationMeanMm rdf:datatype="http://www.w3.org/2001/XMLSchema#double">210.45</sif:monthlyPrecipitationMeanMm>
+    <sif:monthlySolarRadiationMean rdf:datatype="http://www.w3.org/2001/XMLSchema#double">18.34258</sif:monthlySolarRadiationMean>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#LatitudeBand_EquatorialProximity">
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LatitudeBand"/>
+    <rdfs:label>Within five degrees of equator (geometric criterion)</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#LOC024_ERA5Grid">
+    <rdf:type rdf:resource="http://www.w3.org/ns/sosa/FeatureOfInterest"/>
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-ontology#ERA5GridPoint"/>
+    <sif:latitudeGrid rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">-8.5</sif:latitudeGrid>
+    <sif:longitudeGrid rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">140.5</sif:longitudeGrid>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#MonthlyTrainingClimatology">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">MonthlyTrainingClimatology</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#Source_BMKG_RainfallPattern">
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-ontology#EvidenceSource"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#monthlySolarRadiationMean">
+    <fig:sourceAssertionCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">288</fig:sourceAssertionCount>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">monthlySolarRadiationMean</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#DailyObservationRecord">
+    <rdfs:label xml:lang="en">DailyObservationRecord</rdfs:label>
+    <rdfs:comment>A dataset row grouping several daily measured or reanalysis-estimated properties; not equivalent to a single sosa:Observation.</rdfs:comment>
+    <rdfs:comment>Row-based daily multivariate weather observation.</rdfs:comment>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.opengis.net/ont/geosparql#Feature">
+    <rdfs:label xml:lang="en">Feature</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#LatitudeBand_Outside5Degrees">
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-ontology#LatitudeBand"/>
+    <rdfs:label>More than five degrees from equator (geometric criterion)</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#LatitudeBand">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">LatitudeBand</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#trainingStartDate">
+    <rdfs:label xml:lang="en">trainingStartDate</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <fig:sourceAssertionCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">24</fig:sourceAssertionCount>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#LOC021_TrainingRainfallSpectrum">
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-ontology#RainfallSeasonalityProfile"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#LOC021_MonthlyTraining_07">
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-ontology#MonthlyTrainingClimatology"/>
+    <sif:monthlyPrecipitationMeanMm rdf:datatype="http://www.w3.org/2001/XMLSchema#double">331.1</sif:monthlyPrecipitationMeanMm>
+    <sif:monthlySolarRadiationMean rdf:datatype="http://www.w3.org/2001/XMLSchema#double">14.55839</sif:monthlySolarRadiationMean>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#Region_Maluku">
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-ontology#GeographicRegion"/>
+    <rdfs:label>Maluku</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/indonesia-solar-forecast-ontology#LOC024_TrainingRainfallSpectrum">
+    <rdf:type rdf:resource="https://example.org/indonesia-solar-forecast-ontology#RainfallSeasonalityProfile"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/ns/sosa/FeatureOfInterest">
+    <rdfs:label xml:lang="en">http://www.w3.org/ns/sosa/FeatureOfInterest</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+</rdf:RDF>

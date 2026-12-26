@@ -1,0 +1,12 @@
+{
+  "24_site_csv": true,
+  "figshare_zip": true,
+  "official_raster": true,
+  "official_legend": true,
+  "koppen_csv": true,
+  "supplemental_rdf": true,
+  "koppen_verified_sites": 22,
+  "koppen_unresolved_sites": 2,
+  "bmkg_join_available": false,
+  "source": "Beck et al. (2018); Figshare 6396959; raster present 0p083"
+}

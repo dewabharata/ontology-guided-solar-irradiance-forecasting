@@ -1,0 +1,87 @@
+{
+  "status": "COMPLETED",
+  "settings": {
+    "notebook": "13",
+    "arm": "LSTM_B0",
+    "seed": 2024,
+    "backbone": "LSTM",
+    "variant": "B0",
+    "model_impl": "13_cross_backbone_pytorch_inverted_tokens_v1",
+    "model_version": "13_cross_backbone_pytorch_inverted_tokens_v1",
+    "config": {
+      "seq_len": 30,
+      "pred_len": 1,
+      "batch_days": 8,
+      "max_epochs": 25,
+      "patience": 5,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "dropout": 0.1,
+      "recurrent_hidden": 64,
+      "recurrent_layers": 2,
+      "itrans_d_model": 64,
+      "itrans_heads": 4,
+      "itrans_layers": 2,
+      "itrans_ff": 128,
+      "graph_hidden": 32,
+      "residual_weight": 0.1
+    },
+    "raw_csv_sha256": "53227cef9325d1ae8535d89c067e40b3b6e68e70d3ad48ee3ed6c1a6ef70715f",
+    "graph_npz_sha256": "ec1f49b3f8c062b45462683a521c68dfffa989dae802b763ceb24780d32467af",
+    "node_order": [
+      "LOC001",
+      "LOC002",
+      "LOC003",
+      "LOC004",
+      "LOC005",
+      "LOC006",
+      "LOC007",
+      "LOC008",
+      "LOC009",
+      "LOC010",
+      "LOC011",
+      "LOC012",
+      "LOC013",
+      "LOC014",
+      "LOC015",
+      "LOC016",
+      "LOC017",
+      "LOC018",
+      "LOC019",
+      "LOC020",
+      "LOC021",
+      "LOC022",
+      "LOC023",
+      "LOC024"
+    ],
+    "relation_order": [
+      "spatial",
+      "climatology",
+      "koppen"
+    ],
+    "graph_intervention": {
+      "enabled_edges": [],
+      "climatology_edges_enabled": false,
+      "self_loop_only_koppen_branch": false,
+      "graph_layer": "none"
+    },
+    "splits": {
+      "train": "2022-01-01/2023-12-31",
+      "validation": "2024-01-01/2024-06-30"
+    },
+    "test_previously_exposed": true
+  },
+  "fingerprint": "a06acf57bcb503e532be2632ca6aa6c29fb4edb4798e4c5cb466de34af883245",
+  "validation": {
+    "MAE": 2.362873076955914,
+    "RMSE": 3.1009453684857515,
+    "val_mse_scaled": 0.487864226102829,
+    "n": 4368
+  },
+  "checkpoint_sha256": "4cd159daa032ad7daef4613a0514d2a285f19d2a55542732412b768938a69f54",
+  "prediction_sha256": "2fa72197beba8eed65ac301b761d0cd7ba72e025d9afc4c0cbad0b1044704839",
+  "best_epoch": 22,
+  "parameters": 51777,
+  "evaluation_regime": "post_test_motivated_validation",
+  "completed_utc": "2026-10-14T09:33:28.459921+00:00"
+}

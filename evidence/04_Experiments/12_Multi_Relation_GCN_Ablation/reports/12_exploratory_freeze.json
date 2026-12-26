@@ -1,0 +1,70 @@
+{
+  "protocol_version": "12_posthoc_2024_v1",
+  "exploratory": true,
+  "already_exposed_test": "2024-07-01/2024-12-31",
+  "independent_confirmation": false,
+  "test_used_to_motivate_model_addition": true,
+  "train_dates": "2022-01-01/2023-12-31",
+  "val_dates": "2024-01-01/2024-06-30",
+  "graph_policy": "snapshot_24_frozen_at_2023-12-31_for_val_and_test",
+  "arms": [
+    "G10_spatial_koppen_gcn",
+    "G11_spatial_only_gcn"
+  ],
+  "seeds": [
+    42,
+    7,
+    123,
+    2024,
+    99
+  ],
+  "config": {
+    "seq_len": 30,
+    "pred_len": 1,
+    "patch_len": 5,
+    "d_model": 64,
+    "n_heads": 4,
+    "e_layers": 2,
+    "d_ff": 128,
+    "dropout": 0.1,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "batch_days": 8,
+    "max_epochs": 25,
+    "patience": 5,
+    "fusion_hidden": 32,
+    "graph_hidden": 32,
+    "graph_heads": 2,
+    "residual_weight": 0.1,
+    "use_norm": 0
+  },
+  "data_sha256": "53227cef9325d1ae8535d89c067e40b3b6e68e70d3ad48ee3ed6c1a6ef70715f",
+  "graph_sha256": "ec1f49b3f8c062b45462683a521c68dfffa989dae802b763ceb24780d32467af",
+  "timexer_sha": "76011909357972bd55a27adba2e1be994d81b327",
+  "checkpoints": {
+    "G10_spatial_koppen_gcn_seed42": "8b788f5b66b0aea9ae138fe4af36092b70b294adde2c7d4d398a050c5d4c9f6a",
+    "G10_spatial_koppen_gcn_seed7": "cd8af97a617de55ef434e13e426a6a2a6d7bf4362da6ec5cf03ecbd3b0944f52",
+    "G10_spatial_koppen_gcn_seed123": "fcd7de7a928da58dfe3bbd47cc93bff3ef2d5facc70208b0dbbf7a547c36d629",
+    "G10_spatial_koppen_gcn_seed2024": "babc94423ce2aef35bb00d3150df5d3c82da96f0b31ab959848fa5d7198a2496",
+    "G10_spatial_koppen_gcn_seed99": "1d6e1a37023d0d186bc7c6503d51a411fcfaaa97f2e4438d2acd18955aa771a1",
+    "G11_spatial_only_gcn_seed42": "f5a481ae42e3d7c85424e51fdade05e8ffaa4246d8a9dbffbac083029f4a5a24",
+    "G11_spatial_only_gcn_seed7": "ebbaf459792eb16634fff5015292ee473d4270a390defb45cf070767521e6f1d",
+    "G11_spatial_only_gcn_seed123": "a7971b5e57e1f614a91a9ebf02560d15abc5a5a5a2339b778b3afc73c6e8ee2d",
+    "G11_spatial_only_gcn_seed2024": "d42271bf9459ec39e9dad4568cbb59ae38c2d6ff85d501da49f6fbc8dffd1951",
+    "G11_spatial_only_gcn_seed99": "cca06baddcdb4ecb91a8435a73861b1863cf6f76cfd437adcdaeb634f08fe8dd"
+  },
+  "manifests": {
+    "G10_spatial_koppen_gcn_seed42": "5c75b3b3665fc2dfc0a316dde2cdadd26d451a794f42fcfb8f7c1ecdad0c5caa",
+    "G10_spatial_koppen_gcn_seed7": "06dafb58e49ca242e15821c9ed49d5c5e3fd20ee4e92609fb662ce69162b2837",
+    "G10_spatial_koppen_gcn_seed123": "ae4530af084fb321f6607d336bb731851a98038125bbb1d4d681a60f02c1abf8",
+    "G10_spatial_koppen_gcn_seed2024": "b8c180a1f108098cf7b7aad5df6d991a4a10a1ed72d2b9d92ef03078c72dc3af",
+    "G10_spatial_koppen_gcn_seed99": "4054da2fe1545d5040dbe441a9611005f12dc4976a78bc96aa046cad6c5f5c8d",
+    "G11_spatial_only_gcn_seed42": "321da49bc1366d5412ea2d20fba7739a8d58008f9f44f2b73f57bcc59344c62a",
+    "G11_spatial_only_gcn_seed7": "1a40abc4eb0e57be80c8611f54759057c7f25613606a3740912075dddd2ed51c",
+    "G11_spatial_only_gcn_seed123": "b1b5233bd6b24132e9e8dc351532d1bd318e3cd04f21cb26a97c09a8385d3adf",
+    "G11_spatial_only_gcn_seed2024": "72a4ce161faac3f8c67defdf5397a880e477b2da7925221a32a8f87255993bcc",
+    "G11_spatial_only_gcn_seed99": "b51495beefb4973dad795c16b39cfeaeaa529d90ff082fd99a1772b1d4162554"
+  },
+  "model_impl": "12_two_relation_weightedgcn_v1",
+  "freeze_sha256": "98f5f164085dd0b40ae00dac720c4e020eaa8dd50f2651858b93d86fe3f26821"
+}

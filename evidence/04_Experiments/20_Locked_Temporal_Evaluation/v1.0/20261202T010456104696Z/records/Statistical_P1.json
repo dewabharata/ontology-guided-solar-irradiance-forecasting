@@ -1,0 +1,18 @@
+{
+  "MAE": 2.6800002451045675,
+  "RMSE": 3.458843000221444,
+  "backbone": "Statistical",
+  "checkpoint_sha256": "835619e874a48e810c0f37bcef598ee6025833ac8cb7bf77a063966e4e3d9b56",
+  "evaluation": "LOCKED_INDEPENDENT_TEMPORAL_HOLDOUT",
+  "inference_device": "CPU",
+  "lock_sha256": "8557f13ed723f8f8775a7b304fa827278232455a9a9601dc5531a0e305ebde35",
+  "n": 8760,
+  "parameters": 181,
+  "pred_sha256": "4567e17416e2fd6be4733f0d5d99231000e3212090ca7b45adb819c6324d319d",
+  "seed": -1,
+  "session": "20261202T010456134712Z",
+  "source_notebook": null,
+  "status": "COMPLETE",
+  "tag": "Statistical_P1",
+  "variant": "P1"
+}

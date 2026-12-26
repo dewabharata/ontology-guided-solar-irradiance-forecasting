@@ -1,0 +1,11 @@
+{
+  "acquisition_protocol_sha256": "8935bd7b5cb994098c786bceb8ecad02297cfa0f58ecf654facedf1a58fce1c5",
+  "context_rows": 720,
+  "evaluation_performed": false,
+  "manifest_sha256": "86b361f6f7be87442626b76b2de0a680c1f94a951632031d0d697de08916040c",
+  "previous_exposure": "NOT_VERIFIED",
+  "run_id": "20261201T112616795625Z",
+  "status": "COMPLETE",
+  "target_rows": 8760,
+  "version": "v1.0"
+}

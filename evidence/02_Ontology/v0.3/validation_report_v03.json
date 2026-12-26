@@ -1,0 +1,13 @@
+{
+  "version": "0.3.0",
+  "source_triples_v02": 716,
+  "v03_triples": 940,
+  "location_count": 24,
+  "geometry_count": 48,
+  "location_with_requested_geometry": 24,
+  "era5_grids_with_geometry": 24,
+  "directed_nearest_relations": 72,
+  "ontology_header_count": 1,
+  "note": "RDF syntax and structural counts validated; full OWL DL reasoning and SHACL not performed.",
+  "sparql_geometries_query_count": 24
+}

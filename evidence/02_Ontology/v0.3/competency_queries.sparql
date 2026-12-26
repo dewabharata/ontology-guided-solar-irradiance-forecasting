@@ -1,0 +1,12 @@
+# Q1: All location geometries
+PREFIX sf: <https://example.org/indonesia-solar-forecast-ontology#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+SELECT ?location ?wkt WHERE { ?location a sf:Location ; geo:hasGeometry/geo:asWKT ?wkt . }
+
+# Q2: Source-backed rainfall pattern assignments
+PREFIX sf: <https://example.org/indonesia-solar-forecast-ontology#>
+SELECT ?loc ?pattern ?evidence WHERE { ?loc a sf:Location ; sf:hasRainfallPattern ?pattern ; sf:hasClimateEvidence ?evidence . }
+
+# Q3: Nearest neighbors (spatial only)
+PREFIX sf: <https://example.org/indonesia-solar-forecast-ontology#>
+SELECT ?loc ?neighbor WHERE { ?loc a sf:Location ; sf:nearestGridLocation ?neighbor . }

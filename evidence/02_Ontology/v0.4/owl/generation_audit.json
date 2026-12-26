@@ -1,0 +1,34 @@
+{
+  "source_file": "08d_Ontology_Semantic_Temporal_Validation/ontology_refined_graph_08d.ttl",
+  "source_sha256": "deb8c752c39b1da07ea303caf261ee5cb22df5b5113b2ad3521f752d999dd19d",
+  "source_triples": 7172,
+  "schema_view_triples": 238,
+  "sample_view_triples": 540,
+  "source_core_class_count": 15,
+  "source_core_object_property_count": 16,
+  "source_core_datatype_property_count": 21,
+  "diagram_only_derived_domain_range_count": 9,
+  "source_graph_edge_assertion_count": 440,
+  "source_edge_relation_type_counts": {
+    "spatial": 47,
+    "climatology": 74,
+    "koppen": 142,
+    "typed_hybrid_combined": 177
+  },
+  "hasClimateZone_08d_assertion_count": 0,
+  "koppenGeigerClass_08d_assertion_count": 24,
+  "selected_sample_locations": [
+    "LOC001",
+    "LOC002",
+    "LOC003",
+    "LOC021",
+    "LOC024"
+  ],
+  "selected_sample_individuals": 56,
+  "notes": [
+    "No fabricated source triples; diagram-only added domain/range are explicitly flagged",
+    "Source TTL canonical is not guaranteed OWL 2 DL clean; 08e found original profile violations, separate normalized view was reasoner-consistent",
+    "This visualization projection is distinct from the full ontology and does not replace OWL2 DL validation or SHACL of 08e",
+    "Koppen climate class was a literal not hasClimateZone object assertions in canonical source; temporal snapshots not included"
+  ]
+}

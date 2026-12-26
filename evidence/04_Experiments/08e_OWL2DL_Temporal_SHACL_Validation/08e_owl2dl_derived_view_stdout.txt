@@ -1,0 +1,13 @@
+[0.001s][warning][os,container] Cgroup memory controller path at '/sys/fs/cgroup' seems to have moved to '/../../jupyter-children', detected limits won't be accurate
+[0.001s][warning][os,container] Cgroup cpu controller path at '/sys/fs/cgroup' seems to have moved to '/../../jupyter-children', detected limits won't be accurate
+OWL08E	ontology_loaded	true
+OWL08E	axioms	7180
+OWL08E	named_classes	34
+OWL08E	imports_declarations	0
+OWL08E	profile_in_owl2dl	true
+OWL08E	profile_violation_count	0
+OWL08E	reasoner_name	HermiT
+OWL08E	reasoner_version	1.4.1.513
+OWL08E	consistent	true
+OWL08E	unsatisfiable_named_class_count	0
+OWL08E	reasoner_status	COMPLETED

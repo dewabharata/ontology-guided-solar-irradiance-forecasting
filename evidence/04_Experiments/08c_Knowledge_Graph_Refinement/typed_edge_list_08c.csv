@@ -1,0 +1,441 @@
+source,target,relation_type,weight,distance_km,class_source,class_target,has_spatial_proxy,provenance
+LOC001,LOC002,spatial,0.4872953278840375,447.1827144141367,Af,Af,False,ERA5 coordinates
+LOC001,LOC003,spatial,0.05047509459756872,911.4235347284657,Af,Af,True,ERA5 coordinates
+LOC001,LOC004,spatial,0.0007364613299409593,1416.5534647080938,Af,Af,False,ERA5 coordinates
+LOC002,LOC003,spatial,0.36787944117144233,527.418454700304,Af,Af,True,ERA5 coordinates
+LOC002,LOC004,spatial,0.03091929467160283,983.3737761594169,Af,Af,False,ERA5 coordinates
+LOC003,LOC004,spatial,0.3407193825701264,547.2703063933161,Af,Af,True,ERA5 coordinates
+LOC003,LOC005,spatial,0.13436954115775976,747.2165483626625,Af,Af,True,ERA5 coordinates
+LOC004,LOC005,spatial,0.7491210488932681,283.46212402626503,Af,Af,False,ERA5 coordinates
+LOC004,LOC006,spatial,0.5240952002563188,423.93485003181127,Af,Af,False,ERA5 coordinates
+LOC004,LOC007,spatial,0.35182075201108826,539.0602249474168,Af,Af,False,ERA5 coordinates
+LOC004,LOC013,spatial,0.2727210662556331,601.1889654746777,Af,Af,False,ERA5 coordinates
+LOC005,LOC006,spatial,0.8834124954551341,185.695518412825,Af,Af,False,ERA5 coordinates
+LOC005,LOC007,spatial,0.7244433333882775,299.4472492946994,Af,Af,False,ERA5 coordinates
+LOC006,LOC007,spatial,0.9515416791424298,117.54664160728984,Af,Af,False,ERA5 coordinates
+LOC006,LOC008,spatial,0.5263796869738265,422.5054692303089,Af,Am,False,ERA5 coordinates
+LOC007,LOC008,spatial,0.6742887527022468,331.09818501396006,Af,Am,False,ERA5 coordinates
+LOC008,LOC009,spatial,0.7990452752859633,249.80804713215397,Am,Aw,False,ERA5 coordinates
+LOC008,LOC010,spatial,0.3380436355211502,549.2703756004278,Am,Af,False,ERA5 coordinates
+LOC009,LOC010,spatial,0.7103273874383821,308.4515675350812,Aw,Af,False,ERA5 coordinates
+LOC009,LOC011,spatial,0.5467833414215877,409.79519283503384,Aw,Am,False,ERA5 coordinates
+LOC009,LOC014,spatial,0.3072321723509805,572.9598810799499,Aw,Af,False,ERA5 coordinates
+LOC009,LOC015,spatial,0.4290807576498196,485.141883167809,Aw,Af,False,ERA5 coordinates
+LOC010,LOC011,spatial,0.9574538845782268,109.9736677823059,Af,Am,False,ERA5 coordinates
+LOC011,LOC012,spatial,0.0897972933158404,818.8076718374333,Am,Aw,False,ERA5 coordinates
+LOC011,LOC017,spatial,0.3937168465882977,509.20422916385274,Am,Am,False,ERA5 coordinates
+LOC012,LOC017,spatial,0.1638183577988954,709.3723394120836,Aw,Am,False,ERA5 coordinates
+LOC012,LOC020,spatial,0.1686376997638144,703.6645088978275,Aw,Af,False,ERA5 coordinates
+LOC012,LOC021,spatial,0.0569928380028122,892.6983349699541,Aw,Af,True,ERA5 coordinates
+LOC013,LOC014,spatial,0.2930583356875411,584.3129055393979,Af,Af,False,ERA5 coordinates
+LOC013,LOC015,spatial,0.183912104588362,686.3125388702664,Af,Af,False,ERA5 coordinates
+LOC014,LOC015,spatial,0.9459787282636082,124.29094129235938,Af,Af,False,ERA5 coordinates
+LOC014,LOC016,spatial,0.6836760014664627,325.2385485216363,Af,Af,False,ERA5 coordinates
+LOC015,LOC016,spatial,0.6686811908558181,334.58783209881716,Af,Af,False,ERA5 coordinates
+LOC016,LOC018,spatial,0.6685374930440389,334.67716064194303,Af,Af,False,ERA5 coordinates
+LOC017,LOC018,spatial,0.44680821891588735,473.3931937030117,Am,Af,False,ERA5 coordinates
+LOC017,LOC020,spatial,0.6269595219666808,360.37515338895327,Am,Af,False,ERA5 coordinates
+LOC018,LOC019,spatial,0.2225265428901606,646.536056418931,Af,Af,False,ERA5 coordinates
+LOC018,LOC020,spatial,0.4792814637422744,452.31083407726754,Af,Af,False,ERA5 coordinates
+LOC019,LOC020,spatial,0.1974959644209122,671.7160375504832,Af,Af,False,ERA5 coordinates
+LOC019,LOC021,spatial,0.18376409007591166,686.4756846728963,Af,Af,True,ERA5 coordinates
+LOC020,LOC021,spatial,0.23092820858846752,638.5137021026204,Af,Af,True,ERA5 coordinates
+LOC021,LOC022,spatial,0.0009424828804787526,1392.1242634837572,Af,Af,True,ERA5 coordinates
+LOC021,LOC023,spatial,0.006000804294525069,1192.9293468107035,Af,Cfb,True,ERA5 coordinates
+LOC021,LOC024,spatial,0.0005040431929117456,1453.308092565296,Af,Aw,True,ERA5 coordinates
+LOC022,LOC023,spatial,0.8145669408151077,238.8563226773778,Af,Cfb,False,ERA5 coordinates
+LOC022,LOC024,spatial,0.22938831916920763,639.969430062405,Af,Aw,False,ERA5 coordinates
+LOC023,LOC024,spatial,0.36829867916825154,527.1180153501443,Cfb,Aw,False,ERA5 coordinates
+LOC001,LOC004,climatology,0.26965584890113886,1416.5534647080938,Af,Af,False,training ERA5 weather covariates
+LOC001,LOC005,climatology,0.15849253798780288,1651.8832870116746,Af,Af,False,training ERA5 weather covariates
+LOC001,LOC006,climatology,0.15414960010384984,1826.5891139794298,Af,Af,False,training ERA5 weather covariates
+LOC001,LOC013,climatology,0.43435976860789366,1670.3159218944734,Af,Af,False,training ERA5 weather covariates
+LOC002,LOC003,climatology,0.40885239797858597,527.418454700304,Af,Af,True,training ERA5 weather covariates
+LOC002,LOC007,climatology,0.1839639354723604,1518.6418177447924,Af,Af,False,training ERA5 weather covariates
+LOC002,LOC013,climatology,0.48855411615152416,1230.0132345262612,Af,Af,False,training ERA5 weather covariates
+LOC002,LOC018,climatology,0.2565763351399875,2386.968380942111,Af,Af,False,training ERA5 weather covariates
+LOC003,LOC013,climatology,0.3683842830955329,1006.8636942465074,Af,Af,True,training ERA5 weather covariates
+LOC003,LOC018,climatology,0.14358715338257177,2167.970597037083,Af,Af,True,training ERA5 weather covariates
+LOC003,LOC022,climatology,0.14539755994710707,4504.9116551944735,Af,Af,True,training ERA5 weather covariates
+LOC004,LOC005,climatology,0.6349881975205023,283.46212402626503,Af,Af,False,training ERA5 weather covariates
+LOC004,LOC006,climatology,0.2967222956436679,423.93485003181127,Af,Af,False,training ERA5 weather covariates
+LOC004,LOC013,climatology,0.4890576470401431,601.1889654746777,Af,Af,False,training ERA5 weather covariates
+LOC004,LOC015,climatology,0.5184508753827275,1082.8919835782403,Af,Af,False,training ERA5 weather covariates
+LOC004,LOC016,climatology,0.700951842543589,1347.4923981033348,Af,Af,False,training ERA5 weather covariates
+LOC004,LOC022,climatology,0.5756736696155799,3997.905635745611,Af,Af,False,training ERA5 weather covariates
+LOC005,LOC010,climatology,0.4638653309396869,1152.8282165957091,Af,Af,False,training ERA5 weather covariates
+LOC005,LOC013,climatology,0.45618269377273135,755.806046896395,Af,Af,False,training ERA5 weather covariates
+LOC005,LOC014,climatology,0.521397094981307,1035.690888567409,Af,Af,False,training ERA5 weather covariates
+LOC005,LOC015,climatology,0.5501473711075567,1055.5622166713551,Af,Af,False,training ERA5 weather covariates
+LOC005,LOC016,climatology,0.7877320943473367,1360.9092497644374,Af,Af,False,training ERA5 weather covariates
+LOC005,LOC017,climatology,0.28335854465220034,1577.7703370493534,Af,Am,False,training ERA5 weather covariates
+LOC005,LOC019,climatology,0.30951831080248215,2327.393517858392,Af,Af,False,training ERA5 weather covariates
+LOC005,LOC020,climatology,0.376068230218755,1918.6850548468115,Af,Af,False,training ERA5 weather covariates
+LOC005,LOC021,climatology,0.09154177110437065,2556.3616668311947,Af,Af,True,training ERA5 weather covariates
+LOC005,LOC022,climatology,0.7383838033484749,3948.333197731241,Af,Af,False,training ERA5 weather covariates
+LOC005,LOC023,climatology,0.030900655204509,3743.1690915183503,Af,Cfb,False,training ERA5 weather covariates
+LOC006,LOC009,climatology,0.5916152357261915,671.799325695162,Af,Aw,False,training ERA5 weather covariates
+LOC006,LOC012,climatology,0.10160409120006063,1895.6273083774133,Af,Aw,False,training ERA5 weather covariates
+LOC006,LOC015,climatology,0.26105820806396574,921.216842708575,Af,Af,False,training ERA5 weather covariates
+LOC006,LOC021,climatology,0.11673809553951965,2397.4664641910367,Af,Af,True,training ERA5 weather covariates
+LOC006,LOC024,climatology,0.2943147736938094,3729.019424403451,Af,Aw,False,training ERA5 weather covariates
+LOC007,LOC014,climatology,0.46424815198327535,893.1186046099525,Af,Af,False,training ERA5 weather covariates
+LOC007,LOC015,climatology,0.19982104130354642,880.1512895498709,Af,Af,False,training ERA5 weather covariates
+LOC007,LOC016,climatology,0.23374154781600767,1208.4440390994316,Af,Af,False,training ERA5 weather covariates
+LOC007,LOC019,climatology,0.22418364326726506,2159.6596819967567,Af,Af,False,training ERA5 weather covariates
+LOC007,LOC023,climatology,0.18220622623716207,3501.6179909191387,Af,Cfb,False,training ERA5 weather covariates
+LOC008,LOC009,climatology,0.49871770869099047,249.80804713215397,Am,Aw,False,training ERA5 weather covariates
+LOC008,LOC010,climatology,0.4272842841484073,549.2703756004278,Am,Af,False,training ERA5 weather covariates
+LOC008,LOC011,climatology,0.5583449131282446,655.0967585741663,Am,Am,False,training ERA5 weather covariates
+LOC008,LOC012,climatology,0.04902174267861839,1473.9043831892582,Am,Aw,False,training ERA5 weather covariates
+LOC008,LOC015,climatology,0.5450648212301695,608.3191119646415,Am,Af,False,training ERA5 weather covariates
+LOC008,LOC017,climatology,0.2854379214712205,1013.8408472560847,Am,Am,False,training ERA5 weather covariates
+LOC009,LOC011,climatology,0.5236343525283813,409.79519283503384,Aw,Am,False,training ERA5 weather covariates
+LOC009,LOC012,climatology,0.17376020607701143,1227.449014194976,Aw,Aw,False,training ERA5 weather covariates
+LOC009,LOC015,climatology,0.36763270068619214,485.141883167809,Aw,Af,False,training ERA5 weather covariates
+LOC009,LOC024,climatology,0.3603437926007093,3059.084570063429,Aw,Aw,False,training ERA5 weather covariates
+LOC010,LOC011,climatology,0.6972326338136133,109.9736677823059,Af,Am,False,training ERA5 weather covariates
+LOC010,LOC015,climatology,0.5786068634858524,589.6349623337398,Af,Af,False,training ERA5 weather covariates
+LOC010,LOC016,climatology,0.5526542083015659,823.0930176987994,Af,Af,False,training ERA5 weather covariates
+LOC010,LOC024,climatology,0.29074888697261386,2776.3354700852415,Af,Aw,False,training ERA5 weather covariates
+LOC011,LOC015,climatology,0.5398511995448505,615.007543256897,Am,Af,False,training ERA5 weather covariates
+LOC012,LOC024,climatology,0.08200535445079839,1874.9316307945335,Aw,Aw,False,training ERA5 weather covariates
+LOC013,LOC018,climatology,0.22585801531697342,1172.7722494668276,Af,Af,False,training ERA5 weather covariates
+LOC014,LOC015,climatology,0.6018112874576613,124.29094129235938,Af,Af,False,training ERA5 weather covariates
+LOC014,LOC016,climatology,0.7187968778488855,325.2385485216363,Af,Af,False,training ERA5 weather covariates
+LOC014,LOC019,climatology,0.40418237774071464,1292.037423688698,Af,Af,False,training ERA5 weather covariates
+LOC014,LOC022,climatology,0.5039133280439407,2972.0954138343213,Af,Af,False,training ERA5 weather covariates
+LOC014,LOC023,climatology,0.04444102895658174,2782.3802600440654,Af,Cfb,False,training ERA5 weather covariates
+LOC015,LOC016,climatology,0.7577159368376226,334.58783209881716,Af,Af,False,training ERA5 weather covariates
+LOC015,LOC017,climatology,0.3297826612854526,597.3571594057958,Af,Am,False,training ERA5 weather covariates
+LOC015,LOC022,climatology,0.5381264051908017,2915.3201601402175,Af,Af,False,training ERA5 weather covariates
+LOC015,LOC024,climatology,0.3747307171319187,2933.2587397027532,Af,Aw,False,training ERA5 weather covariates
+LOC016,LOC017,climatology,0.33526043140614564,539.4405271574108,Af,Am,False,training ERA5 weather covariates
+LOC016,LOC019,climatology,0.309629970580831,966.896078289206,Af,Af,False,training ERA5 weather covariates
+LOC016,LOC020,climatology,0.36812626443012897,708.0710020233862,Af,Af,False,training ERA5 weather covariates
+LOC016,LOC022,climatology,0.6668196163153332,2672.1659452540844,Af,Af,False,training ERA5 weather covariates
+LOC018,LOC022,climatology,0.12456550444343156,2341.8396833465786,Af,Af,False,training ERA5 weather covariates
+LOC019,LOC020,climatology,0.4793311113192783,671.7160375504832,Af,Af,False,training ERA5 weather covariates
+LOC019,LOC023,climatology,0.05786120341834288,1671.6486995619161,Af,Cfb,False,training ERA5 weather covariates
+LOC020,LOC021,climatology,0.09786587465442276,638.5137021026204,Af,Af,True,training ERA5 weather covariates
+LOC020,LOC022,climatology,0.33037274359919955,2030.4828508433097,Af,Af,False,training ERA5 weather covariates
+LOC021,LOC024,climatology,0.13208049085103585,1453.308092565296,Af,Aw,True,training ERA5 weather covariates
+LOC001,LOC002,koppen,1.0,447.1827144141367,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC001,LOC003,koppen,0.5,911.4235347284657,Af,Af,True,Beck 2018 Köppen grid extraction
+LOC001,LOC004,koppen,1.0,1416.5534647080938,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC001,LOC005,koppen,1.0,1651.8832870116746,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC001,LOC006,koppen,1.0,1826.5891139794298,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC001,LOC007,koppen,1.0,1944.1350980861637,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC001,LOC010,koppen,1.0,2709.4299211320395,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC001,LOC013,koppen,1.0,1670.3159218944734,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC001,LOC014,koppen,1.0,2253.7290524600803,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC001,LOC015,koppen,1.0,2348.9770591146207,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC001,LOC016,koppen,1.0,2502.832781937488,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC001,LOC018,koppen,1.0,2815.0426074361894,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC001,LOC019,koppen,1.0,3330.8898079859077,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC001,LOC020,koppen,1.0,3205.377919315381,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC001,LOC021,koppen,0.5,3806.5775196417408,Af,Af,True,Beck 2018 Köppen grid extraction
+LOC001,LOC022,koppen,1.0,5136.000794310568,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC002,LOC003,koppen,0.5,527.418454700304,Af,Af,True,Beck 2018 Köppen grid extraction
+LOC002,LOC004,koppen,1.0,983.3737761594169,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC002,LOC005,koppen,1.0,1233.9655123297835,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC002,LOC006,koppen,1.0,1401.5470249617838,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC002,LOC007,koppen,1.0,1518.6418177447924,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC002,LOC010,koppen,1.0,2264.471589868799,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC002,LOC013,koppen,1.0,1230.0132345262612,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC002,LOC014,koppen,1.0,1811.496069407141,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC002,LOC015,koppen,1.0,1904.4457491079006,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC002,LOC016,koppen,1.0,2069.096727007441,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC002,LOC018,koppen,1.0,2386.968380942111,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC002,LOC019,koppen,1.0,2924.362099490549,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC002,LOC020,koppen,1.0,2767.6042402334433,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC002,LOC021,koppen,0.5,3375.721516115524,Af,Af,True,Beck 2018 Köppen grid extraction
+LOC002,LOC022,koppen,1.0,4719.203346151214,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC003,LOC004,koppen,0.5,547.2703063933161,Af,Af,True,Beck 2018 Köppen grid extraction
+LOC003,LOC005,koppen,0.5,747.2165483626625,Af,Af,True,Beck 2018 Köppen grid extraction
+LOC003,LOC006,koppen,0.5,927.7536426417024,Af,Af,True,Beck 2018 Köppen grid extraction
+LOC003,LOC007,koppen,0.5,1044.6295064544015,Af,Af,True,Beck 2018 Köppen grid extraction
+LOC003,LOC010,koppen,0.5,1858.5623124987528,Af,Af,True,Beck 2018 Köppen grid extraction
+LOC003,LOC013,koppen,0.5,1006.8636942465074,Af,Af,True,Beck 2018 Köppen grid extraction
+LOC003,LOC014,koppen,0.5,1534.5916598581416,Af,Af,True,Beck 2018 Köppen grid extraction
+LOC003,LOC015,koppen,0.5,1602.977132482485,Af,Af,True,Beck 2018 Köppen grid extraction
+LOC003,LOC016,koppen,0.5,1834.5718673132496,Af,Af,True,Beck 2018 Köppen grid extraction
+LOC003,LOC018,koppen,0.5,2167.970597037083,Af,Af,True,Beck 2018 Köppen grid extraction
+LOC003,LOC019,koppen,0.5,2765.8379954099755,Af,Af,True,Beck 2018 Köppen grid extraction
+LOC003,LOC020,koppen,0.5,2493.832591515516,Af,Af,True,Beck 2018 Köppen grid extraction
+LOC003,LOC021,koppen,0.5,3125.4267542053944,Af,Af,True,Beck 2018 Köppen grid extraction
+LOC003,LOC022,koppen,0.5,4504.9116551944735,Af,Af,True,Beck 2018 Köppen grid extraction
+LOC004,LOC005,koppen,1.0,283.46212402626503,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC004,LOC006,koppen,1.0,423.93485003181127,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC004,LOC007,koppen,1.0,539.0602249474168,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC004,LOC010,koppen,1.0,1312.402740793199,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC004,LOC013,koppen,1.0,601.1889654746777,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC004,LOC014,koppen,1.0,1030.8444378309202,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC004,LOC015,koppen,1.0,1082.8919835782403,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC004,LOC016,koppen,1.0,1347.4923981033348,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC004,LOC018,koppen,1.0,1681.5896830700572,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC004,LOC019,koppen,1.0,2305.871166521853,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC004,LOC020,koppen,1.0,1973.11203208343,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC004,LOC021,koppen,0.5,2609.8017628484968,Af,Af,True,Beck 2018 Köppen grid extraction
+LOC004,LOC022,koppen,1.0,3997.905635745611,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC005,LOC006,koppen,1.0,185.695518412825,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC005,LOC007,koppen,1.0,299.4472492946994,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC005,LOC010,koppen,1.0,1152.8282165957091,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC005,LOC013,koppen,1.0,755.806046896395,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC005,LOC014,koppen,1.0,1035.690888567409,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC005,LOC015,koppen,1.0,1055.5622166713551,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC005,LOC016,koppen,1.0,1360.9092497644374,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC005,LOC018,koppen,1.0,1685.2997269335408,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC005,LOC019,koppen,1.0,2327.393517858392,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC005,LOC020,koppen,1.0,1918.6850548468115,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC005,LOC021,koppen,0.5,2556.3616668311947,Af,Af,True,Beck 2018 Köppen grid extraction
+LOC005,LOC022,koppen,1.0,3948.333197731241,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC006,LOC007,koppen,1.0,117.54664160728984,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC006,LOC010,koppen,1.0,970.0793365046903,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC006,LOC013,koppen,1.0,748.2998261959503,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC006,LOC014,koppen,1.0,918.634563855728,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC006,LOC015,koppen,1.0,921.216842708575,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC006,LOC016,koppen,1.0,1240.7453379570527,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC006,LOC018,koppen,1.0,1555.7964274807453,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC006,LOC019,koppen,1.0,2201.6558098324085,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC006,LOC020,koppen,1.0,1762.0145823664218,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC006,LOC021,koppen,0.5,2397.4664641910367,Af,Af,True,Beck 2018 Köppen grid extraction
+LOC006,LOC022,koppen,1.0,3788.0700130910764,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC007,LOC010,koppen,1.0,869.9910652579771,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC007,LOC013,koppen,1.0,802.203315321821,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC007,LOC014,koppen,1.0,893.1186046099525,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC007,LOC015,koppen,1.0,880.1512895498709,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC007,LOC016,koppen,1.0,1208.4440390994316,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC007,LOC018,koppen,1.0,1513.1967918552289,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC007,LOC019,koppen,1.0,2159.6596819967567,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC007,LOC020,koppen,1.0,1693.1942795237371,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC007,LOC021,koppen,0.5,2324.9816576641256,Af,Af,True,Beck 2018 Köppen grid extraction
+LOC007,LOC022,koppen,1.0,3712.8055659937463,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC008,LOC011,koppen,1.0,655.0967585741663,Am,Am,False,Beck 2018 Köppen grid extraction
+LOC008,LOC017,koppen,1.0,1013.8408472560847,Am,Am,False,Beck 2018 Köppen grid extraction
+LOC009,LOC012,koppen,1.0,1227.449014194976,Aw,Aw,False,Beck 2018 Köppen grid extraction
+LOC009,LOC024,koppen,1.0,3059.084570063429,Aw,Aw,False,Beck 2018 Köppen grid extraction
+LOC010,LOC013,koppen,1.0,1155.49461038778,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC010,LOC014,koppen,1.0,708.598986588897,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC010,LOC015,koppen,1.0,589.6349623337398,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC010,LOC016,koppen,1.0,823.0930176987994,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC010,LOC018,koppen,1.0,971.4896412118649,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC010,LOC019,koppen,1.0,1550.6192546451123,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC010,LOC020,koppen,1.0,944.5760983919207,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC010,LOC021,koppen,0.5,1530.82645361853,Af,Af,True,Beck 2018 Köppen grid extraction
+LOC010,LOC022,koppen,1.0,2891.933436292992,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC011,LOC017,koppen,1.0,509.20422916385274,Am,Am,False,Beck 2018 Köppen grid extraction
+LOC012,LOC024,koppen,1.0,1874.9316307945335,Aw,Aw,False,Beck 2018 Köppen grid extraction
+LOC013,LOC014,koppen,1.0,584.3129055393979,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC013,LOC015,koppen,1.0,686.3125388702664,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC013,LOC016,koppen,1.0,845.4012492013642,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC013,LOC018,koppen,1.0,1172.7722494668276,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC013,LOC019,koppen,1.0,1759.0469044179201,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC013,LOC020,koppen,1.0,1537.8571558323317,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC013,LOC021,koppen,0.5,2151.97119509434,Af,Af,True,Beck 2018 Köppen grid extraction
+LOC013,LOC022,koppen,1.0,3514.599529738165,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC014,LOC015,koppen,1.0,124.29094129235938,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC014,LOC016,koppen,1.0,325.2385485216363,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC014,LOC018,koppen,1.0,654.0414489344735,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC014,LOC019,koppen,1.0,1292.037423688698,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC014,LOC020,koppen,1.0,963.566415625335,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC014,LOC021,koppen,0.5,1591.0681362819646,Af,Af,True,Beck 2018 Köppen grid extraction
+LOC014,LOC022,koppen,1.0,2972.0954138343213,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC015,LOC016,koppen,1.0,334.58783209881716,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC015,LOC018,koppen,1.0,634.7235424101133,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC015,LOC019,koppen,1.0,1281.030544793255,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC015,LOC020,koppen,1.0,891.6800121145106,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC015,LOC021,koppen,0.5,1527.074387460266,Af,Af,True,Beck 2018 Köppen grid extraction
+LOC015,LOC022,koppen,1.0,2915.3201601402175,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC016,LOC018,koppen,1.0,334.67716064194303,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC016,LOC019,koppen,1.0,966.896078289206,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC016,LOC020,koppen,1.0,708.0710020233862,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC016,LOC021,koppen,0.5,1307.3177300609896,Af,Af,True,Beck 2018 Köppen grid extraction
+LOC016,LOC022,koppen,1.0,2672.1659452540844,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC018,LOC019,koppen,1.0,646.536056418931,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC018,LOC020,koppen,1.0,452.31083407726754,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC018,LOC021,koppen,0.5,992.5322801252752,Af,Af,True,Beck 2018 Köppen grid extraction
+LOC018,LOC022,koppen,1.0,2341.8396833465786,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC019,LOC020,koppen,1.0,671.7160375504832,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC019,LOC021,koppen,0.5,686.4756846728963,Af,Af,True,Beck 2018 Köppen grid extraction
+LOC019,LOC022,koppen,1.0,1813.4733866829301,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC020,LOC021,koppen,0.5,638.5137021026204,Af,Af,True,Beck 2018 Köppen grid extraction
+LOC020,LOC022,koppen,1.0,2030.4828508433097,Af,Af,False,Beck 2018 Köppen grid extraction
+LOC021,LOC022,koppen,0.5,1392.1242634837572,Af,Af,True,Beck 2018 Köppen grid extraction
+LOC001,LOC002,typed_hybrid_combined,0.37055336475941314,447.1827144141367,Af,Af,False,weighted composition
+LOC001,LOC003,typed_hybrid_combined,0.11766628310914906,911.4235347284657,Af,Af,True,weighted composition
+LOC001,LOC004,typed_hybrid_combined,0.3216028934709918,1416.5534647080938,Af,Af,False,weighted composition
+LOC001,LOC005,typed_hybrid_combined,0.2713216420945113,1651.8832870116746,Af,Af,False,weighted composition
+LOC001,LOC006,typed_hybrid_combined,0.2693673200467325,1826.5891139794298,Af,Af,False,weighted composition
+LOC001,LOC007,typed_hybrid_combined,0.2,1944.1350980861637,Af,Af,False,weighted composition
+LOC001,LOC010,typed_hybrid_combined,0.2,2709.4299211320395,Af,Af,False,weighted composition
+LOC001,LOC013,typed_hybrid_combined,0.3954618958735522,1670.3159218944734,Af,Af,False,weighted composition
+LOC001,LOC014,typed_hybrid_combined,0.2,2253.7290524600803,Af,Af,False,weighted composition
+LOC001,LOC015,typed_hybrid_combined,0.2,2348.9770591146207,Af,Af,False,weighted composition
+LOC001,LOC016,typed_hybrid_combined,0.2,2502.832781937488,Af,Af,False,weighted composition
+LOC001,LOC018,typed_hybrid_combined,0.2,2815.0426074361894,Af,Af,False,weighted composition
+LOC001,LOC019,typed_hybrid_combined,0.2,3330.8898079859077,Af,Af,False,weighted composition
+LOC001,LOC020,typed_hybrid_combined,0.2,3205.377919315381,Af,Af,False,weighted composition
+LOC001,LOC021,typed_hybrid_combined,0.1,3806.5775196417408,Af,Af,True,weighted composition
+LOC001,LOC022,typed_hybrid_combined,0.2,5136.000794310568,Af,Af,False,weighted composition
+LOC002,LOC003,typed_hybrid_combined,0.4127413835003685,527.418454700304,Af,Af,True,weighted composition
+LOC002,LOC004,typed_hybrid_combined,0.210821753135061,983.3737761594169,Af,Af,False,weighted composition
+LOC002,LOC005,typed_hybrid_combined,0.2,1233.9655123297835,Af,Af,False,weighted composition
+LOC002,LOC006,typed_hybrid_combined,0.2,1401.5470249617838,Af,Af,False,weighted composition
+LOC002,LOC007,typed_hybrid_combined,0.2827837709625622,1518.6418177447924,Af,Af,False,weighted composition
+LOC002,LOC010,typed_hybrid_combined,0.2,2264.471589868799,Af,Af,False,weighted composition
+LOC002,LOC013,typed_hybrid_combined,0.41984935226818587,1230.0132345262612,Af,Af,False,weighted composition
+LOC002,LOC014,typed_hybrid_combined,0.2,1811.496069407141,Af,Af,False,weighted composition
+LOC002,LOC015,typed_hybrid_combined,0.2,1904.4457491079006,Af,Af,False,weighted composition
+LOC002,LOC016,typed_hybrid_combined,0.2,2069.096727007441,Af,Af,False,weighted composition
+LOC002,LOC018,typed_hybrid_combined,0.31545935081299437,2386.968380942111,Af,Af,False,weighted composition
+LOC002,LOC019,typed_hybrid_combined,0.2,2924.362099490549,Af,Af,False,weighted composition
+LOC002,LOC020,typed_hybrid_combined,0.2,2767.6042402334433,Af,Af,False,weighted composition
+LOC002,LOC021,typed_hybrid_combined,0.1,3375.721516115524,Af,Af,True,weighted composition
+LOC002,LOC022,typed_hybrid_combined,0.2,4719.203346151214,Af,Af,False,weighted composition
+LOC003,LOC004,typed_hybrid_combined,0.21925178389954425,547.2703063933161,Af,Af,True,weighted composition
+LOC003,LOC005,typed_hybrid_combined,0.14702933940521593,747.2165483626625,Af,Af,True,weighted composition
+LOC003,LOC006,typed_hybrid_combined,0.1,927.7536426417024,Af,Af,True,weighted composition
+LOC003,LOC007,typed_hybrid_combined,0.1,1044.6295064544015,Af,Af,True,weighted composition
+LOC003,LOC010,typed_hybrid_combined,0.1,1858.5623124987528,Af,Af,True,weighted composition
+LOC003,LOC013,typed_hybrid_combined,0.2657729273929898,1006.8636942465074,Af,Af,True,weighted composition
+LOC003,LOC014,typed_hybrid_combined,0.1,1534.5916598581416,Af,Af,True,weighted composition
+LOC003,LOC015,typed_hybrid_combined,0.1,1602.977132482485,Af,Af,True,weighted composition
+LOC003,LOC016,typed_hybrid_combined,0.1,1834.5718673132496,Af,Af,True,weighted composition
+LOC003,LOC018,typed_hybrid_combined,0.1646142190221573,2167.970597037083,Af,Af,True,weighted composition
+LOC003,LOC019,typed_hybrid_combined,0.1,2765.8379954099755,Af,Af,True,weighted composition
+LOC003,LOC020,typed_hybrid_combined,0.1,2493.832591515516,Af,Af,True,weighted composition
+LOC003,LOC021,typed_hybrid_combined,0.1,3125.4267542053944,Af,Af,True,weighted composition
+LOC003,LOC022,typed_hybrid_combined,0.1654289019761982,4504.9116551944735,Af,Af,True,weighted composition
+LOC004,LOC005,typed_hybrid_combined,0.7479370559968699,283.46212402626503,Af,Af,False,weighted composition
+LOC004,LOC006,typed_hybrid_combined,0.5169583531293622,423.93485003181127,Af,Af,False,weighted composition
+LOC004,LOC007,typed_hybrid_combined,0.3231372632038809,539.0602249474168,Af,Af,False,weighted composition
+LOC004,LOC010,typed_hybrid_combined,0.2,1312.402740793199,Af,Af,False,weighted composition
+LOC004,LOC013,typed_hybrid_combined,0.515528314357536,601.1889654746777,Af,Af,False,weighted composition
+LOC004,LOC014,typed_hybrid_combined,0.2,1030.8444378309202,Af,Af,False,weighted composition
+LOC004,LOC015,typed_hybrid_combined,0.43330289392222743,1082.8919835782403,Af,Af,False,weighted composition
+LOC004,LOC016,typed_hybrid_combined,0.5154283291446151,1347.4923981033348,Af,Af,False,weighted composition
+LOC004,LOC018,typed_hybrid_combined,0.2,1681.5896830700572,Af,Af,False,weighted composition
+LOC004,LOC019,typed_hybrid_combined,0.2,2305.871166521853,Af,Af,False,weighted composition
+LOC004,LOC020,typed_hybrid_combined,0.2,1973.11203208343,Af,Af,False,weighted composition
+LOC004,LOC021,typed_hybrid_combined,0.1,2609.8017628484968,Af,Af,True,weighted composition
+LOC004,LOC022,typed_hybrid_combined,0.45905315132701097,3997.905635745611,Af,Af,False,weighted composition
+LOC005,LOC006,typed_hybrid_combined,0.509194373409297,185.695518412825,Af,Af,False,weighted composition
+LOC005,LOC007,typed_hybrid_combined,0.4535551666858971,299.4472492946994,Af,Af,False,weighted composition
+LOC005,LOC010,typed_hybrid_combined,0.40873939892285915,1152.8282165957091,Af,Af,False,weighted composition
+LOC005,LOC013,typed_hybrid_combined,0.4052822121977291,755.806046896395,Af,Af,False,weighted composition
+LOC005,LOC014,typed_hybrid_combined,0.4346286927415882,1035.690888567409,Af,Af,False,weighted composition
+LOC005,LOC015,typed_hybrid_combined,0.44756631699840055,1055.5622166713551,Af,Af,False,weighted composition
+LOC005,LOC016,typed_hybrid_combined,0.5544794424563015,1360.9092497644374,Af,Af,False,weighted composition
+LOC005,LOC017,typed_hybrid_combined,0.12751134509349016,1577.7703370493534,Af,Am,False,weighted composition
+LOC005,LOC018,typed_hybrid_combined,0.2,1685.2997269335408,Af,Af,False,weighted composition
+LOC005,LOC019,typed_hybrid_combined,0.33928323986111697,2327.393517858392,Af,Af,False,weighted composition
+LOC005,LOC020,typed_hybrid_combined,0.3692307035984398,1918.6850548468115,Af,Af,False,weighted composition
+LOC005,LOC021,typed_hybrid_combined,0.1411937969969668,2556.3616668311947,Af,Af,True,weighted composition
+LOC005,LOC022,typed_hybrid_combined,0.5322727115068138,3948.333197731241,Af,Af,False,weighted composition
+LOC005,LOC023,typed_hybrid_combined,0.01390529484202905,3743.1690915183503,Af,Cfb,False,weighted composition
+LOC006,LOC007,typed_hybrid_combined,0.5330395876998504,117.54664160728984,Af,Af,False,weighted composition
+LOC006,LOC008,typed_hybrid_combined,0.18423289044083926,422.5054692303089,Af,Am,False,weighted composition
+LOC006,LOC009,typed_hybrid_combined,0.26622685607678614,671.799325695162,Af,Aw,False,weighted composition
+LOC006,LOC010,typed_hybrid_combined,0.2,970.0793365046903,Af,Af,False,weighted composition
+LOC006,LOC012,typed_hybrid_combined,0.045721841040027286,1895.6273083774133,Af,Aw,False,weighted composition
+LOC006,LOC013,typed_hybrid_combined,0.2,748.2998261959503,Af,Af,False,weighted composition
+LOC006,LOC014,typed_hybrid_combined,0.2,918.634563855728,Af,Af,False,weighted composition
+LOC006,LOC015,typed_hybrid_combined,0.3174761936287846,921.216842708575,Af,Af,False,weighted composition
+LOC006,LOC016,typed_hybrid_combined,0.2,1240.7453379570527,Af,Af,False,weighted composition
+LOC006,LOC018,typed_hybrid_combined,0.2,1555.7964274807453,Af,Af,False,weighted composition
+LOC006,LOC019,typed_hybrid_combined,0.2,2201.6558098324085,Af,Af,False,weighted composition
+LOC006,LOC020,typed_hybrid_combined,0.2,1762.0145823664218,Af,Af,False,weighted composition
+LOC006,LOC021,typed_hybrid_combined,0.15253214299278384,2397.4664641910367,Af,Af,True,weighted composition
+LOC006,LOC022,typed_hybrid_combined,0.2,3788.0700130910764,Af,Af,False,weighted composition
+LOC006,LOC024,typed_hybrid_combined,0.1324416481622142,3729.019424403451,Af,Aw,False,weighted composition
+LOC007,LOC008,typed_hybrid_combined,0.23600106344578634,331.09818501396006,Af,Am,False,weighted composition
+LOC007,LOC010,typed_hybrid_combined,0.2,869.9910652579771,Af,Af,False,weighted composition
+LOC007,LOC013,typed_hybrid_combined,0.2,802.203315321821,Af,Af,False,weighted composition
+LOC007,LOC014,typed_hybrid_combined,0.40891166839247395,893.1186046099525,Af,Af,False,weighted composition
+LOC007,LOC015,typed_hybrid_combined,0.2899194685865959,880.1512895498709,Af,Af,False,weighted composition
+LOC007,LOC016,typed_hybrid_combined,0.30518369651720345,1208.4440390994316,Af,Af,False,weighted composition
+LOC007,LOC018,typed_hybrid_combined,0.2,1513.1967918552289,Af,Af,False,weighted composition
+LOC007,LOC019,typed_hybrid_combined,0.3008826394702693,2159.6596819967567,Af,Af,False,weighted composition
+LOC007,LOC020,typed_hybrid_combined,0.2,1693.1942795237371,Af,Af,False,weighted composition
+LOC007,LOC021,typed_hybrid_combined,0.1,2324.9816576641256,Af,Af,True,weighted composition
+LOC007,LOC022,typed_hybrid_combined,0.2,3712.8055659937463,Af,Af,False,weighted composition
+LOC007,LOC023,typed_hybrid_combined,0.08199280180672293,3501.6179909191387,Af,Cfb,False,weighted composition
+LOC008,LOC009,typed_hybrid_combined,0.5040888152610328,249.80804713215397,Am,Aw,False,weighted composition
+LOC008,LOC010,typed_hybrid_combined,0.31059320029918586,549.2703756004278,Am,Af,False,weighted composition
+LOC008,LOC011,typed_hybrid_combined,0.4512552109077101,655.0967585741663,Am,Am,False,weighted composition
+LOC008,LOC012,typed_hybrid_combined,0.022059784205378276,1473.9043831892582,Am,Aw,False,weighted composition
+LOC008,LOC015,typed_hybrid_combined,0.2452791695535763,608.3191119646415,Am,Af,False,weighted composition
+LOC008,LOC017,typed_hybrid_combined,0.3284470646620492,1013.8408472560847,Am,Am,False,weighted composition
+LOC009,LOC010,typed_hybrid_combined,0.24861458560343372,308.4515675350812,Aw,Af,False,weighted composition
+LOC009,LOC011,typed_hybrid_combined,0.4270096281353273,409.79519283503384,Aw,Am,False,weighted composition
+LOC009,LOC012,typed_hybrid_combined,0.27819209273465517,1227.449014194976,Aw,Aw,False,weighted composition
+LOC009,LOC014,typed_hybrid_combined,0.10753126032284317,572.9598810799499,Aw,Af,False,weighted composition
+LOC009,LOC015,typed_hybrid_combined,0.3156129804862233,485.141883167809,Aw,Af,False,weighted composition
+LOC009,LOC024,typed_hybrid_combined,0.36215470667031924,3059.084570063429,Aw,Aw,False,weighted composition
+LOC010,LOC011,typed_hybrid_combined,0.6488635448185054,109.9736677823059,Af,Am,False,weighted composition
+LOC010,LOC013,typed_hybrid_combined,0.2,1155.49461038778,Af,Af,False,weighted composition
+LOC010,LOC014,typed_hybrid_combined,0.2,708.598986588897,Af,Af,False,weighted composition
+LOC010,LOC015,typed_hybrid_combined,0.4603730885686336,589.6349623337398,Af,Af,False,weighted composition
+LOC010,LOC016,typed_hybrid_combined,0.44869439373570463,823.0930176987994,Af,Af,False,weighted composition
+LOC010,LOC018,typed_hybrid_combined,0.2,971.4896412118649,Af,Af,False,weighted composition
+LOC010,LOC019,typed_hybrid_combined,0.2,1550.6192546451123,Af,Af,False,weighted composition
+LOC010,LOC020,typed_hybrid_combined,0.2,944.5760983919207,Af,Af,False,weighted composition
+LOC010,LOC021,typed_hybrid_combined,0.1,1530.82645361853,Af,Af,True,weighted composition
+LOC010,LOC022,typed_hybrid_combined,0.2,2891.933436292992,Af,Af,False,weighted composition
+LOC010,LOC024,typed_hybrid_combined,0.13083699913767624,2776.3354700852415,Af,Aw,False,weighted composition
+LOC011,LOC012,typed_hybrid_combined,0.03142905266054414,818.8076718374333,Am,Aw,False,weighted composition
+LOC011,LOC015,typed_hybrid_combined,0.24293303979518274,615.007543256897,Am,Af,False,weighted composition
+LOC011,LOC017,typed_hybrid_combined,0.3378008963059042,509.20422916385274,Am,Am,False,weighted composition
+LOC012,LOC017,typed_hybrid_combined,0.05733642522961338,709.3723394120836,Aw,Am,False,weighted composition
+LOC012,LOC020,typed_hybrid_combined,0.059023194917335035,703.6645088978275,Aw,Af,False,weighted composition
+LOC012,LOC021,typed_hybrid_combined,0.01994749330098427,892.6983349699541,Aw,Af,True,weighted composition
+LOC012,LOC024,typed_hybrid_combined,0.2369024095028593,1874.9316307945335,Aw,Aw,False,weighted composition
+LOC013,LOC014,typed_hybrid_combined,0.3025704174906394,584.3129055393979,Af,Af,False,weighted composition
+LOC013,LOC015,typed_hybrid_combined,0.2643692366059267,686.3125388702664,Af,Af,False,weighted composition
+LOC013,LOC016,typed_hybrid_combined,0.2,845.4012492013642,Af,Af,False,weighted composition
+LOC013,LOC018,typed_hybrid_combined,0.30163610689263803,1172.7722494668276,Af,Af,False,weighted composition
+LOC013,LOC019,typed_hybrid_combined,0.2,1759.0469044179201,Af,Af,False,weighted composition
+LOC013,LOC020,typed_hybrid_combined,0.2,1537.8571558323317,Af,Af,False,weighted composition
+LOC013,LOC021,typed_hybrid_combined,0.1,2151.97119509434,Af,Af,True,weighted composition
+LOC013,LOC022,typed_hybrid_combined,0.2,3514.599529738165,Af,Af,False,weighted composition
+LOC014,LOC015,typed_hybrid_combined,0.8019076342482105,124.29094129235938,Af,Af,False,weighted composition
+LOC014,LOC016,typed_hybrid_combined,0.7627451955452604,325.2385485216363,Af,Af,False,weighted composition
+LOC014,LOC018,typed_hybrid_combined,0.2,654.0414489344735,Af,Af,False,weighted composition
+LOC014,LOC019,typed_hybrid_combined,0.38188206998332164,1292.037423688698,Af,Af,False,weighted composition
+LOC014,LOC020,typed_hybrid_combined,0.2,963.566415625335,Af,Af,False,weighted composition
+LOC014,LOC021,typed_hybrid_combined,0.1,1591.0681362819646,Af,Af,True,weighted composition
+LOC014,LOC022,typed_hybrid_combined,0.4267609976197734,2972.0954138343213,Af,Af,False,weighted composition
+LOC014,LOC023,typed_hybrid_combined,0.019998463030461783,2782.3802600440654,Af,Cfb,False,weighted composition
+LOC015,LOC016,typed_hybrid_combined,0.7750105883764664,334.58783209881716,Af,Af,False,weighted composition
+LOC015,LOC017,typed_hybrid_combined,0.14840219757845366,597.3571594057958,Af,Am,False,weighted composition
+LOC015,LOC018,typed_hybrid_combined,0.2,634.7235424101133,Af,Af,False,weighted composition
+LOC015,LOC019,typed_hybrid_combined,0.2,1281.030544793255,Af,Af,False,weighted composition
+LOC015,LOC020,typed_hybrid_combined,0.2,891.6800121145106,Af,Af,False,weighted composition
+LOC015,LOC021,typed_hybrid_combined,0.1,1527.074387460266,Af,Af,True,weighted composition
+LOC015,LOC022,typed_hybrid_combined,0.4421568823358608,2915.3201601402175,Af,Af,False,weighted composition
+LOC015,LOC024,typed_hybrid_combined,0.1686288227093634,2933.2587397027532,Af,Aw,False,weighted composition
+LOC016,LOC017,typed_hybrid_combined,0.15086719413276553,539.4405271574108,Af,Am,False,weighted composition
+LOC016,LOC018,typed_hybrid_combined,0.43398812256541364,334.67716064194303,Af,Af,False,weighted composition
+LOC016,LOC019,typed_hybrid_combined,0.339333486761374,966.896078289206,Af,Af,False,weighted composition
+LOC016,LOC020,typed_hybrid_combined,0.36565681899355806,708.0710020233862,Af,Af,False,weighted composition
+LOC016,LOC021,typed_hybrid_combined,0.1,1307.3177300609896,Af,Af,True,weighted composition
+LOC016,LOC022,typed_hybrid_combined,0.5000688273419,2672.1659452540844,Af,Af,False,weighted composition
+LOC017,LOC018,typed_hybrid_combined,0.15638287662056055,473.3931937030117,Am,Af,False,weighted composition
+LOC017,LOC020,typed_hybrid_combined,0.21943583268833827,360.37515338895327,Am,Af,False,weighted composition
+LOC018,LOC019,typed_hybrid_combined,0.27788429001155623,646.536056418931,Af,Af,False,weighted composition
+LOC018,LOC020,typed_hybrid_combined,0.36774851230979605,452.31083407726754,Af,Af,False,weighted composition
+LOC018,LOC021,typed_hybrid_combined,0.1,992.5322801252752,Af,Af,True,weighted composition
+LOC018,LOC022,typed_hybrid_combined,0.2560544769995442,2341.8396833465786,Af,Af,False,weighted composition
+LOC019,LOC020,typed_hybrid_combined,0.4848225876409945,671.7160375504832,Af,Af,False,weighted composition
+LOC019,LOC021,typed_hybrid_combined,0.16431743152656908,686.4756846728963,Af,Af,True,weighted composition
+LOC019,LOC022,typed_hybrid_combined,0.2,1813.4733866829301,Af,Af,False,weighted composition
+LOC019,LOC023,typed_hybrid_combined,0.026037541538254296,1671.6486995619161,Af,Cfb,False,weighted composition
+LOC020,LOC021,typed_hybrid_combined,0.22486451660045387,638.5137021026204,Af,Af,True,weighted composition
+LOC020,LOC022,typed_hybrid_combined,0.34866773461963985,2030.4828508433097,Af,Af,False,weighted composition
+LOC021,LOC022,typed_hybrid_combined,0.10032986900816757,1392.1242634837572,Af,Af,True,weighted composition
+LOC021,LOC023,typed_hybrid_combined,0.0021002815030837737,1192.9293468107035,Af,Cfb,True,weighted composition
+LOC021,LOC024,typed_hybrid_combined,0.05961263600048525,1453.308092565296,Af,Aw,True,weighted composition
+LOC022,LOC023,typed_hybrid_combined,0.28509842928528767,238.8563226773778,Af,Cfb,False,weighted composition
+LOC022,LOC024,typed_hybrid_combined,0.08028591170922267,639.969430062405,Af,Aw,False,weighted composition
+LOC023,LOC024,typed_hybrid_combined,0.12890453770888805,527.1180153501443,Cfb,Aw,False,weighted composition

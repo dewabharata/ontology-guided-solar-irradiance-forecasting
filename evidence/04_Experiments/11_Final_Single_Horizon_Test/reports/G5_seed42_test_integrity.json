@@ -1,0 +1,11 @@
+{
+  "arm": "G5",
+  "seed": 42,
+  "protocol_sha256": "7a8482e2d6acba70e75937065fd6a3c94e646d760dc65eda5258b9300b800e49",
+  "checkpoint_sha256": "ce6a25abb642c8980a491f8307b9c3f16f743ec5bdd59181106b0e2428d86ff0",
+  "prediction_sha256": "d5c41d5dc90e495e8aa78d112fbf38df63ffc06b6b70c0d7abc0158b76bd13c4",
+  "rows": 4416,
+  "snapshot": 24,
+  "graph_cutoff": "2023-12-31",
+  "computed_utc": "2026-10-14T07:02:13.837772+00:00"
+}

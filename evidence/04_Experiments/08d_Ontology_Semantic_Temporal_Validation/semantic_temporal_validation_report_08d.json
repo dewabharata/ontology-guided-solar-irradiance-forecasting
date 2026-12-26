@@ -1,0 +1,57 @@
+{
+  "notebook": "08d_v3",
+  "created_utc": "2026-10-12T04:57:56.957567+00:00",
+  "n_locations": 24,
+  "relation_types": [
+    "spatial",
+    "climatology",
+    "koppen"
+  ],
+  "monthly_snapshots": 25,
+  "snapshot_tensor_shape": [
+    25,
+    3,
+    24,
+    24
+  ],
+  "training_fallback_snapshots": 3,
+  "min_history_days": 90,
+  "forecast_origin_mapping_rows": 21888,
+  "validation_graph_policy": "FROZEN_TRAIN_CUTOFF_2023_12_31",
+  "time_causal_training_mapping_verified": true,
+  "training_weather_covariates": [
+    "temperature_2m_mean",
+    "precipitation_sum",
+    "cloud_cover_mean",
+    "relative_humidity_2m_mean",
+    "wind_speed_10m_mean"
+  ],
+  "solar_irradiance_target_used": false,
+  "bmkg_zom": "NOT_INCLUDED",
+  "shacl_conforms": true,
+  "shacl_tested_07_location_shapes_and_08d_edge_constraints": true,
+  "direct_logical_clashes": 0,
+  "owl_2_dl_full_consistency": "NOT_RUN",
+  "input_sources": {
+    "node_order": "/content/drive/MyDrive/Colab Notebooks/Solar_Irradiance_Ontology_Forecasting/04_Experiments/08c_Knowledge_Graph_Refinement/node_order_08c.csv",
+    "edges_08c": "/content/drive/MyDrive/Colab Notebooks/Solar_Irradiance_Ontology_Forecasting/04_Experiments/08c_Knowledge_Graph_Refinement/typed_edge_list_08c.csv",
+    "matrices_08c": {
+      "spatial": "/content/drive/MyDrive/Colab Notebooks/Solar_Irradiance_Ontology_Forecasting/04_Experiments/08c_Knowledge_Graph_Refinement/adjacency_spatial_24_08c.csv",
+      "climatology": "/content/drive/MyDrive/Colab Notebooks/Solar_Irradiance_Ontology_Forecasting/04_Experiments/08c_Knowledge_Graph_Refinement/adjacency_climatology_24_08c.csv",
+      "koppen": "/content/drive/MyDrive/Colab Notebooks/Solar_Irradiance_Ontology_Forecasting/04_Experiments/08c_Knowledge_Graph_Refinement/adjacency_koppen_24_08c.csv",
+      "typed_hybrid_combined": "/content/drive/MyDrive/Colab Notebooks/Solar_Irradiance_Ontology_Forecasting/04_Experiments/08c_Knowledge_Graph_Refinement/adjacency_typed_hybrid_combined_24_08c.csv"
+    },
+    "era5": "/content/drive/MyDrive/Colab Notebooks/Solar_Irradiance_Ontology_Forecasting/01_Data/Raw_OpenMeteo/02_data.zip::02_data/processed/era5_daily_24locations_validated.csv",
+    "ontology": "/content/drive/MyDrive/Colab Notebooks/Solar_Irradiance_Ontology_Forecasting/02_Ontology/v0.4/external_classification/indonesia_solar_domain_ontology_v04_external_classified_v4.ttl",
+    "shapes_07": "/content/drive/MyDrive/Colab Notebooks/Solar_Irradiance_Ontology_Forecasting/04_Experiments/07_Ontology_Feature_Extraction/location_shapes_07.ttl"
+  },
+  "graph_snapshots_sha256": "ec1f49b3f8c062b45462683a521c68dfffa989dae802b763ceb24780d32467af",
+  "next_notebook": "09: implement batch-aligned 24-node message-passing; enforce snapshot_index per target date and freeze validation mapping",
+  "limitations": [
+    "Temporal graph uses five expanding weather means and omits monthly rainfall seasonality until full-year history",
+    "Initial samples use static geographical and Köppen fallback; no past ERA5 climate history",
+    "OWL 2 DL full consistency not established",
+    "Static external Köppen assumed available at all sample dates",
+    "Time-causal monthly climate descriptors differ from retrospective 08c full-history climate graph"
+  ]
+}

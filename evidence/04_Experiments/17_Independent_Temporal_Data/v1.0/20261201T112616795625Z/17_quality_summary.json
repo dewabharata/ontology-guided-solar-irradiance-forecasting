@@ -1,0 +1,23 @@
+{
+  "availability_caveat": "Retrospective ERA5 values assumed available through t-1; operational release latency not evaluated.",
+  "combined_rows": 9480,
+  "context_days": 30,
+  "context_rows": 720,
+  "duplicate_site_dates": 0,
+  "evaluation_performed": false,
+  "graph_cutoff": "2023-12-31",
+  "graph_snapshot_index": 24,
+  "grid_matches": 24,
+  "missing_values": 0,
+  "model_selection_performed": false,
+  "nb16_protocol_sha256": "a5e8a5f97bbb11aa8983426fea4c9d6e69ef0df697f5e07e0e7d5023fe83f4c4",
+  "original_data_sha256": "53227cef9325d1ae8535d89c067e40b3b6e68e70d3ad48ee3ed6c1a6ef70715f",
+  "previous_exposure": "NOT_VERIFIED",
+  "run_id": "20261201T112616795625Z",
+  "sites": 24,
+  "status": "COMPLETE",
+  "target_days": 365,
+  "target_rows": 8760,
+  "unit_matches": 24,
+  "version": "v1.0"
+}

@@ -1,0 +1,1 @@
+Full SHACL execution not run: pyshacl unavailable. Run validate_v04.py in Colab after pip install pyshacl. Structural checks were completed separately.

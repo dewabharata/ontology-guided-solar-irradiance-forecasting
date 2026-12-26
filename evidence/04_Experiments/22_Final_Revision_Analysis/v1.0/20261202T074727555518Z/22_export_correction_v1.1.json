@@ -1,0 +1,28 @@
+{
+  "version": "v1.1",
+  "kind": "CORRECTED_EXPORT_ONLY",
+  "source_run": "20261202T074727555518Z",
+  "source_version": "v1.0",
+  "source_table": "22_all_bootstrap_intervals.csv",
+  "source_table_sha256": "1fdff245a2f4809a59ca8f5d85b75c0f7685f558e346243ba764f967c9b02768",
+  "source_manifest_sha256": "4f20ac9ace20ede2e5a66ef799a6db8cc4ade22746d3516107674f67e46d45fd",
+  "source_lock_sha256": "8557f13ed723f8f8775a7b304fa827278232455a9a9601dc5531a0e305ebde35",
+  "issue": "Original sensitivity export filtered unprefixed role, producing a header-only CSV. All intervals remained in the consolidated source table.",
+  "filter": {
+    "period": "validation_2024",
+    "role": "EXPLORATORY_VALIDATION_EXPLORATORY_SENSITIVITY"
+  },
+  "rows": 96,
+  "seven_day_rows": 24,
+  "corrected_csv": "22_sensitivity_effects_v1.1.csv",
+  "corrected_csv_sha256": "d1b630bdb948c5e7bfa108dbb306e12de2305ef9678126df4556b1ab9002c2a6",
+  "corrected_notebook": "22_final_revision_analysis_v1.1.ipynb",
+  "corrected_notebook_sha256": "91ab3385c59fae9949454cb3f803ab1ea00489f9b1568e84dc7a44fb65235e87",
+  "source_notebook_sha256": "a299dc46173a086f3c0fd6e8273dc6f965e02bb197a87de4f2241c8702893011",
+  "training_performed": false,
+  "inference_performed": false,
+  "bootstrap_recomputed": false,
+  "full_v1_1_notebook_executed": false,
+  "original_artifacts_overwritten": false,
+  "created_utc": "2026-12-02T07:58:58.584456+00:00"
+}

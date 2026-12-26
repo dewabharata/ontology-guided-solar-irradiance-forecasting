@@ -1,0 +1,87 @@
+{
+  "status": "COMPLETED",
+  "settings": {
+    "notebook": "10b",
+    "arm": "G8_no_clim",
+    "seed": 123,
+    "config": {
+      "seq_len": 30,
+      "pred_len": 1,
+      "patch_len": 5,
+      "d_model": 64,
+      "n_heads": 4,
+      "e_layers": 2,
+      "d_ff": 128,
+      "dropout": 0.1,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "batch_days": 8,
+      "max_epochs": 25,
+      "patience": 5,
+      "fusion_hidden": 32,
+      "graph_hidden": 32,
+      "graph_heads": 2,
+      "residual_weight": 0.1,
+      "use_norm": 0
+    },
+    "timexer_sha": "76011909357972bd55a27adba2e1be994d81b327",
+    "raw_csv_sha256": "53227cef9325d1ae8535d89c067e40b3b6e68e70d3ad48ee3ed6c1a6ef70715f",
+    "graph_npz_sha256": "ec1f49b3f8c062b45462683a521c68dfffa989dae802b763ceb24780d32467af",
+    "node_order": [
+      "LOC001",
+      "LOC002",
+      "LOC003",
+      "LOC004",
+      "LOC005",
+      "LOC006",
+      "LOC007",
+      "LOC008",
+      "LOC009",
+      "LOC010",
+      "LOC011",
+      "LOC012",
+      "LOC013",
+      "LOC014",
+      "LOC015",
+      "LOC016",
+      "LOC017",
+      "LOC018",
+      "LOC019",
+      "LOC020",
+      "LOC021",
+      "LOC022",
+      "LOC023",
+      "LOC024"
+    ],
+    "relation_order": [
+      "spatial",
+      "climatology",
+      "koppen"
+    ],
+    "graph_intervention": {
+      "kind": "masked_relational_edges",
+      "enabled_edges": [
+        "spatial",
+        "koppen"
+      ],
+      "disabled_relation": "climatology",
+      "self_loop_branches_remain_trainable": true
+    },
+    "model_impl": "09_dense_gatv2_timecausal_v1",
+    "forecast_mapping_policy": "08d_frozen_validation",
+    "test_unlocked": false
+  },
+  "fingerprint": "0c9bbb3c73477a35c1300c2ec4fe57b316346aab49e617478bc0eb1e8ce26cfd",
+  "best_epoch": 12,
+  "validation": {
+    "MAE": 2.3939215425169946,
+    "RMSE": 3.1154600148356733,
+    "val_mse_scaled": 0.49244198203086853,
+    "n": 4368
+  },
+  "parameters": 107301,
+  "reuse": {
+    "source": "10b_training"
+  },
+  "completed_utc": "2026-10-12T08:53:55.121147+00:00"
+}

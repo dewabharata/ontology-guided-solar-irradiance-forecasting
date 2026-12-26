@@ -1,0 +1,90 @@
+{
+  "status": "COMPLETED",
+  "settings": {
+    "notebook": "13",
+    "arm": "LSTM_SK",
+    "seed": 123,
+    "backbone": "LSTM",
+    "variant": "SK",
+    "model_impl": "13_cross_backbone_pytorch_inverted_tokens_v1",
+    "model_version": "13_cross_backbone_pytorch_inverted_tokens_v1",
+    "config": {
+      "seq_len": 30,
+      "pred_len": 1,
+      "batch_days": 8,
+      "max_epochs": 25,
+      "patience": 5,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "dropout": 0.1,
+      "recurrent_hidden": 64,
+      "recurrent_layers": 2,
+      "itrans_d_model": 64,
+      "itrans_heads": 4,
+      "itrans_layers": 2,
+      "itrans_ff": 128,
+      "graph_hidden": 32,
+      "residual_weight": 0.1
+    },
+    "raw_csv_sha256": "53227cef9325d1ae8535d89c067e40b3b6e68e70d3ad48ee3ed6c1a6ef70715f",
+    "graph_npz_sha256": "ec1f49b3f8c062b45462683a521c68dfffa989dae802b763ceb24780d32467af",
+    "node_order": [
+      "LOC001",
+      "LOC002",
+      "LOC003",
+      "LOC004",
+      "LOC005",
+      "LOC006",
+      "LOC007",
+      "LOC008",
+      "LOC009",
+      "LOC010",
+      "LOC011",
+      "LOC012",
+      "LOC013",
+      "LOC014",
+      "LOC015",
+      "LOC016",
+      "LOC017",
+      "LOC018",
+      "LOC019",
+      "LOC020",
+      "LOC021",
+      "LOC022",
+      "LOC023",
+      "LOC024"
+    ],
+    "relation_order": [
+      "spatial",
+      "climatology",
+      "koppen"
+    ],
+    "graph_intervention": {
+      "enabled_edges": [
+        "spatial",
+        "koppen"
+      ],
+      "climatology_edges_enabled": false,
+      "self_loop_only_koppen_branch": false,
+      "graph_layer": "two_relation_weighted_gcn"
+    },
+    "splits": {
+      "train": "2022-01-01/2023-12-31",
+      "validation": "2024-01-01/2024-06-30"
+    },
+    "test_previously_exposed": true
+  },
+  "fingerprint": "b4e2757f80629adc3e7198e494010cedc290890cd70640f353d979d82cd38447",
+  "validation": {
+    "MAE": 2.3277585115624873,
+    "RMSE": 3.036182822620564,
+    "val_mse_scaled": 0.46769919991493225,
+    "n": 4368
+  },
+  "checkpoint_sha256": "41c266decd3a103e470785d8b21e791308f4d28ee434c416185b46f6a2a331e3",
+  "prediction_sha256": "98f4ebc6d01ef6283f6e26241a9b6fc75eed307a00d7daa12bdf2eeb24246d83",
+  "best_epoch": 14,
+  "parameters": 55204,
+  "evaluation_regime": "post_test_motivated_validation",
+  "completed_utc": "2026-10-14T09:31:48.879395+00:00"
+}

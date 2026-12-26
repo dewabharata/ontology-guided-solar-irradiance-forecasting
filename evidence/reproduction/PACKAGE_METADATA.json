@@ -1,0 +1,34 @@
+{
+  "manifest_version": "1.1",
+  "base_archive_sha256": "e646adcfd47ce349e5ed0b6fa26b6917aac2608ec5740a7ec2bd197402bd5685",
+  "manuscript": {
+    "IJIES_Ontology_Graph_Revised_Manuscript_v1.5.docx": "10db02bef77ee1399ee7d4b6dcabc1f9aba9a2c80b471f3cac9731fac162f00f"
+  },
+  "upstream_timexer": "https://github.com/thuml/TimeXer",
+  "upstream_commit": "76011909357972bd55a27adba2e1be994d81b327",
+  "dataset_doi": "10.5281/zenodo.25410352",
+  "lock_path": "04_Experiments/20_Locked_Temporal_Evaluation/v1.0/20261202T010456104696Z/20_evaluation_lock.json",
+  "lock_sha256": "8557f13ed723f8f8775a7b304fa827278232455a9a9601dc5531a0e305ebde35",
+  "recorded_lock_time": "2026-12-02T01:04:56.116527+00:00",
+  "recorded_release_time": "2026-12-02T01:04:56.212290+00:00",
+  "population": {
+    "neural_checkpoints": 220,
+    "locked_neural": 140,
+    "pre_holdout_validation_only": 50,
+    "post_holdout_validation_only": 30,
+    "deterministic": 2,
+    "locked_prediction_files": 142,
+    "locked_site_days": 1243920,
+    "validation_prediction_files": 222
+  },
+  "historical_prediction_files": 223,
+  "report_links": 47,
+  "release_version": "1.1",
+  "package_name": "IJIES_Reproduction_Package_v1.1.zip",
+  "dataset_archive": "ERA5_Solar_Irradiation_24_Indonesian_Locations_2022_2025_v1.0.zip",
+  "dataset_archive_sha256": "abf2267ca2d2db0f6779b1c8dac1972f45c4675880d6489a289983bf6e44d6ce",
+  "external_dataset_members": 55,
+  "checkpoint_binaries": 220,
+  "checkpoint_binary_bytes": 224790193,
+  "included_artifacts": 2129
+}

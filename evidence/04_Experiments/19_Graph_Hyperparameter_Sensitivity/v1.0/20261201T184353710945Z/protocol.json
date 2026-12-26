@@ -1,0 +1,183 @@
+{
+  "arm_spec": {
+    "S0": [
+      3,
+      1.0,
+      "identity"
+    ],
+    "S1": [
+      2,
+      1.0,
+      "identity"
+    ],
+    "S2": [
+      4,
+      1.0,
+      "identity"
+    ],
+    "S3": [
+      3,
+      0.5,
+      "identity"
+    ],
+    "S4": [
+      3,
+      2.0,
+      "identity"
+    ],
+    "S5": [
+      3,
+      1.0,
+      "sparse_koppen"
+    ]
+  },
+  "backbones": [
+    "LSTM",
+    "TimeXer"
+  ],
+  "config": {
+    "batch_days": 8,
+    "d_ff": 128,
+    "d_model": 64,
+    "dropout": 0.1,
+    "e_layers": 2,
+    "graph_hidden": 32,
+    "itrans_d_model": 64,
+    "itrans_ff": 128,
+    "itrans_heads": 4,
+    "itrans_layers": 2,
+    "lr": 0.001,
+    "max_epochs": 25,
+    "n_heads": 4,
+    "patch_len": 5,
+    "patience": 5,
+    "pred_len": 1,
+    "recurrent_hidden": 64,
+    "recurrent_layers": 2,
+    "residual_weight": 0.1,
+    "seq_len": 30,
+    "use_norm": 0,
+    "weight_decay": 0.0001
+  },
+  "contrasts": [
+    "S0-B3",
+    "S1-S0",
+    "S2-S0",
+    "S3-S0",
+    "S4-S0",
+    "S5-S0",
+    "S5-G4",
+    "S0-G1",
+    "S0-G2",
+    "S0-G3"
+  ],
+  "data_sha256": "53227cef9325d1ae8535d89c067e40b3b6e68e70d3ad48ee3ed6c1a6ef70715f",
+  "early_stop_min_delta": 1e-06,
+  "environment": {
+    "cuda": "13.0",
+    "cudnn": 92800,
+    "device": "cuda",
+    "device_name": "NVIDIA L4",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130"
+  },
+  "geography_sha256": "bd9edcef67d5f280a1f4ce09f1d823c087e9ae0c5d75e6994926e7a01b535d7c",
+  "gradient_clip": 1.0,
+  "graph_bank_hashes": {
+    "S0_seed123": "deda0019ccc508a033079a51a0ed20656a8a3bd44d3cff454098b4e9587603c3",
+    "S0_seed2024": "deda0019ccc508a033079a51a0ed20656a8a3bd44d3cff454098b4e9587603c3",
+    "S0_seed42": "deda0019ccc508a033079a51a0ed20656a8a3bd44d3cff454098b4e9587603c3",
+    "S0_seed7": "deda0019ccc508a033079a51a0ed20656a8a3bd44d3cff454098b4e9587603c3",
+    "S0_seed99": "deda0019ccc508a033079a51a0ed20656a8a3bd44d3cff454098b4e9587603c3",
+    "S1_seed123": "5860d4e5ea4c560cac7ba04b5d04fa1991c70f6944c705afacdf9f0ba98acb46",
+    "S1_seed2024": "5860d4e5ea4c560cac7ba04b5d04fa1991c70f6944c705afacdf9f0ba98acb46",
+    "S1_seed42": "5860d4e5ea4c560cac7ba04b5d04fa1991c70f6944c705afacdf9f0ba98acb46",
+    "S1_seed7": "5860d4e5ea4c560cac7ba04b5d04fa1991c70f6944c705afacdf9f0ba98acb46",
+    "S1_seed99": "5860d4e5ea4c560cac7ba04b5d04fa1991c70f6944c705afacdf9f0ba98acb46",
+    "S2_seed123": "1a11cb4000dafccb0ab0c9c9e21b74df2b4626dadeee629bf44d24a49dabcfd1",
+    "S2_seed2024": "1a11cb4000dafccb0ab0c9c9e21b74df2b4626dadeee629bf44d24a49dabcfd1",
+    "S2_seed42": "1a11cb4000dafccb0ab0c9c9e21b74df2b4626dadeee629bf44d24a49dabcfd1",
+    "S2_seed7": "1a11cb4000dafccb0ab0c9c9e21b74df2b4626dadeee629bf44d24a49dabcfd1",
+    "S2_seed99": "1a11cb4000dafccb0ab0c9c9e21b74df2b4626dadeee629bf44d24a49dabcfd1",
+    "S3_seed123": "7a8348266907b8b8124524a00b4651b042d320180fb801853bbe25be060408cf",
+    "S3_seed2024": "7a8348266907b8b8124524a00b4651b042d320180fb801853bbe25be060408cf",
+    "S3_seed42": "7a8348266907b8b8124524a00b4651b042d320180fb801853bbe25be060408cf",
+    "S3_seed7": "7a8348266907b8b8124524a00b4651b042d320180fb801853bbe25be060408cf",
+    "S3_seed99": "7a8348266907b8b8124524a00b4651b042d320180fb801853bbe25be060408cf",
+    "S4_seed123": "333709fd062437e39472dfed0b78dd342b06c5eade3459203dd28d8ae832fc7e",
+    "S4_seed2024": "333709fd062437e39472dfed0b78dd342b06c5eade3459203dd28d8ae832fc7e",
+    "S4_seed42": "333709fd062437e39472dfed0b78dd342b06c5eade3459203dd28d8ae832fc7e",
+    "S4_seed7": "333709fd062437e39472dfed0b78dd342b06c5eade3459203dd28d8ae832fc7e",
+    "S4_seed99": "333709fd062437e39472dfed0b78dd342b06c5eade3459203dd28d8ae832fc7e",
+    "S5_seed123": "1c12d51f4d1e1a6e20c1f64409b378f271e8d516352e4de019778b36de6a9126",
+    "S5_seed2024": "1c12d51f4d1e1a6e20c1f64409b378f271e8d516352e4de019778b36de6a9126",
+    "S5_seed42": "1c12d51f4d1e1a6e20c1f64409b378f271e8d516352e4de019778b36de6a9126",
+    "S5_seed7": "1c12d51f4d1e1a6e20c1f64409b378f271e8d516352e4de019778b36de6a9126",
+    "S5_seed99": "1c12d51f4d1e1a6e20c1f64409b378f271e8d516352e4de019778b36de6a9126"
+  },
+  "graph_sha256": "ec1f49b3f8c062b45462683a521c68dfffa989dae802b763ceb24780d32467af",
+  "implementation_sha256": "31e6ab839d3019feac703a3c0bd2ab06e598e3c4fa7fdbce3e3933fea7ad0e7b",
+  "loss": "mean scaled MSE",
+  "node_order": [
+    "LOC001",
+    "LOC002",
+    "LOC003",
+    "LOC004",
+    "LOC005",
+    "LOC006",
+    "LOC007",
+    "LOC008",
+    "LOC009",
+    "LOC010",
+    "LOC011",
+    "LOC012",
+    "LOC013",
+    "LOC014",
+    "LOC015",
+    "LOC016",
+    "LOC017",
+    "LOC018",
+    "LOC019",
+    "LOC020",
+    "LOC021",
+    "LOC022",
+    "LOC023",
+    "LOC024"
+  ],
+  "original_test_exposed": true,
+  "reference18_freeze_sha256": "37a320f09b0117bd15d8ab281c5713741379f74adb2862e0173313bc1b9813a3",
+  "reference18_protocol_sha256": "535b5bab28d8b5f16336b50d9b7644a2709d2522462d0e419bd9a81c220d036f",
+  "reference_freeze_sha256": "1fccaec3546a74b79aa26fd26fc86dcf8ee2ea26f347891e90ffe021902ac870",
+  "reference_protocol_sha256": "a5e8a5f97bbb11aa8983426fea4c9d6e69ef0df697f5e07e0e7d5023fe83f4c4",
+  "reference_scaler_sha256": "2cdff96a0a403d717bb32f4adebb2055c4226e22ae90a036ec29932316f412df",
+  "relation_order": [
+    "spatial",
+    "climatology",
+    "koppen"
+  ],
+  "seeds": [
+    42,
+    7,
+    123,
+    2024,
+    99
+  ],
+  "shuffle": "local generator seed*100000+epoch",
+  "spatial_bandwidth_km": 527.418454700304,
+  "test_evaluated": false,
+  "timexer_sha": "76011909357972bd55a27adba2e1be994d81b327",
+  "train": "2022-01-01/2023-12-31",
+  "validation": "2024-01-01/2024-06-30",
+  "validation_exploratory": true,
+  "variants": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5"
+  ],
+  "version": "v1.0"
+}

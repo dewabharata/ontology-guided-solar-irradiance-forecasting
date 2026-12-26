@@ -1,0 +1,41 @@
+{
+  "git_sha": "76011909357972bd55a27adba2e1be994d81b327",
+  "config": {
+    "seed": 42,
+    "seq_len": 30,
+    "pred_len": 1,
+    "patch_len": 5,
+    "d_model": 64,
+    "n_heads": 4,
+    "e_layers": 2,
+    "d_ff": 128,
+    "dropout": 0.1,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 128,
+    "max_epochs": 25,
+    "patience": 5,
+    "fusion_hidden": 32,
+    "fusion_weight": 0.1,
+    "num_workers": 0,
+    "use_norm": 0
+  },
+  "features": [
+    "spatial__neighbor_mean__meanDailyTemperature",
+    "spatial__neighbor_mean__meanDailyPrecipitation",
+    "spatial__neighbor_mean__annualizedPrecipitationMm",
+    "spatial__neighbor_mean__monthlyRainfallCoefficientOfVariation",
+    "spatial__neighbor_mean__monthlyRainfallPeakToTroughMm",
+    "spatial__neighbor_mean__annual_rainfall_harmonic_amplitude_mm",
+    "spatial__neighbor_mean__semiannual_rainfall_harmonic_amplitude_mm",
+    "spatial__neighbor_mean__semiannual_annual_ratio",
+    "spatial__degree",
+    "spatial__isolated",
+    "spatial__same_koppen_neighbor_fraction"
+  ],
+  "source": "/content/drive/MyDrive/Colab Notebooks/Solar_Irradiance_Ontology_Forecasting/01_Data/Raw_OpenMeteo/02_data.zip::02_data/processed/timexer_daily_long_unscaled.csv",
+  "training_rows": 17520,
+  "ontology_bmkg": "NOT_INCLUDED",
+  "static_features_calibrated_through": "2023-12-31",
+  "test_unlocked": false
+}

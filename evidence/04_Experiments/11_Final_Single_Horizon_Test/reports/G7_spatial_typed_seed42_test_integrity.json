@@ -1,0 +1,11 @@
+{
+  "arm": "G7_spatial_typed",
+  "seed": 42,
+  "protocol_sha256": "7a8482e2d6acba70e75937065fd6a3c94e646d760dc65eda5258b9300b800e49",
+  "checkpoint_sha256": "9227ff659b3abb05541f79935b01f61287b30798878ff5f150949a807e930df1",
+  "prediction_sha256": "6a432e5534366a3b0bb387250757d338c314a4fa06ebd5b2a62cfa43136d0da0",
+  "rows": 4416,
+  "snapshot": 24,
+  "graph_cutoff": "2023-12-31",
+  "computed_utc": "2026-10-14T07:02:12.042362+00:00"
+}

@@ -1,0 +1,48 @@
+{
+  "artifact_manifest_sha256": "4f20ac9ace20ede2e5a66ef799a6db8cc4ade22746d3516107674f67e46d45fd",
+  "clean_cases": 3,
+  "fault_cases": 42,
+  "inference_performed": false,
+  "model_selection_performed": false,
+  "primary_intervals": 32,
+  "primary_intervals_favor_spatial": 32,
+  "query_parity": 12,
+  "repository_published": false,
+  "reproduction_inventory_entries": 1290,
+  "run_id": "20261202T074727555518Z",
+  "snapshot_roundtrips": 25,
+  "source_lock_sha256": "8557f13ed723f8f8775a7b304fa827278232455a9a9601dc5531a0e305ebde35",
+  "source_nb21_manifest_sha256": "c2ccc78ce2973275c0f37983741b8e53c4dedabc0cf3d63a34db2a200c2f156d",
+  "status": "COMPLETE",
+  "training_performed": false,
+  "verified_bootstrap_index_arrays": 8,
+  "verified_bootstrap_quantiles": 864,
+  "verified_nb21_manifest_entries": 30,
+  "version": "v1.0",
+  "workflow_detection": [
+    {
+      "clean_accepted": 3,
+      "clean_cases": 3,
+      "detected": 30,
+      "fault_cases": 42,
+      "method": "shacl_accept",
+      "missed": 12
+    },
+    {
+      "clean_accepted": 3,
+      "clean_cases": 3,
+      "detected": 42,
+      "fault_cases": 42,
+      "method": "rdf_full_accept",
+      "missed": 0
+    },
+    {
+      "clean_accepted": 3,
+      "clean_cases": 3,
+      "detected": 42,
+      "fault_cases": 42,
+      "method": "tabular_full_accept",
+      "missed": 0
+    }
+  ]
+}

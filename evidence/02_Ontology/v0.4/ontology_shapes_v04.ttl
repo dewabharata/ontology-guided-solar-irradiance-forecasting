@@ -1,0 +1,53 @@
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix sf: <https://example.org/indonesia-solar-forecast-ontology#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+sf:LocationShape a sh:NodeShape ;
+    sh:property sf:ShapeProperty_0,
+        sf:ShapeProperty_1,
+        sf:ShapeProperty_2 ;
+    sh:targetClass sf:Location .
+
+sf:TrainingProfileShape a sh:NodeShape ;
+    sh:property sf:ShapeProperty_3,
+        sf:ShapeProperty_4,
+        sf:ShapeProperty_5,
+        sf:ShapeProperty_6,
+        sf:ShapeProperty_7 ;
+    sh:targetClass sf:TrainingPeriodClimatology .
+
+sf:ShapeProperty_0 sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path sf:locationID .
+
+sf:ShapeProperty_1 sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path geo:hasGeometry .
+
+sf:ShapeProperty_2 sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path sf:hasTrainingClimatology .
+
+sf:ShapeProperty_3 sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path sf:trainingRecords .
+
+sf:ShapeProperty_4 sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path sf:monthlyRainfallCoefficientOfVariation .
+
+sf:ShapeProperty_5 sh:datatype xsd:date ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path sf:trainingStartDate .
+
+sf:ShapeProperty_6 sh:datatype xsd:date ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path sf:trainingEndDate .
+
+sf:ShapeProperty_7 sh:maxCount 12 ;
+    sh:minCount 12 ;
+    sh:path sf:hasMonthlyClimatology .
+

@@ -1,0 +1,12 @@
+{
+  "mapping_rows": 21888,
+  "train_rows": 17520,
+  "validation_rows": 4368,
+  "unique_target_dates": 912,
+  "all_24_node_batches": true,
+  "cutoff_strictly_before_target": true,
+  "max_data_date_not_after_cutoff": true,
+  "validation_frozen_2023_12_31": true,
+  "test_set_excluded": true,
+  "csv_equals_tensor_bitexact_float32": true
+}

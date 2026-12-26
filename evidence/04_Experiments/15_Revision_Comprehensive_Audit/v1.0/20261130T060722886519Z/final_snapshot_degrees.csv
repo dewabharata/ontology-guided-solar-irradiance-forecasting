@@ -1,0 +1,73 @@
+location_id,relation,degree,weighted_degree,city,koppen_class,koppen_spatial_proxy
+LOC001,spatial,3,0.5385068655014038,Banda Aceh,Af,0
+LOC002,spatial,3,0.8860940933227539,Medan,Af,0
+LOC003,spatial,4,0.8934434652328491,Padang,Af,1
+LOC004,spatial,7,2.2701330184936523,Palembang,Af,0
+LOC005,spatial,4,2.4913463592529297,Bandar Lampung,Af,0
+LOC006,spatial,4,2.8854289054870605,Jakarta,Af,0
+LOC007,spatial,4,2.702094316482544,Bandung,Af,0
+LOC008,spatial,4,2.3377573490142822,Semarang,Am,0
+LOC009,spatial,5,2.792469024658203,Surabaya,Aw,0
+LOC010,spatial,3,2.0058250427246094,Denpasar,Af,0
+LOC011,spatial,4,1.9877512454986572,Mataram,Am,0
+LOC012,spatial,4,0.4792461693286896,Kupang,Aw,0
+LOC013,spatial,3,0.7496914863586426,Pontianak,Af,0
+LOC014,spatial,4,2.229945182800293,Palangka Raya,Af,0
+LOC015,spatial,4,2.2276527881622314,Banjarmasin,Af,0
+LOC016,spatial,3,2.0208945274353027,Balikpapan,Af,0
+LOC017,spatial,4,1.6313029527664185,Makassar,Am,0
+LOC018,spatial,4,1.8171536922454834,Palu,Af,0
+LOC019,spatial,3,0.6037865877151489,Manado,Af,0
+LOC020,spatial,5,1.7033028602600098,Kendari,Af,0
+LOC021,spatial,6,0.47913244366645813,Ambon,Af,1
+LOC022,spatial,3,1.0448977947235107,Jayapura,Af,0
+LOC023,spatial,3,1.1888664960861206,Wamena,Cfb,0
+LOC024,spatial,3,0.5981910228729248,Merauke,Aw,0
+LOC001,climatology,6,2.147235155105591,Banda Aceh,Af,0
+LOC002,climatology,6,1.6410162448883057,Medan,Af,0
+LOC003,climatology,4,0.9901735186576843,Padang,Af,1
+LOC004,climatology,8,4.962025165557861,Palembang,Af,0
+LOC005,climatology,7,3.1197664737701416,Bandar Lampung,Af,0
+LOC006,climatology,6,1.6513803005218506,Jakarta,Af,0
+LOC007,climatology,5,0.46343639492988586,Bandung,Af,0
+LOC008,climatology,6,2.112987995147705,Semarang,Am,0
+LOC009,climatology,5,1.4466722011566162,Surabaya,Aw,0
+LOC010,climatology,5,1.2146506309509277,Denpasar,Af,0
+LOC011,climatology,6,1.868912696838379,Mataram,Am,0
+LOC012,climatology,4,0.06048107519745827,Kupang,Aw,0
+LOC013,climatology,8,3.374018669128418,Pontianak,Af,0
+LOC014,climatology,12,6.0279998779296875,Palangka Raya,Af,0
+LOC015,climatology,13,5.271115303039551,Banjarmasin,Af,0
+LOC016,climatology,9,5.612974643707275,Balikpapan,Af,0
+LOC017,climatology,5,2.363452434539795,Makassar,Am,0
+LOC018,climatology,4,1.6056362390518188,Palu,Af,0
+LOC019,climatology,5,2.0175206661224365,Manado,Af,0
+LOC020,climatology,6,3.077714443206787,Kendari,Af,0
+LOC021,climatology,4,0.8186746835708618,Ambon,Af,1
+LOC022,climatology,5,2.8693716526031494,Jayapura,Af,0
+LOC023,climatology,4,0.03957749530673027,Wamena,Cfb,0
+LOC024,climatology,5,0.9452018141746521,Merauke,Aw,0
+LOC001,koppen,16,15.0,Banda Aceh,Af,0
+LOC002,koppen,16,15.0,Medan,Af,0
+LOC003,koppen,16,8.0,Padang,Af,1
+LOC004,koppen,16,15.0,Palembang,Af,0
+LOC005,koppen,16,15.0,Bandar Lampung,Af,0
+LOC006,koppen,16,15.0,Jakarta,Af,0
+LOC007,koppen,16,15.0,Bandung,Af,0
+LOC008,koppen,2,2.0,Semarang,Am,0
+LOC009,koppen,2,2.0,Surabaya,Aw,0
+LOC010,koppen,16,15.0,Denpasar,Af,0
+LOC011,koppen,2,2.0,Mataram,Am,0
+LOC012,koppen,2,2.0,Kupang,Aw,0
+LOC013,koppen,16,15.0,Pontianak,Af,0
+LOC014,koppen,16,15.0,Palangka Raya,Af,0
+LOC015,koppen,16,15.0,Banjarmasin,Af,0
+LOC016,koppen,16,15.0,Balikpapan,Af,0
+LOC017,koppen,2,2.0,Makassar,Am,0
+LOC018,koppen,16,15.0,Palu,Af,0
+LOC019,koppen,16,15.0,Manado,Af,0
+LOC020,koppen,16,15.0,Kendari,Af,0
+LOC021,koppen,16,8.0,Ambon,Af,1
+LOC022,koppen,16,15.0,Jayapura,Af,0
+LOC023,koppen,0,0.0,Wamena,Cfb,0
+LOC024,koppen,2,2.0,Merauke,Aw,0

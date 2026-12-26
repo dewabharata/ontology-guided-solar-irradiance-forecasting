@@ -1,0 +1,99 @@
+{
+  "notebook": "10b",
+  "status": "ABLATION_COMPLETE",
+  "updated_utc": "2026-10-12T09:01:00.344010+00:00",
+  "referenced_notebook": "10",
+  "reference_arms": [
+    "G0",
+    "G2",
+    "G5",
+    "G7_spatial_typed",
+    "G6_p0"
+  ],
+  "reference_runs_verified": 25,
+  "new_arms": [
+    "G8_no_clim",
+    "G9_no_koppen",
+    "G6_p1",
+    "G6_p2"
+  ],
+  "selected_arms": [
+    "G8_no_clim",
+    "G9_no_koppen",
+    "G6_p1",
+    "G6_p2"
+  ],
+  "seeds": [
+    42,
+    7,
+    123,
+    2024,
+    99
+  ],
+  "selected_seeds": [
+    42,
+    7,
+    123,
+    2024,
+    99
+  ],
+  "completed_arms": [
+    "G0",
+    "G2",
+    "G5",
+    "G7_spatial_typed",
+    "G6_p0",
+    "G8_no_clim",
+    "G9_no_koppen",
+    "G6_p1",
+    "G6_p2"
+  ],
+  "train_dates": "2022-01-31 to 2023-12-31",
+  "validation_dates": "2024-01-01 to 2024-06-30",
+  "validation_n": 4368,
+  "data_sha256": "53227cef9325d1ae8535d89c067e40b3b6e68e70d3ad48ee3ed6c1a6ef70715f",
+  "graph_sha256": "ec1f49b3f8c062b45462683a521c68dfffa989dae802b763ceb24780d32467af",
+  "timexer_commit": "76011909357972bd55a27adba2e1be994d81b327",
+  "model_config": {
+    "seq_len": 30,
+    "pred_len": 1,
+    "patch_len": 5,
+    "d_model": 64,
+    "n_heads": 4,
+    "e_layers": 2,
+    "d_ff": 128,
+    "dropout": 0.1,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "batch_days": 8,
+    "max_epochs": 25,
+    "patience": 5,
+    "fusion_hidden": 32,
+    "graph_hidden": 32,
+    "graph_heads": 2,
+    "residual_weight": 0.1,
+    "use_norm": 0
+  },
+  "graph_relations": [
+    "spatial",
+    "climatology",
+    "koppen"
+  ],
+  "locked_test": true,
+  "run_final_test": false,
+  "validation_snapshot_cutoff": "2023-12-31",
+  "tests": [
+    "G5 - G8 conditional climatology addition",
+    "G5 - G9 conditional Koppen addition",
+    "G5 - G7 both semantic relations addition",
+    "G5 vs three per-seed permuted adjacency placebos"
+  ],
+  "limitations": [
+    "These are validation-selected models; all statistical intervals are exploratory.",
+    "Disabled relations still have learned self-representation and softmax gate parameters.",
+    "The GNN may learn different weights after retraining; differences are conditional ablations not additive causal effects.",
+    "Three placebo graph permutations for each seed are not 15 independent seeds.",
+    "RDF derived OWL2 DL logical view consistency does not assert original canonical RDF is OWL2 DL compliant.",
+    "Validation climate graph frozen on 2023-12-31; July-Dec 2024 locked test never loaded."
+  ]
+}

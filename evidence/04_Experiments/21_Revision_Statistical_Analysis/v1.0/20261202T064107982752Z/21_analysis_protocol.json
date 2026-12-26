@@ -1,0 +1,414 @@
+{
+  "actual_tolerance": {
+    "independent_test_2025": 1e-07,
+    "validation_2024": 0.0002
+  },
+  "analysis_code_sha256": "48337da7e55a59f3b9bc5480346ce185ff5e093de9ec2bb0563b721b88e29839",
+  "bootstrap": {
+    "block_lengths": [
+      3,
+      7,
+      14,
+      28
+    ],
+    "interval": "percentile 95%, marginal unadjusted",
+    "method": "paired noncircular moving blocks of target dates; all 24 sites jointly; paired seeds fixed",
+    "primary_block_length": 7,
+    "random_seed": 20261202,
+    "replicates": 2000,
+    "rmse": "within seed then average"
+  },
+  "confidence_interval_scope": "conditional on fixed sites and fitted seeds; marginal unadjusted intervals",
+  "contrasts": [
+    {
+      "backbone": "LSTM",
+      "first": "B3",
+      "role": "PRIMARY",
+      "second": "B2"
+    },
+    {
+      "backbone": "LSTM",
+      "first": "B3",
+      "role": "SECONDARY",
+      "second": "B1"
+    },
+    {
+      "backbone": "LSTM",
+      "first": "B3",
+      "role": "SECONDARY",
+      "second": "B0"
+    },
+    {
+      "backbone": "LSTM",
+      "first": "B1",
+      "role": "SECONDARY",
+      "second": "B0"
+    },
+    {
+      "backbone": "LSTM",
+      "first": "B2",
+      "role": "SECONDARY",
+      "second": "B0"
+    },
+    {
+      "backbone": "LSTM",
+      "first": "B3",
+      "role": "SECONDARY",
+      "second": "P0"
+    },
+    {
+      "backbone": "LSTM",
+      "first": "B3",
+      "role": "SECONDARY",
+      "second": "P1"
+    },
+    {
+      "backbone": "BiLSTM",
+      "first": "B3",
+      "role": "PRIMARY",
+      "second": "B2"
+    },
+    {
+      "backbone": "BiLSTM",
+      "first": "B3",
+      "role": "SECONDARY",
+      "second": "B1"
+    },
+    {
+      "backbone": "BiLSTM",
+      "first": "B3",
+      "role": "SECONDARY",
+      "second": "B0"
+    },
+    {
+      "backbone": "BiLSTM",
+      "first": "B1",
+      "role": "SECONDARY",
+      "second": "B0"
+    },
+    {
+      "backbone": "BiLSTM",
+      "first": "B2",
+      "role": "SECONDARY",
+      "second": "B0"
+    },
+    {
+      "backbone": "BiLSTM",
+      "first": "B3",
+      "role": "SECONDARY",
+      "second": "P0"
+    },
+    {
+      "backbone": "BiLSTM",
+      "first": "B3",
+      "role": "SECONDARY",
+      "second": "P1"
+    },
+    {
+      "backbone": "iTransformerStyle",
+      "first": "B3",
+      "role": "PRIMARY",
+      "second": "B2"
+    },
+    {
+      "backbone": "iTransformerStyle",
+      "first": "B3",
+      "role": "SECONDARY",
+      "second": "B1"
+    },
+    {
+      "backbone": "iTransformerStyle",
+      "first": "B3",
+      "role": "SECONDARY",
+      "second": "B0"
+    },
+    {
+      "backbone": "iTransformerStyle",
+      "first": "B1",
+      "role": "SECONDARY",
+      "second": "B0"
+    },
+    {
+      "backbone": "iTransformerStyle",
+      "first": "B2",
+      "role": "SECONDARY",
+      "second": "B0"
+    },
+    {
+      "backbone": "iTransformerStyle",
+      "first": "B3",
+      "role": "SECONDARY",
+      "second": "P0"
+    },
+    {
+      "backbone": "iTransformerStyle",
+      "first": "B3",
+      "role": "SECONDARY",
+      "second": "P1"
+    },
+    {
+      "backbone": "TimeXer",
+      "first": "B3",
+      "role": "PRIMARY",
+      "second": "B2"
+    },
+    {
+      "backbone": "TimeXer",
+      "first": "B3",
+      "role": "SECONDARY",
+      "second": "B1"
+    },
+    {
+      "backbone": "TimeXer",
+      "first": "B3",
+      "role": "SECONDARY",
+      "second": "B0"
+    },
+    {
+      "backbone": "TimeXer",
+      "first": "B1",
+      "role": "SECONDARY",
+      "second": "B0"
+    },
+    {
+      "backbone": "TimeXer",
+      "first": "B2",
+      "role": "SECONDARY",
+      "second": "B0"
+    },
+    {
+      "backbone": "TimeXer",
+      "first": "B3",
+      "role": "SECONDARY",
+      "second": "P0"
+    },
+    {
+      "backbone": "TimeXer",
+      "first": "B3",
+      "role": "SECONDARY",
+      "second": "P1"
+    },
+    {
+      "backbone": "LSTM",
+      "first": "B3",
+      "role": "SECONDARY_EXPLORATORY",
+      "second": "G1"
+    },
+    {
+      "backbone": "LSTM",
+      "first": "B3",
+      "role": "SECONDARY_EXPLORATORY",
+      "second": "G2"
+    },
+    {
+      "backbone": "LSTM",
+      "first": "B3",
+      "role": "SECONDARY_EXPLORATORY",
+      "second": "G3"
+    },
+    {
+      "backbone": "LSTM",
+      "first": "G4",
+      "role": "SECONDARY_EXPLORATORY",
+      "second": "B3"
+    },
+    {
+      "backbone": "LSTM",
+      "first": "G4",
+      "role": "SECONDARY_EXPLORATORY",
+      "second": "G5"
+    },
+    {
+      "backbone": "LSTM",
+      "first": "G5",
+      "role": "SECONDARY_EXPLORATORY",
+      "second": "B3"
+    },
+    {
+      "backbone": "LSTM",
+      "first": "S0",
+      "role": "SECONDARY_EXPLORATORY",
+      "second": "B3"
+    },
+    {
+      "backbone": "LSTM",
+      "first": "S0",
+      "role": "SECONDARY_EXPLORATORY",
+      "second": "G1"
+    },
+    {
+      "backbone": "LSTM",
+      "first": "S0",
+      "role": "SECONDARY_EXPLORATORY",
+      "second": "G2"
+    },
+    {
+      "backbone": "LSTM",
+      "first": "S0",
+      "role": "SECONDARY_EXPLORATORY",
+      "second": "G3"
+    },
+    {
+      "backbone": "TimeXer",
+      "first": "B3",
+      "role": "SECONDARY_EXPLORATORY",
+      "second": "G1"
+    },
+    {
+      "backbone": "TimeXer",
+      "first": "B3",
+      "role": "SECONDARY_EXPLORATORY",
+      "second": "G2"
+    },
+    {
+      "backbone": "TimeXer",
+      "first": "B3",
+      "role": "SECONDARY_EXPLORATORY",
+      "second": "G3"
+    },
+    {
+      "backbone": "TimeXer",
+      "first": "G4",
+      "role": "SECONDARY_EXPLORATORY",
+      "second": "B3"
+    },
+    {
+      "backbone": "TimeXer",
+      "first": "G4",
+      "role": "SECONDARY_EXPLORATORY",
+      "second": "G5"
+    },
+    {
+      "backbone": "TimeXer",
+      "first": "G5",
+      "role": "SECONDARY_EXPLORATORY",
+      "second": "B3"
+    },
+    {
+      "backbone": "TimeXer",
+      "first": "S0",
+      "role": "SECONDARY_EXPLORATORY",
+      "second": "B3"
+    },
+    {
+      "backbone": "TimeXer",
+      "first": "S0",
+      "role": "SECONDARY_EXPLORATORY",
+      "second": "G1"
+    },
+    {
+      "backbone": "TimeXer",
+      "first": "S0",
+      "role": "SECONDARY_EXPLORATORY",
+      "second": "G2"
+    },
+    {
+      "backbone": "TimeXer",
+      "first": "S0",
+      "role": "SECONDARY_EXPLORATORY",
+      "second": "G3"
+    }
+  ],
+  "environment": {
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "python": "3.13.18"
+  },
+  "inference_performed": false,
+  "metric_tolerance": {
+    "independent_test_2025": 1e-08,
+    "validation_2024": 2e-06
+  },
+  "model_selection_performed": false,
+  "node_metadata_sha256": "3d063dd0d810a5411d28982de7cf8e1d37428a0cf96485640070b183253b08b5",
+  "run_id": "20261202T064107982752Z",
+  "seed_resampling": false,
+  "source_eval_freeze_sha256": "7556a81d9a7ef057a7e35e072a7ffc76cda421c1b51da7e9957e905db5a3bca7",
+  "source_eval_lock_sha256": "8557f13ed723f8f8775a7b304fa827278232455a9a9601dc5531a0e305ebde35",
+  "source_eval_run": "20261202T010456104696Z",
+  "source_release_sha256": "dc0fc3fee3bfda084e2bd89c854c93e9f54355aca39c753f6876624c74b6d877",
+  "source_status_sha256": "66756aaf7f205b357fb8c1d14da87a93f11defc36e227dfbbea9cbeee732b3a7",
+  "subgroups": "POST_LOCK_DESCRIPTIVE",
+  "training_performed": false,
+  "validation_freezes": {
+    "16": "1fccaec3546a74b79aa26fd26fc86dcf8ee2ea26f347891e90ffe021902ac870",
+    "18": "37a320f09b0117bd15d8ab281c5713741379f74adb2862e0173313bc1b9813a3",
+    "19": "10a9ec160b9523528211689a446dcbca3b64ee5a4f84a68974a73fe4857af925"
+  },
+  "validation_label": "EXPLORATORY",
+  "validation_only_additional_contrasts": [
+    {
+      "backbone": "LSTM",
+      "first": "S1",
+      "role": "EXPLORATORY_SENSITIVITY",
+      "second": "S0"
+    },
+    {
+      "backbone": "LSTM",
+      "first": "S2",
+      "role": "EXPLORATORY_SENSITIVITY",
+      "second": "S0"
+    },
+    {
+      "backbone": "LSTM",
+      "first": "S3",
+      "role": "EXPLORATORY_SENSITIVITY",
+      "second": "S0"
+    },
+    {
+      "backbone": "LSTM",
+      "first": "S4",
+      "role": "EXPLORATORY_SENSITIVITY",
+      "second": "S0"
+    },
+    {
+      "backbone": "LSTM",
+      "first": "S5",
+      "role": "EXPLORATORY_SENSITIVITY",
+      "second": "S0"
+    },
+    {
+      "backbone": "LSTM",
+      "first": "S5",
+      "role": "EXPLORATORY_SENSITIVITY",
+      "second": "G4"
+    },
+    {
+      "backbone": "TimeXer",
+      "first": "S1",
+      "role": "EXPLORATORY_SENSITIVITY",
+      "second": "S0"
+    },
+    {
+      "backbone": "TimeXer",
+      "first": "S2",
+      "role": "EXPLORATORY_SENSITIVITY",
+      "second": "S0"
+    },
+    {
+      "backbone": "TimeXer",
+      "first": "S3",
+      "role": "EXPLORATORY_SENSITIVITY",
+      "second": "S0"
+    },
+    {
+      "backbone": "TimeXer",
+      "first": "S4",
+      "role": "EXPLORATORY_SENSITIVITY",
+      "second": "S0"
+    },
+    {
+      "backbone": "TimeXer",
+      "first": "S5",
+      "role": "EXPLORATORY_SENSITIVITY",
+      "second": "S0"
+    },
+    {
+      "backbone": "TimeXer",
+      "first": "S5",
+      "role": "EXPLORATORY_SENSITIVITY",
+      "second": "G4"
+    }
+  ],
+  "version": "v1.0"
+}

@@ -1,0 +1,25 @@
+location_id,city,koppen_class,koppen_spatial_proxy
+LOC001,Banda Aceh,Af,0
+LOC002,Medan,Af,0
+LOC003,Padang,Af,1
+LOC004,Palembang,Af,0
+LOC005,Bandar Lampung,Af,0
+LOC006,Jakarta,Af,0
+LOC007,Bandung,Af,0
+LOC008,Semarang,Am,0
+LOC009,Surabaya,Aw,0
+LOC010,Denpasar,Af,0
+LOC011,Mataram,Am,0
+LOC012,Kupang,Aw,0
+LOC013,Pontianak,Af,0
+LOC014,Palangka Raya,Af,0
+LOC015,Banjarmasin,Af,0
+LOC016,Balikpapan,Af,0
+LOC017,Makassar,Am,0
+LOC018,Palu,Af,0
+LOC019,Manado,Af,0
+LOC020,Kendari,Af,0
+LOC021,Ambon,Af,1
+LOC022,Jayapura,Af,0
+LOC023,Wamena,Cfb,0
+LOC024,Merauke,Aw,0

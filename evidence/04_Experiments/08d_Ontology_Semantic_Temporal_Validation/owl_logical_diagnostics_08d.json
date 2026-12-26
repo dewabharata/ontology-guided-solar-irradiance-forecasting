@@ -1,0 +1,6 @@
+{
+  "direct_explicit_clashes": [],
+  "owl_2_dl_full_consistency": "NOT_RUN",
+  "reasoner": "NOT_RUN",
+  "note": "No complete OWL 2 DL reasoning performed. SHACL is reported separately."
+}

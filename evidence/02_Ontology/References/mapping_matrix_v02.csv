@@ -1,0 +1,47 @@
+v02_term,kind,candidate_source,candidate_external_term,reuse_decision,confidence,verification_status
+ClimateClassificationStatus,Class,Local / SKOS,No direct class equivalent,RETAIN provenance/validation status,High,Representative vocabulary or property verified; mapping not asserted
+ClimateZone,Class,SWEET / domain scheme,Exact class IRI pending,RETAIN local classification scheme; link external scheme separately,Medium,External IRIs pending verification
+DailyObservationRecord,Class,SOSA/SSN,sosa:Observation OR sosa:ObservationCollection,CONDITIONAL: row semantics must be checked,High,Representative vocabulary or property verified; mapping not asserted
+ERA5GridPoint,Class,GeoSPARQL; SOSA,geo:Feature; sosa:FeatureOfInterest,EXTEND; distinguish grid and requested point,High,Representative vocabulary or property verified; mapping not asserted
+EvidenceSource,Class,Dublin Core; PROV-O (additional),dcterms:source; prov:Entity,"REUSE source metadata, not equivalent class by default",Medium,Representative vocabulary or property verified; mapping not asserted
+ForecastingExperiment,Class,SF-ONT,No verified published OWL IRI,CONCEPTUAL reuse; retain local until artifact verified,Medium,External IRIs pending verification
+GeographicRegion,Class,GeoSPARQL,geo:Feature,ALIGN if boundary/geometry known,High,Representative vocabulary or property verified; mapping not asserted
+KnowledgeAssertion,Class,PROV-O (additional),prov:Entity,EXTEND to support assertion provenance,Medium,Representative vocabulary or property verified; mapping not asserted
+LatitudeBand,Class,Local,No standard exact class,RETAIN local derived categorical indicator,High,Representative vocabulary or property verified; mapping not asserted
+Location,Class,GeoSPARQL,geo:Feature,ALIGN as subclass only if modeled as a geographic feature,High,Representative vocabulary or property verified; mapping not asserted
+MeteorologicalVariable,Class,SOSA/SSN; SWEET,sosa:ObservableProperty (2017); sosa:Property (2026 draft),REUSE general property; SWEET individual terms need exact URI validation,High,Representative vocabulary or property verified; mapping not asserted
+MonsoonRegime,Class,SWEET,Exact class IRI pending,RETAIN pending term-level mapping,Medium,External IRIs pending verification
+RainfallPattern,Class,Domain-specific BMKG,No verified exact match,RETAIN; distinguish from Köppen,High,External IRIs pending verification
+SolarRadiationVariable,Class,SOSA/SSN; SWEET,sosa:ObservableProperty (2017); sosa:Property (2026 draft),EXTEND specific variable and daily aggregation; SWEET exact URI pending,High,Representative vocabulary or property verified; mapping not asserted
+SpatialNeighborhood,Class,GeoSPARQL + local,geo:Feature / geometry; custom KNN relation,RETAIN ranking/distances as derived observations,High,Representative vocabulary or property verified; mapping not asserted
+TopographicCharacteristic,Class,ENVO; SWEET,Exact class IRI pending,CANDIDATE alignment only,Medium,External IRIs pending verification
+WeatherCondition,Class,SWEET,Exact class IRI pending,CANDIDATE alignment,Medium,External IRIs pending verification
+belongsToRegion,ObjectProperty,Local / no verified matching vocabulary,None confirmed,RETAIN local pending term-level review,Pending,Representative vocabulary or property verified; mapping not asserted
+experiencesMonsoonRegime,ObjectProperty,Local / no verified matching vocabulary,None confirmed,RETAIN local pending term-level review,Pending,Representative vocabulary or property verified; mapping not asserted
+hasClimateEvidence,ObjectProperty,Local / no verified matching vocabulary,None confirmed,RETAIN local pending term-level review,Pending,Representative vocabulary or property verified; mapping not asserted
+hasClimateZone,ObjectProperty,SWEET / local,No verified exact predicate,RETAIN; document classification scheme,Medium,External IRIs pending verification
+hasGridPoint,ObjectProperty,SOSA/SSN + local,No direct exact predicate,RETAIN relation + explicit grid provenance,High,Representative vocabulary or property verified; mapping not asserted
+hasLatitudeBand,ObjectProperty,Local / no verified matching vocabulary,None confirmed,RETAIN local pending term-level review,Pending,Representative vocabulary or property verified; mapping not asserted
+hasMeteorologicalVariable,ObjectProperty,SOSA/SSN,sosa:observedProperty (only Observation subject),REMAP only when subject is observation; not arbitrary dataset,High,Representative vocabulary or property verified; mapping not asserted
+hasRainfallPattern,ObjectProperty,Domain-specific BMKG,No verified exact predicate,RETAIN with evidence provenance,High,External IRIs pending verification
+hasStudyLocation,ObjectProperty,Local / no verified matching vocabulary,None confirmed,RETAIN local pending term-level review,Pending,Representative vocabulary or property verified; mapping not asserted
+hasTopographicCharacteristic,ObjectProperty,Local / no verified matching vocabulary,None confirmed,RETAIN local pending term-level review,Pending,Representative vocabulary or property verified; mapping not asserted
+mayBeAssociatedWith,ObjectProperty,Local hypothesis,No warranted equivalence,RETAIN and qualify evidence,High,Representative vocabulary or property verified; mapping not asserted
+mayInfluence,ObjectProperty,Local hypothesis,No warranted equivalence,RETAIN and qualify evidence; do not assert causal semantics,High,Representative vocabulary or property verified; mapping not asserted
+nearestGridLocation,ObjectProperty,GeoSPARQL + local,No exact GeoSPARQL predicate,RETAIN custom nearest relation,High,Representative vocabulary or property verified; mapping not asserted
+absoluteLatitude,DatatypeProperty,Local / no verified matching vocabulary,None confirmed,RETAIN local pending term-level review,Pending,Representative vocabulary or property verified; mapping not asserted
+climateClassificationStatus,DatatypeProperty,Local / no verified matching vocabulary,None confirmed,RETAIN local pending term-level review,Pending,Representative vocabulary or property verified; mapping not asserted
+datasetColumn,DatatypeProperty,Local / no verified matching vocabulary,None confirmed,RETAIN local pending term-level review,Pending,Representative vocabulary or property verified; mapping not asserted
+datasetRegion,DatatypeProperty,Local / no verified matching vocabulary,None confirmed,RETAIN local pending term-level review,Pending,Representative vocabulary or property verified; mapping not asserted
+distanceToNearestGridKm,DatatypeProperty,Local / no verified matching vocabulary,None confirmed,RETAIN local pending term-level review,Pending,Representative vocabulary or property verified; mapping not asserted
+gridProvenance,DatatypeProperty,Local / no verified matching vocabulary,None confirmed,RETAIN local pending term-level review,Pending,Representative vocabulary or property verified; mapping not asserted
+isDuplicateGrid,DatatypeProperty,Local / no verified matching vocabulary,None confirmed,RETAIN local pending term-level review,Pending,Representative vocabulary or property verified; mapping not asserted
+latitudeGrid,DatatypeProperty,GeoSPARQL,geo:hasGeometry / geo:asWKT,EXTEND with WKT geometry; keep numeric field convenience,High,Representative vocabulary or property verified; mapping not asserted
+latitudeRequested,DatatypeProperty,GeoSPARQL,geo:hasGeometry / geo:asWKT,EXTEND requested-point WKT,High,Representative vocabulary or property verified; mapping not asserted
+locationID,DatatypeProperty,Local / no verified matching vocabulary,None confirmed,RETAIN local pending term-level review,Pending,Representative vocabulary or property verified; mapping not asserted
+longitudeGrid,DatatypeProperty,GeoSPARQL,geo:hasGeometry / geo:asWKT,EXTEND with WKT geometry; keep numeric field convenience,High,Representative vocabulary or property verified; mapping not asserted
+longitudeRequested,DatatypeProperty,GeoSPARQL,geo:hasGeometry / geo:asWKT,EXTEND requested-point WKT,High,Representative vocabulary or property verified; mapping not asserted
+nearestNeighborCount,DatatypeProperty,Local / no verified matching vocabulary,None confirmed,RETAIN local pending term-level review,Pending,Representative vocabulary or property verified; mapping not asserted
+patternAssignmentBasis,DatatypeProperty,Local / no verified matching vocabulary,None confirmed,RETAIN local pending term-level review,Pending,Representative vocabulary or property verified; mapping not asserted
+relationshipEvidence,DatatypeProperty,Local / no verified matching vocabulary,None confirmed,RETAIN local pending term-level review,Pending,Representative vocabulary or property verified; mapping not asserted
+unitText,DatatypeProperty,QUDT (additional),qudt:unit (candidate),"REPLACE free text gradually, validate exact unit IRI",Medium,Representative vocabulary or property verified; mapping not asserted

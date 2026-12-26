@@ -1,0 +1,88 @@
+{
+  "version": "08c_v1",
+  "generated_utc": "2026-10-10T16:56:02.747769+00:00",
+  "sources": {
+    "geography": "/content/drive/MyDrive/Colab Notebooks/Solar_Irradiance_Ontology_Forecasting/04_Experiments/07b_Ontology_Feature_Refinement/features_geographic_imputed_24.csv",
+    "refined_features": "/content/drive/MyDrive/Colab Notebooks/Solar_Irradiance_Ontology_Forecasting/04_Experiments/07b_Ontology_Feature_Refinement/ontology_features_refined_24.csv",
+    "era5": "/content/drive/MyDrive/Colab Notebooks/Solar_Irradiance_Ontology_Forecasting/01_Data/Raw_OpenMeteo/02_data.zip::02_data/processed/era5_daily_24locations_validated.csv"
+  },
+  "n_locations": 24,
+  "train_date_min": "2022-01-01",
+  "train_date_max": "2023-12-31",
+  "graph_statistics": {
+    "spatial": {
+      "symmetric": true,
+      "zero_diagonal": true,
+      "nonnegative": true,
+      "finite": true,
+      "undirected_edges": 47,
+      "isolated_nodes": [],
+      "min_degree": 3,
+      "max_degree": 7
+    },
+    "climatology": {
+      "symmetric": true,
+      "zero_diagonal": true,
+      "nonnegative": true,
+      "finite": true,
+      "undirected_edges": 74,
+      "isolated_nodes": [],
+      "min_degree": 4,
+      "max_degree": 13
+    },
+    "koppen": {
+      "symmetric": true,
+      "zero_diagonal": true,
+      "nonnegative": true,
+      "finite": true,
+      "undirected_edges": 142,
+      "isolated_nodes": [
+        "LOC023"
+      ],
+      "min_degree": 0,
+      "max_degree": 16
+    },
+    "typed_hybrid_combined": {
+      "symmetric": true,
+      "zero_diagonal": true,
+      "nonnegative": true,
+      "finite": true,
+      "undirected_edges": 177,
+      "isolated_nodes": [],
+      "min_degree": 6,
+      "max_degree": 21
+    }
+  },
+  "spatial_k": 3,
+  "climatology_k": 4,
+  "spatial_kernel_bandwidth_km": 527.418454700304,
+  "climate_kernel_bandwidth": 3.606494359059414,
+  "typed_hybrid_weights": {
+    "spatial": 0.35,
+    "climatology": 0.45,
+    "koppen": 0.2
+  },
+  "proxy_koppen_nodes": [
+    "LOC003",
+    "LOC021"
+  ],
+  "bmkg_zom": "NOT_INCLUDED",
+  "target_used_for_graph": false,
+  "locked_test_used_for_graph": false,
+  "static_training_descriptors_time_causal_for_early_training": "NO",
+  "causal_graph_demo": {
+    "early": {
+      "status": "INSUFFICIENT_HISTORY",
+      "min_observations": 31,
+      "origin": "2022-02-01 00:00:00"
+    },
+    "late": {
+      "status": "TIME_CAUSAL_TRAIN_ONLY",
+      "origin": "2023-07-01 00:00:00",
+      "history_end": "2023-06-30",
+      "minimum_observations": 546
+    }
+  },
+  "full_owl_2_dl_reasoning": "NOT_RUN",
+  "shacl_revalidation": "NOT_RUN_08c_PREVIOUS_07_RESULTS_ONLY"
+}

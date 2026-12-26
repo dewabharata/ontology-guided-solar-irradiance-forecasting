@@ -1,0 +1,14 @@
+[
+  {
+    "negative_control": "weight_above_one",
+    "shacl_rejected": true
+  },
+  {
+    "negative_control": "self_edge",
+    "shacl_rejected": true
+  },
+  {
+    "negative_control": "invalid_relation",
+    "shacl_rejected": true
+  }
+]

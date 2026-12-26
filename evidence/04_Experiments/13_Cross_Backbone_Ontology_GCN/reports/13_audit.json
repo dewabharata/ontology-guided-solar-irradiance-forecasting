@@ -1,0 +1,54 @@
+{
+  "notebook": "13",
+  "status": "POSTHOC_EXPLORATORY_COMPLETE",
+  "arms": [
+    "LSTM_B0",
+    "LSTM_S",
+    "LSTM_SK",
+    "BiLSTM_B0",
+    "BiLSTM_S",
+    "BiLSTM_SK",
+    "iTransformerStyle_B0",
+    "iTransformerStyle_S",
+    "iTransformerStyle_SK"
+  ],
+  "seeds": [
+    42,
+    7,
+    123,
+    2024,
+    99
+  ],
+  "completed_arms": [
+    "LSTM_B0",
+    "LSTM_S",
+    "LSTM_SK",
+    "BiLSTM_B0",
+    "BiLSTM_S",
+    "BiLSTM_SK",
+    "iTransformerStyle_B0",
+    "iTransformerStyle_S",
+    "iTransformerStyle_SK"
+  ],
+  "validation_run_count": 45,
+  "date_train": "2022-01-01/2023-12-31",
+  "date_validation": "2024-01-01/2024-06-30",
+  "exposed_test": "2024-07-01/2024-12-31",
+  "test_independent": false,
+  "input_days": 30,
+  "horizon_days": 1,
+  "model_impl": "13_cross_backbone_pytorch_inverted_tokens_v1",
+  "iTransformer_variant": "self_contained_inverted_attention_reimplementation_not_official",
+  "graph_construction": "08d fixed 25 temporal snapshots; validation/test graph=24, cutoff 2023-12-31",
+  "owl_reasoning_at_inference": false,
+  "data_sha256": "53227cef9325d1ae8535d89c067e40b3b6e68e70d3ad48ee3ed6c1a6ef70715f",
+  "graph_sha256": "ec1f49b3f8c062b45462683a521c68dfffa989dae802b763ceb24780d32467af",
+  "posthoc_test_executed": true,
+  "limitations": [
+    "Prior 2024H2 test exposed in Notebook 11; cross-backbone tests on this period are exploratory.",
+    "S and SK are capacity-matched; B0 versus GCN is not capacity-matched.",
+    "iTransformer-style implementation follows inverted-attention design but is not official repository code.",
+    "OWL 2 DL consistency was checked on the normalized derived view, not original canonical RDF.",
+    "Using the same ontology graph does not prove superiority over a spatial graph built without ontology."
+  ]
+}

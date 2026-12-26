@@ -1,0 +1,1559 @@
+{
+  "locked_utc": "2026-12-02T01:04:56.116527+00:00",
+  "plan": {
+    "aggregation": "pooled site-days per seed, then mean and sample SD over seeds",
+    "bootstrap": {
+      "block_lengths": [
+        3,
+        7,
+        14,
+        28
+      ],
+      "interval": "percentile 95%, marginal unadjusted",
+      "method": "paired noncircular moving blocks of target dates; all 24 sites jointly; paired seeds fixed",
+      "primary_block_length": 7,
+      "random_seed": 20261202,
+      "replicates": 2000,
+      "rmse": "within seed then average"
+    },
+    "checkpoint_population": [
+      {
+        "backbone": "LSTM",
+        "seed": 42,
+        "sha256": "676e3d5cd4c4e49bfe9f4b67355221e8b3ecf10de1d374b23b3ce7a68c661046",
+        "source": 16,
+        "tag": "LSTM_B0_seed42",
+        "variant": "B0"
+      },
+      {
+        "backbone": "LSTM",
+        "seed": 7,
+        "sha256": "52c32dbe11873af9d37f411e72ef1d81260787f1fb6c0e271afa45127ef6f08d",
+        "source": 16,
+        "tag": "LSTM_B0_seed7",
+        "variant": "B0"
+      },
+      {
+        "backbone": "LSTM",
+        "seed": 123,
+        "sha256": "ba3a4a5b1ba0b199aafa657b83be7663560d2544774ab4a2df2eabc41d53ef9d",
+        "source": 16,
+        "tag": "LSTM_B0_seed123",
+        "variant": "B0"
+      },
+      {
+        "backbone": "LSTM",
+        "seed": 2024,
+        "sha256": "c805a888903304b062c96084696a8717c40ce71c6f34a08d32e28e1a03bbb471",
+        "source": 16,
+        "tag": "LSTM_B0_seed2024",
+        "variant": "B0"
+      },
+      {
+        "backbone": "LSTM",
+        "seed": 99,
+        "sha256": "26e71ec660e769e6900b1bd09de1a9f9b81453feb6906668a67b66f4579465b6",
+        "source": 16,
+        "tag": "LSTM_B0_seed99",
+        "variant": "B0"
+      },
+      {
+        "backbone": "LSTM",
+        "seed": 42,
+        "sha256": "9f58aecba08be514bb9c8c52504db3a053e9637dea7ee5dca3e80d6f5310c937",
+        "source": 16,
+        "tag": "LSTM_B1_seed42",
+        "variant": "B1"
+      },
+      {
+        "backbone": "LSTM",
+        "seed": 7,
+        "sha256": "fc85adbf5433c90123a453ebab2b1770baec00b5b317962c4275ec9e37e00757",
+        "source": 16,
+        "tag": "LSTM_B1_seed7",
+        "variant": "B1"
+      },
+      {
+        "backbone": "LSTM",
+        "seed": 123,
+        "sha256": "4f44cd2f00477529b6cdf34448b9070240ee6ea1c6c81d27d3d7a7e06fb9ae52",
+        "source": 16,
+        "tag": "LSTM_B1_seed123",
+        "variant": "B1"
+      },
+      {
+        "backbone": "LSTM",
+        "seed": 2024,
+        "sha256": "aad0b625a4895b0f0118b845e1a8aec8a14f62d3fb2e9de5882d3ab2a9d7f041",
+        "source": 16,
+        "tag": "LSTM_B1_seed2024",
+        "variant": "B1"
+      },
+      {
+        "backbone": "LSTM",
+        "seed": 99,
+        "sha256": "fb640bd2e7bea5e8c2cebef7170faca45c7641960aa4583bc98fdd4afb6b627a",
+        "source": 16,
+        "tag": "LSTM_B1_seed99",
+        "variant": "B1"
+      },
+      {
+        "backbone": "LSTM",
+        "seed": 42,
+        "sha256": "a58a20f6c8c517df80c5a7c510dd1569a883b07cbe90a4fc0e6b416bb2ae08f1",
+        "source": 16,
+        "tag": "LSTM_B2_seed42",
+        "variant": "B2"
+      },
+      {
+        "backbone": "LSTM",
+        "seed": 7,
+        "sha256": "cff163f589ea2c9a726b5ac707b6d35b8e66da0960176ae203776db589b56ad7",
+        "source": 16,
+        "tag": "LSTM_B2_seed7",
+        "variant": "B2"
+      },
+      {
+        "backbone": "LSTM",
+        "seed": 123,
+        "sha256": "90c8436a8cfbc0abe79a43381215aeee2f060fa25ed3fad1edcc63a9ebe0f48c",
+        "source": 16,
+        "tag": "LSTM_B2_seed123",
+        "variant": "B2"
+      },
+      {
+        "backbone": "LSTM",
+        "seed": 2024,
+        "sha256": "c7f93ce7d93499fae8129cecb8fb85e828be956d9d562327ecc47770c2747362",
+        "source": 16,
+        "tag": "LSTM_B2_seed2024",
+        "variant": "B2"
+      },
+      {
+        "backbone": "LSTM",
+        "seed": 99,
+        "sha256": "0652c991c0af6f9ec6353e4e354bd2a133bf6f55113860ff01b9a3e89e9089a7",
+        "source": 16,
+        "tag": "LSTM_B2_seed99",
+        "variant": "B2"
+      },
+      {
+        "backbone": "LSTM",
+        "seed": 42,
+        "sha256": "c5e1e4f5fb841be7f00ee950fee2f7a2500ab8abe7683479169aaf0a75fd5e8d",
+        "source": 16,
+        "tag": "LSTM_B3_seed42",
+        "variant": "B3"
+      },
+      {
+        "backbone": "LSTM",
+        "seed": 7,
+        "sha256": "fc90ed9766f34532490ce97a2e53289198cfc29010bbeefdeed6e759a1c1ef03",
+        "source": 16,
+        "tag": "LSTM_B3_seed7",
+        "variant": "B3"
+      },
+      {
+        "backbone": "LSTM",
+        "seed": 123,
+        "sha256": "248e68e450c421ddf2a5965fed77105d69926d7e927ac5dc0c6a38e067f412ae",
+        "source": 16,
+        "tag": "LSTM_B3_seed123",
+        "variant": "B3"
+      },
+      {
+        "backbone": "LSTM",
+        "seed": 2024,
+        "sha256": "635e8f41d20cfc06173a945bde3f48e89a1f1adb8a5f146038e7a45269d81103",
+        "source": 16,
+        "tag": "LSTM_B3_seed2024",
+        "variant": "B3"
+      },
+      {
+        "backbone": "LSTM",
+        "seed": 99,
+        "sha256": "a48b4fb788326540cfc34ab20a825b024c6108fb06bcb34db53a51009c55b511",
+        "source": 16,
+        "tag": "LSTM_B3_seed99",
+        "variant": "B3"
+      },
+      {
+        "backbone": "BiLSTM",
+        "seed": 42,
+        "sha256": "f6acb0b1ad3864758ea697a61be5edce4611a2fbbaa88d34c7ab5e00f5f47fee",
+        "source": 16,
+        "tag": "BiLSTM_B0_seed42",
+        "variant": "B0"
+      },
+      {
+        "backbone": "BiLSTM",
+        "seed": 7,
+        "sha256": "bfc6c841e19e801044f44e53588e8f9fda799ce12f200c274d9e7cec4ccdb578",
+        "source": 16,
+        "tag": "BiLSTM_B0_seed7",
+        "variant": "B0"
+      },
+      {
+        "backbone": "BiLSTM",
+        "seed": 123,
+        "sha256": "da15927ae37c0f520a81d0a9f9fc6463a9952293281d8d8cf86628907271df68",
+        "source": 16,
+        "tag": "BiLSTM_B0_seed123",
+        "variant": "B0"
+      },
+      {
+        "backbone": "BiLSTM",
+        "seed": 2024,
+        "sha256": "7c77879685c069c0c5ae2eaedccbc8822e7a4f42c049d1c579a6d8e2a112af83",
+        "source": 16,
+        "tag": "BiLSTM_B0_seed2024",
+        "variant": "B0"
+      },
+      {
+        "backbone": "BiLSTM",
+        "seed": 99,
+        "sha256": "21a21677d1e59d9e67e7a182a7bc1e1551af434ebb6e679c6ba299bd1666a9bf",
+        "source": 16,
+        "tag": "BiLSTM_B0_seed99",
+        "variant": "B0"
+      },
+      {
+        "backbone": "BiLSTM",
+        "seed": 42,
+        "sha256": "80451df5cf7102a3a0bb02f12f15a015ec6d16fcd6211245501a123f4143fddf",
+        "source": 16,
+        "tag": "BiLSTM_B1_seed42",
+        "variant": "B1"
+      },
+      {
+        "backbone": "BiLSTM",
+        "seed": 7,
+        "sha256": "ebca948fabe19c1718bafbd513ab3daf3584b89b55afbcd6bda98e13b5066b24",
+        "source": 16,
+        "tag": "BiLSTM_B1_seed7",
+        "variant": "B1"
+      },
+      {
+        "backbone": "BiLSTM",
+        "seed": 123,
+        "sha256": "35289861d3e51e244600910e31475d917a7556e6399326d31c93e289a31ff8ed",
+        "source": 16,
+        "tag": "BiLSTM_B1_seed123",
+        "variant": "B1"
+      },
+      {
+        "backbone": "BiLSTM",
+        "seed": 2024,
+        "sha256": "d80b45fd17a750780675ec3121020c31bf46ee1342801d086c341aa81937daa1",
+        "source": 16,
+        "tag": "BiLSTM_B1_seed2024",
+        "variant": "B1"
+      },
+      {
+        "backbone": "BiLSTM",
+        "seed": 99,
+        "sha256": "8f910193656db135e63739b77485690263e832de0e73bfac833b93741a58e7c7",
+        "source": 16,
+        "tag": "BiLSTM_B1_seed99",
+        "variant": "B1"
+      },
+      {
+        "backbone": "BiLSTM",
+        "seed": 42,
+        "sha256": "93a774704b95a1213589abe727828c1ebaca360621ee1cad7d6e91c81b3b07e9",
+        "source": 16,
+        "tag": "BiLSTM_B2_seed42",
+        "variant": "B2"
+      },
+      {
+        "backbone": "BiLSTM",
+        "seed": 7,
+        "sha256": "646dbc62206a3c22ac2b5bd10d0123e01d27b715305f9923af0a99f9f79491cb",
+        "source": 16,
+        "tag": "BiLSTM_B2_seed7",
+        "variant": "B2"
+      },
+      {
+        "backbone": "BiLSTM",
+        "seed": 123,
+        "sha256": "d8b6bc197499129bf3ee05ad99b012fa1a8770ce24b4dccf9cbba0d760d4a5cb",
+        "source": 16,
+        "tag": "BiLSTM_B2_seed123",
+        "variant": "B2"
+      },
+      {
+        "backbone": "BiLSTM",
+        "seed": 2024,
+        "sha256": "7afd1e47e770e45aae55229a1e8814cd17a77ef5756731652d22e9eedb9ace88",
+        "source": 16,
+        "tag": "BiLSTM_B2_seed2024",
+        "variant": "B2"
+      },
+      {
+        "backbone": "BiLSTM",
+        "seed": 99,
+        "sha256": "f497d39f8047389949961fe2b9b566678600dbe2e52ffe0ffe563ed01109b34e",
+        "source": 16,
+        "tag": "BiLSTM_B2_seed99",
+        "variant": "B2"
+      },
+      {
+        "backbone": "BiLSTM",
+        "seed": 42,
+        "sha256": "645f5fca3437a84c64c7960f45acfe9480b28aa440cd71069d5971e4aee4ebe4",
+        "source": 16,
+        "tag": "BiLSTM_B3_seed42",
+        "variant": "B3"
+      },
+      {
+        "backbone": "BiLSTM",
+        "seed": 7,
+        "sha256": "a249bd7ba57f4943f72b3166d4262d00861bed9f22b76186f83df6097b7e53db",
+        "source": 16,
+        "tag": "BiLSTM_B3_seed7",
+        "variant": "B3"
+      },
+      {
+        "backbone": "BiLSTM",
+        "seed": 123,
+        "sha256": "6d2316ed7958ec6d60b0c10e4d477539b9d3cb779d5047526665d7dd38ebdae3",
+        "source": 16,
+        "tag": "BiLSTM_B3_seed123",
+        "variant": "B3"
+      },
+      {
+        "backbone": "BiLSTM",
+        "seed": 2024,
+        "sha256": "4e964cf65be2b2e42b8515b0ce87cd56c04ad116da71875a06a693abb88882ed",
+        "source": 16,
+        "tag": "BiLSTM_B3_seed2024",
+        "variant": "B3"
+      },
+      {
+        "backbone": "BiLSTM",
+        "seed": 99,
+        "sha256": "5b7ec69a15c3f93167f3cc2b2133d5dd2fb90b6eead0e770450cabf4f097d7fd",
+        "source": 16,
+        "tag": "BiLSTM_B3_seed99",
+        "variant": "B3"
+      },
+      {
+        "backbone": "iTransformerStyle",
+        "seed": 42,
+        "sha256": "282c10b6593de5df71423abd2460302389c2a529f1ad4b70c80bbde9a9025370",
+        "source": 16,
+        "tag": "iTransformerStyle_B0_seed42",
+        "variant": "B0"
+      },
+      {
+        "backbone": "iTransformerStyle",
+        "seed": 7,
+        "sha256": "2b90e098d36a3255345d0524e09aa677bceba5b9219985b5e7f0c10af6d8ee46",
+        "source": 16,
+        "tag": "iTransformerStyle_B0_seed7",
+        "variant": "B0"
+      },
+      {
+        "backbone": "iTransformerStyle",
+        "seed": 123,
+        "sha256": "44a5f2c8973b05a5b6f742e37b44148cf5e6e04517ae050e28e9c7613c6757b7",
+        "source": 16,
+        "tag": "iTransformerStyle_B0_seed123",
+        "variant": "B0"
+      },
+      {
+        "backbone": "iTransformerStyle",
+        "seed": 2024,
+        "sha256": "37af17ec741da983ba9082327c87660698067cf4fc745c52d0e3f658818493f7",
+        "source": 16,
+        "tag": "iTransformerStyle_B0_seed2024",
+        "variant": "B0"
+      },
+      {
+        "backbone": "iTransformerStyle",
+        "seed": 99,
+        "sha256": "38472b8395cd08bf9e06836ebb6d9e2bb93165d78e07e2cd467bca2461d791fa",
+        "source": 16,
+        "tag": "iTransformerStyle_B0_seed99",
+        "variant": "B0"
+      },
+      {
+        "backbone": "iTransformerStyle",
+        "seed": 42,
+        "sha256": "9004732a894d323189d1629e21e3e2dc8ac1c81f81463ff803d2e320c20946a6",
+        "source": 16,
+        "tag": "iTransformerStyle_B1_seed42",
+        "variant": "B1"
+      },
+      {
+        "backbone": "iTransformerStyle",
+        "seed": 7,
+        "sha256": "4aabe382d6cbbc62893c9fefc02312c3b8281f0f59c65763c8330b3d4fb1fa14",
+        "source": 16,
+        "tag": "iTransformerStyle_B1_seed7",
+        "variant": "B1"
+      },
+      {
+        "backbone": "iTransformerStyle",
+        "seed": 123,
+        "sha256": "c9a0c3f93fe8a194029137d003a1d7cadc102c0bf66ef91a766a2d1388ebfc13",
+        "source": 16,
+        "tag": "iTransformerStyle_B1_seed123",
+        "variant": "B1"
+      },
+      {
+        "backbone": "iTransformerStyle",
+        "seed": 2024,
+        "sha256": "bc6baa959831523a1561b77ae9d5ff380dcb6196a4d750054c0b33901e90fe34",
+        "source": 16,
+        "tag": "iTransformerStyle_B1_seed2024",
+        "variant": "B1"
+      },
+      {
+        "backbone": "iTransformerStyle",
+        "seed": 99,
+        "sha256": "e94d0b2f4ab3b9e67aecfd088798d56a411d9973a5e0e15990914461dd8b6016",
+        "source": 16,
+        "tag": "iTransformerStyle_B1_seed99",
+        "variant": "B1"
+      },
+      {
+        "backbone": "iTransformerStyle",
+        "seed": 42,
+        "sha256": "9855cb6e398fdd18e4a7cfc1c22163e1a13576f4c5bce39fbf1eb044f785671a",
+        "source": 16,
+        "tag": "iTransformerStyle_B2_seed42",
+        "variant": "B2"
+      },
+      {
+        "backbone": "iTransformerStyle",
+        "seed": 7,
+        "sha256": "0cef4ef95fa3fe98c4c45b3723e9d1eb62cd8a18afa3f77aa4e570c2e97b5e0c",
+        "source": 16,
+        "tag": "iTransformerStyle_B2_seed7",
+        "variant": "B2"
+      },
+      {
+        "backbone": "iTransformerStyle",
+        "seed": 123,
+        "sha256": "003b1c77fda88266c8110b44bc44b0621d9d6e81195af398fa93cd62e725fcfb",
+        "source": 16,
+        "tag": "iTransformerStyle_B2_seed123",
+        "variant": "B2"
+      },
+      {
+        "backbone": "iTransformerStyle",
+        "seed": 2024,
+        "sha256": "53c9d440a53bd5d32a46e9c1c67330065c1a08db2327d31abb2e8dfec528ea18",
+        "source": 16,
+        "tag": "iTransformerStyle_B2_seed2024",
+        "variant": "B2"
+      },
+      {
+        "backbone": "iTransformerStyle",
+        "seed": 99,
+        "sha256": "50ced18b5edc39cab87e68d669c11b0ab38a167cd2af69e5eb381ea9db8dde24",
+        "source": 16,
+        "tag": "iTransformerStyle_B2_seed99",
+        "variant": "B2"
+      },
+      {
+        "backbone": "iTransformerStyle",
+        "seed": 42,
+        "sha256": "7f373ce5d326ac593061c66ff09cec3970270f138bc87eae5b24a18e86c537df",
+        "source": 16,
+        "tag": "iTransformerStyle_B3_seed42",
+        "variant": "B3"
+      },
+      {
+        "backbone": "iTransformerStyle",
+        "seed": 7,
+        "sha256": "16e5fdc60349ac0c17305ea76cf97633fe6abcaf00fffcffc78bd432ec0e8b6c",
+        "source": 16,
+        "tag": "iTransformerStyle_B3_seed7",
+        "variant": "B3"
+      },
+      {
+        "backbone": "iTransformerStyle",
+        "seed": 123,
+        "sha256": "ef699663238293a4473ba1cf145794d1806ce14e11ec1281756532f652178055",
+        "source": 16,
+        "tag": "iTransformerStyle_B3_seed123",
+        "variant": "B3"
+      },
+      {
+        "backbone": "iTransformerStyle",
+        "seed": 2024,
+        "sha256": "6458dd5c729aa2d7ca64eaf430332112af3903998eb4063d913884f7acf20901",
+        "source": 16,
+        "tag": "iTransformerStyle_B3_seed2024",
+        "variant": "B3"
+      },
+      {
+        "backbone": "iTransformerStyle",
+        "seed": 99,
+        "sha256": "d7d4e2b51ddefb1bad6df7203e0abf544e8919fc73e3ba61e4ecbe43321ef1b3",
+        "source": 16,
+        "tag": "iTransformerStyle_B3_seed99",
+        "variant": "B3"
+      },
+      {
+        "backbone": "TimeXer",
+        "seed": 42,
+        "sha256": "5285de5d3047e1813cc821fd2344d42b5f3b2dc83a82d2b0b4267db6413e6a3e",
+        "source": 16,
+        "tag": "TimeXer_B0_seed42",
+        "variant": "B0"
+      },
+      {
+        "backbone": "TimeXer",
+        "seed": 7,
+        "sha256": "f35d06ead74b536935e05039e32dea3fa342f828f4f86da99f75c9b86257480e",
+        "source": 16,
+        "tag": "TimeXer_B0_seed7",
+        "variant": "B0"
+      },
+      {
+        "backbone": "TimeXer",
+        "seed": 123,
+        "sha256": "2367a6241d4d9d04aad6302fa4622d8039650ed761add15843f2682079d18d87",
+        "source": 16,
+        "tag": "TimeXer_B0_seed123",
+        "variant": "B0"
+      },
+      {
+        "backbone": "TimeXer",
+        "seed": 2024,
+        "sha256": "12b1afd4822cf834d94d8ddccf15bffc1f1685acbb4849f5e97dc7a4e50ab65a",
+        "source": 16,
+        "tag": "TimeXer_B0_seed2024",
+        "variant": "B0"
+      },
+      {
+        "backbone": "TimeXer",
+        "seed": 99,
+        "sha256": "739249fce8266a63e09dc2e1b7cc0aa075fd7213f1e9b08b7f46ee91a24c3d41",
+        "source": 16,
+        "tag": "TimeXer_B0_seed99",
+        "variant": "B0"
+      },
+      {
+        "backbone": "TimeXer",
+        "seed": 42,
+        "sha256": "fd819f492784bda9b99ddd8baa4a13e476b810546643540d92dc40e34e6ed036",
+        "source": 16,
+        "tag": "TimeXer_B1_seed42",
+        "variant": "B1"
+      },
+      {
+        "backbone": "TimeXer",
+        "seed": 7,
+        "sha256": "f35f360413c6733b6e81aaad39f8bf9920e6d20566b3a80057aa470fefb10f38",
+        "source": 16,
+        "tag": "TimeXer_B1_seed7",
+        "variant": "B1"
+      },
+      {
+        "backbone": "TimeXer",
+        "seed": 123,
+        "sha256": "d15f69fb57e995c3eee957c05f996c6eccca776ee78a035f839fa6419c67e588",
+        "source": 16,
+        "tag": "TimeXer_B1_seed123",
+        "variant": "B1"
+      },
+      {
+        "backbone": "TimeXer",
+        "seed": 2024,
+        "sha256": "39ff97cc96fdebd1d60f65042c99258f5339dd3872b94f57789d03d6294fa646",
+        "source": 16,
+        "tag": "TimeXer_B1_seed2024",
+        "variant": "B1"
+      },
+      {
+        "backbone": "TimeXer",
+        "seed": 99,
+        "sha256": "ee3b9561e6cd2534d15ae412c4cabcd2826bf87ed4d2efa4a79b29bc2a74c467",
+        "source": 16,
+        "tag": "TimeXer_B1_seed99",
+        "variant": "B1"
+      },
+      {
+        "backbone": "TimeXer",
+        "seed": 42,
+        "sha256": "185d7de09442e52fa59b497a2342423cdc9bfced7c1c78a403efbb243c0019d5",
+        "source": 16,
+        "tag": "TimeXer_B2_seed42",
+        "variant": "B2"
+      },
+      {
+        "backbone": "TimeXer",
+        "seed": 7,
+        "sha256": "db27602e02a253891d8950ad4c45eb571319f95e3857cfaeeb19187cd18991b3",
+        "source": 16,
+        "tag": "TimeXer_B2_seed7",
+        "variant": "B2"
+      },
+      {
+        "backbone": "TimeXer",
+        "seed": 123,
+        "sha256": "4962efcb4a75d2cad859a0ee58891873e93f824431a837be8bac0be350d85edc",
+        "source": 16,
+        "tag": "TimeXer_B2_seed123",
+        "variant": "B2"
+      },
+      {
+        "backbone": "TimeXer",
+        "seed": 2024,
+        "sha256": "6cd5d4aa74cba181df23265e6363eb0637624aef91d1de3e4b2f9b906c78f812",
+        "source": 16,
+        "tag": "TimeXer_B2_seed2024",
+        "variant": "B2"
+      },
+      {
+        "backbone": "TimeXer",
+        "seed": 99,
+        "sha256": "be9ca54fb5698a8e8786cfc43413e6cd1c280ab7f728f66201826fcc372762c3",
+        "source": 16,
+        "tag": "TimeXer_B2_seed99",
+        "variant": "B2"
+      },
+      {
+        "backbone": "TimeXer",
+        "seed": 42,
+        "sha256": "fd989b14eb01adb4c62d7d4e19406797e47e2e8971e40a417c160c9d2f85b375",
+        "source": 16,
+        "tag": "TimeXer_B3_seed42",
+        "variant": "B3"
+      },
+      {
+        "backbone": "TimeXer",
+        "seed": 7,
+        "sha256": "6e2a5a19b9d268e48a0911b1f88b1f5991fa5aa22a010b0f9535a08abbed8e82",
+        "source": 16,
+        "tag": "TimeXer_B3_seed7",
+        "variant": "B3"
+      },
+      {
+        "backbone": "TimeXer",
+        "seed": 123,
+        "sha256": "92316fb59373d70a12315d4afb2568f9ec6e30df3dde0b7d85eb5c5a102c240d",
+        "source": 16,
+        "tag": "TimeXer_B3_seed123",
+        "variant": "B3"
+      },
+      {
+        "backbone": "TimeXer",
+        "seed": 2024,
+        "sha256": "a2f591d84003dc67d7fd6cc9299145ffc367e366fd927168388e79bdc23f570e",
+        "source": 16,
+        "tag": "TimeXer_B3_seed2024",
+        "variant": "B3"
+      },
+      {
+        "backbone": "TimeXer",
+        "seed": 99,
+        "sha256": "d4a1bfede2055862503dbeb0d188b0da5b1fe5d2186a43dbe4a18b22016a8ebf",
+        "source": 16,
+        "tag": "TimeXer_B3_seed99",
+        "variant": "B3"
+      },
+      {
+        "backbone": "LSTM",
+        "seed": 42,
+        "sha256": "c041b1f3c50d0be159f8d7dd67629c88f12bd827ba83ca4d2ea84a68c9a0fe55",
+        "source": 18,
+        "tag": "LSTM_G1_seed42",
+        "variant": "G1"
+      },
+      {
+        "backbone": "LSTM",
+        "seed": 7,
+        "sha256": "df550d1462283b11b9141577077aeb53d486d10838b6118cc8fb7a302193f89f",
+        "source": 18,
+        "tag": "LSTM_G1_seed7",
+        "variant": "G1"
+      },
+      {
+        "backbone": "LSTM",
+        "seed": 123,
+        "sha256": "b9a2584b945fac7b37eeb828d6acd95df1bf2cd00f77ab989de5b7b0b14beef5",
+        "source": 18,
+        "tag": "LSTM_G1_seed123",
+        "variant": "G1"
+      },
+      {
+        "backbone": "LSTM",
+        "seed": 2024,
+        "sha256": "75fe7f4c77e4ce06ad9689de6ca79bcd947609ae9fa548ae240a77c76135894b",
+        "source": 18,
+        "tag": "LSTM_G1_seed2024",
+        "variant": "G1"
+      },
+      {
+        "backbone": "LSTM",
+        "seed": 99,
+        "sha256": "a838f1a240a605df245c26374ee036b1ce9fa7d2362c5918aee77535fb286a7c",
+        "source": 18,
+        "tag": "LSTM_G1_seed99",
+        "variant": "G1"
+      },
+      {
+        "backbone": "LSTM",
+        "seed": 42,
+        "sha256": "540e1db23a3b3cced49e21bdc89091badfdee883da1da187753c5291904b0bd7",
+        "source": 18,
+        "tag": "LSTM_G2_seed42",
+        "variant": "G2"
+      },
+      {
+        "backbone": "LSTM",
+        "seed": 7,
+        "sha256": "b37f05d46fd5b09cbafc047cd2d1b9fd24a019810a10f9408fa31176146220e4",
+        "source": 18,
+        "tag": "LSTM_G2_seed7",
+        "variant": "G2"
+      },
+      {
+        "backbone": "LSTM",
+        "seed": 123,
+        "sha256": "a888a7f424c14789d0fe2999ac212d4fe397b1404006638d35a135ac9df0a41c",
+        "source": 18,
+        "tag": "LSTM_G2_seed123",
+        "variant": "G2"
+      },
+      {
+        "backbone": "LSTM",
+        "seed": 2024,
+        "sha256": "3e308d46d7284ca1234c2e4682e16edae61bb16e8a3e6ca611f3fd530dc54dc0",
+        "source": 18,
+        "tag": "LSTM_G2_seed2024",
+        "variant": "G2"
+      },
+      {
+        "backbone": "LSTM",
+        "seed": 99,
+        "sha256": "d39229c6fe57635a85bc9c6777ac903d10bf55f4468b954cfb8a21c154daa1ac",
+        "source": 18,
+        "tag": "LSTM_G2_seed99",
+        "variant": "G2"
+      },
+      {
+        "backbone": "LSTM",
+        "seed": 42,
+        "sha256": "55b759473772ec53613a8aa9bae42377da58cd53f6c2c26ec9ff178205a9316a",
+        "source": 18,
+        "tag": "LSTM_G3_seed42",
+        "variant": "G3"
+      },
+      {
+        "backbone": "LSTM",
+        "seed": 7,
+        "sha256": "ff4e0e99f4289c1998fdad0b375c50d397c2b149a63f0ef87483c1a1eeee2066",
+        "source": 18,
+        "tag": "LSTM_G3_seed7",
+        "variant": "G3"
+      },
+      {
+        "backbone": "LSTM",
+        "seed": 123,
+        "sha256": "9b4bfaa76f9e2e9631c7c39a16c87b40838cfa246beea46fd9a92e3fc062d2d4",
+        "source": 18,
+        "tag": "LSTM_G3_seed123",
+        "variant": "G3"
+      },
+      {
+        "backbone": "LSTM",
+        "seed": 2024,
+        "sha256": "63aeaf3617f91852088319d919689ba6436cbb8f6f5b5079e1fa4b8a39509a6e",
+        "source": 18,
+        "tag": "LSTM_G3_seed2024",
+        "variant": "G3"
+      },
+      {
+        "backbone": "LSTM",
+        "seed": 99,
+        "sha256": "4f3ce4ea31542151fcb3f08713cc92eb4bffef869eec7464b5d9c080f4c75d51",
+        "source": 18,
+        "tag": "LSTM_G3_seed99",
+        "variant": "G3"
+      },
+      {
+        "backbone": "LSTM",
+        "seed": 42,
+        "sha256": "2684d1f92edc48fc210eb9215997c49d1126bc3ac3dea89361bd2025ff3fe98f",
+        "source": 18,
+        "tag": "LSTM_G4_seed42",
+        "variant": "G4"
+      },
+      {
+        "backbone": "LSTM",
+        "seed": 7,
+        "sha256": "d09ab1532a6b98214e47c60b2fd4e52dceb83bf284fc795597b5df0b1d106565",
+        "source": 18,
+        "tag": "LSTM_G4_seed7",
+        "variant": "G4"
+      },
+      {
+        "backbone": "LSTM",
+        "seed": 123,
+        "sha256": "90feedffd2a84b9d3165cc34a2914a52892db942fbd3a5985c8722f54c2094c8",
+        "source": 18,
+        "tag": "LSTM_G4_seed123",
+        "variant": "G4"
+      },
+      {
+        "backbone": "LSTM",
+        "seed": 2024,
+        "sha256": "35582f36969277cbae3f39582023ded88892b38a6b05b4888ab51262f1591af0",
+        "source": 18,
+        "tag": "LSTM_G4_seed2024",
+        "variant": "G4"
+      },
+      {
+        "backbone": "LSTM",
+        "seed": 99,
+        "sha256": "e0edf418445adf8b766729f28910ca4656088aeaab24a907061ef1870a532129",
+        "source": 18,
+        "tag": "LSTM_G4_seed99",
+        "variant": "G4"
+      },
+      {
+        "backbone": "LSTM",
+        "seed": 42,
+        "sha256": "b068935bf534e1c2f6ee7b0c02a1f0a1cd2696d5186ca759bd2e048c543f5758",
+        "source": 18,
+        "tag": "LSTM_G5_seed42",
+        "variant": "G5"
+      },
+      {
+        "backbone": "LSTM",
+        "seed": 7,
+        "sha256": "293542add26a75e36e8898a23823c933a03edf8c527c78c7c5025b9e91baf5bf",
+        "source": 18,
+        "tag": "LSTM_G5_seed7",
+        "variant": "G5"
+      },
+      {
+        "backbone": "LSTM",
+        "seed": 123,
+        "sha256": "0f070cd093c5c398ac4c2e8622d51b9093e6c649a8e2d4464c7c8d08caae3e50",
+        "source": 18,
+        "tag": "LSTM_G5_seed123",
+        "variant": "G5"
+      },
+      {
+        "backbone": "LSTM",
+        "seed": 2024,
+        "sha256": "60eec83b15388f9be66117514f227aa081bd1fee3bba88ce517b7cdd710b5684",
+        "source": 18,
+        "tag": "LSTM_G5_seed2024",
+        "variant": "G5"
+      },
+      {
+        "backbone": "LSTM",
+        "seed": 99,
+        "sha256": "ee018f79329c8910ec7c515a496cb184916511e44ecf39fb97897408479412a5",
+        "source": 18,
+        "tag": "LSTM_G5_seed99",
+        "variant": "G5"
+      },
+      {
+        "backbone": "TimeXer",
+        "seed": 42,
+        "sha256": "2bc44fc62d6c09c6ca30623fda3c8b4a3e0a6f00562d3c9c9cfeecc4dfc03287",
+        "source": 18,
+        "tag": "TimeXer_G1_seed42",
+        "variant": "G1"
+      },
+      {
+        "backbone": "TimeXer",
+        "seed": 7,
+        "sha256": "c0f0581372fa4231d5f24082e7d332a44610bc9702f94fe39516867833de6a76",
+        "source": 18,
+        "tag": "TimeXer_G1_seed7",
+        "variant": "G1"
+      },
+      {
+        "backbone": "TimeXer",
+        "seed": 123,
+        "sha256": "624a096dcbc85120c8874c42f7457b54723e418ccd757b9eb5b079e01e57b599",
+        "source": 18,
+        "tag": "TimeXer_G1_seed123",
+        "variant": "G1"
+      },
+      {
+        "backbone": "TimeXer",
+        "seed": 2024,
+        "sha256": "2821a2c7ac3e10c99f451bc4a132578c395e4c90939fd1aadf52bf225f74ae6c",
+        "source": 18,
+        "tag": "TimeXer_G1_seed2024",
+        "variant": "G1"
+      },
+      {
+        "backbone": "TimeXer",
+        "seed": 99,
+        "sha256": "d14782e9aaf217ccbaa437c214e85b2d96c42a200489e721b60cbea5f4de3188",
+        "source": 18,
+        "tag": "TimeXer_G1_seed99",
+        "variant": "G1"
+      },
+      {
+        "backbone": "TimeXer",
+        "seed": 42,
+        "sha256": "0b8098cb3a91d0c7240226bca3b61edf191bd2356ef2dbca05fcc8d514158c5a",
+        "source": 18,
+        "tag": "TimeXer_G2_seed42",
+        "variant": "G2"
+      },
+      {
+        "backbone": "TimeXer",
+        "seed": 7,
+        "sha256": "1862d2a1c5dc8606532d1bc7dac0a4eb3f1ed2d286a971c006326a24fa5783b5",
+        "source": 18,
+        "tag": "TimeXer_G2_seed7",
+        "variant": "G2"
+      },
+      {
+        "backbone": "TimeXer",
+        "seed": 123,
+        "sha256": "14c8207ab0cf38031142f8b7e985d74eebd9cdceb3f8533b2d5608204f102a70",
+        "source": 18,
+        "tag": "TimeXer_G2_seed123",
+        "variant": "G2"
+      },
+      {
+        "backbone": "TimeXer",
+        "seed": 2024,
+        "sha256": "4896c9b135c6e6b8187755daa52a35af90a785970d6137ed547a1591efdb7b51",
+        "source": 18,
+        "tag": "TimeXer_G2_seed2024",
+        "variant": "G2"
+      },
+      {
+        "backbone": "TimeXer",
+        "seed": 99,
+        "sha256": "15fe99a174db60ae58b8fffaac8e42ae9379e9796fb781f3c1c8b2296e8fe205",
+        "source": 18,
+        "tag": "TimeXer_G2_seed99",
+        "variant": "G2"
+      },
+      {
+        "backbone": "TimeXer",
+        "seed": 42,
+        "sha256": "af591823ff1d6a640116f166c2a86f0d750cd2a794912be9e7c272b5ecdc1a3b",
+        "source": 18,
+        "tag": "TimeXer_G3_seed42",
+        "variant": "G3"
+      },
+      {
+        "backbone": "TimeXer",
+        "seed": 7,
+        "sha256": "f1ddf1a390f1f0a1429fc22ba80d4b97bb0222e939c1b20149e00eee63291ad7",
+        "source": 18,
+        "tag": "TimeXer_G3_seed7",
+        "variant": "G3"
+      },
+      {
+        "backbone": "TimeXer",
+        "seed": 123,
+        "sha256": "e4e41bdf71b6e9a63825b959c6ac2965ab6adc55e602d101f273541d89d93ce9",
+        "source": 18,
+        "tag": "TimeXer_G3_seed123",
+        "variant": "G3"
+      },
+      {
+        "backbone": "TimeXer",
+        "seed": 2024,
+        "sha256": "edc7a5f170c1a272bf2f2781955ed4d3bb3873fbda48f7f866bbfae688f3999a",
+        "source": 18,
+        "tag": "TimeXer_G3_seed2024",
+        "variant": "G3"
+      },
+      {
+        "backbone": "TimeXer",
+        "seed": 99,
+        "sha256": "32a6ce50ac9a78abf5c5dab095501997a70d8e377e0307e167867d6c160962f9",
+        "source": 18,
+        "tag": "TimeXer_G3_seed99",
+        "variant": "G3"
+      },
+      {
+        "backbone": "TimeXer",
+        "seed": 42,
+        "sha256": "84da848a3b509987ab854520a8965096ce607def4d4514ea77b38103ec664b4b",
+        "source": 18,
+        "tag": "TimeXer_G4_seed42",
+        "variant": "G4"
+      },
+      {
+        "backbone": "TimeXer",
+        "seed": 7,
+        "sha256": "c6ff9ee3abff7b2cbef087c47f18f9dfa6c5afeb038dd338d544949c1dd14651",
+        "source": 18,
+        "tag": "TimeXer_G4_seed7",
+        "variant": "G4"
+      },
+      {
+        "backbone": "TimeXer",
+        "seed": 123,
+        "sha256": "b07228a7a7e4896285294ff631f2830ec7abe4b456286dc2c719301fe07e0c1e",
+        "source": 18,
+        "tag": "TimeXer_G4_seed123",
+        "variant": "G4"
+      },
+      {
+        "backbone": "TimeXer",
+        "seed": 2024,
+        "sha256": "f28e04fa47bf1a677a45a0d9633066b3e3b48ba1c9001fa515dc76bc6ecea006",
+        "source": 18,
+        "tag": "TimeXer_G4_seed2024",
+        "variant": "G4"
+      },
+      {
+        "backbone": "TimeXer",
+        "seed": 99,
+        "sha256": "d08146bd38bfc82ebe79ccd274acdf194c07a839ef577c46aa3655c7e6e26936",
+        "source": 18,
+        "tag": "TimeXer_G4_seed99",
+        "variant": "G4"
+      },
+      {
+        "backbone": "TimeXer",
+        "seed": 42,
+        "sha256": "89e4ef7d321bb3493d965f2d328a861dcd52881c100c0182c2096c3789a61254",
+        "source": 18,
+        "tag": "TimeXer_G5_seed42",
+        "variant": "G5"
+      },
+      {
+        "backbone": "TimeXer",
+        "seed": 7,
+        "sha256": "d06f1ba30932ba39d9bf611180e6329e8cdef8ff0e2ccc552a3b8486c7b7c1d8",
+        "source": 18,
+        "tag": "TimeXer_G5_seed7",
+        "variant": "G5"
+      },
+      {
+        "backbone": "TimeXer",
+        "seed": 123,
+        "sha256": "d4be1c905a4b64a9dc6b7ef0f0a5cd5f0b8e1099e3c1f649ae1340c88af453ca",
+        "source": 18,
+        "tag": "TimeXer_G5_seed123",
+        "variant": "G5"
+      },
+      {
+        "backbone": "TimeXer",
+        "seed": 2024,
+        "sha256": "6baa777620799bc41ee7a0ec17a370de11359e7e717c1d998022199c99291ddf",
+        "source": 18,
+        "tag": "TimeXer_G5_seed2024",
+        "variant": "G5"
+      },
+      {
+        "backbone": "TimeXer",
+        "seed": 99,
+        "sha256": "7548b8d06c488bf69d2de96a652ea4d4f385fb71ca9d6b22eda92cade4c128af",
+        "source": 18,
+        "tag": "TimeXer_G5_seed99",
+        "variant": "G5"
+      },
+      {
+        "backbone": "LSTM",
+        "seed": 42,
+        "sha256": "4796ceb51d318ec3bc5c13287de5edf71b83031fc2f0dfae7bd4bd5fec8fdb45",
+        "source": 19,
+        "tag": "LSTM_S0_seed42",
+        "variant": "S0"
+      },
+      {
+        "backbone": "LSTM",
+        "seed": 7,
+        "sha256": "1183eaf3954cd2b8219b215a92a645a31c0a6917dbcd612be5116b37d46b1670",
+        "source": 19,
+        "tag": "LSTM_S0_seed7",
+        "variant": "S0"
+      },
+      {
+        "backbone": "LSTM",
+        "seed": 123,
+        "sha256": "b981f5c32ebe4fdfefcd6ff7636574d78ca62eeeaab3c60547ae0620230ef7be",
+        "source": 19,
+        "tag": "LSTM_S0_seed123",
+        "variant": "S0"
+      },
+      {
+        "backbone": "LSTM",
+        "seed": 2024,
+        "sha256": "e0f9b3536437b7a26b9c55b34d5e0c269029b0efb4b6e0eb54fa50d433bd9090",
+        "source": 19,
+        "tag": "LSTM_S0_seed2024",
+        "variant": "S0"
+      },
+      {
+        "backbone": "LSTM",
+        "seed": 99,
+        "sha256": "0713f50d76b192fc7134414e125344854d689bc40867cd7ca6ab21b5f7c49399",
+        "source": 19,
+        "tag": "LSTM_S0_seed99",
+        "variant": "S0"
+      },
+      {
+        "backbone": "TimeXer",
+        "seed": 42,
+        "sha256": "5dfe13cc14574a59bf227a01a3b29e3b2676c7fe8ee28bcf8d969a3d29b25d1b",
+        "source": 19,
+        "tag": "TimeXer_S0_seed42",
+        "variant": "S0"
+      },
+      {
+        "backbone": "TimeXer",
+        "seed": 7,
+        "sha256": "73ffe771197654b911bbe27e09630b4676e2ce5b7ab51e9d064e6cc7e113bfce",
+        "source": 19,
+        "tag": "TimeXer_S0_seed7",
+        "variant": "S0"
+      },
+      {
+        "backbone": "TimeXer",
+        "seed": 123,
+        "sha256": "0895d42e2b2968d057cdbe8ed51879857ad5490f6826c14259b80b30cecd34ec",
+        "source": 19,
+        "tag": "TimeXer_S0_seed123",
+        "variant": "S0"
+      },
+      {
+        "backbone": "TimeXer",
+        "seed": 2024,
+        "sha256": "6d0f6c3622ffb1b50aa8327ad239d9bca957c69275d1d41a6195b29bcbbdb7f2",
+        "source": 19,
+        "tag": "TimeXer_S0_seed2024",
+        "variant": "S0"
+      },
+      {
+        "backbone": "TimeXer",
+        "seed": 99,
+        "sha256": "b358a53c963257516b7f824d576cb51e94477e46ef01ce133c430c6c3a77fb3d",
+        "source": 19,
+        "tag": "TimeXer_S0_seed99",
+        "variant": "S0"
+      }
+    ],
+    "config": {
+      "batch_days": 8,
+      "d_ff": 128,
+      "d_model": 64,
+      "dropout": 0.1,
+      "e_layers": 2,
+      "graph_hidden": 32,
+      "itrans_d_model": 64,
+      "itrans_ff": 128,
+      "itrans_heads": 4,
+      "itrans_layers": 2,
+      "lr": 0.001,
+      "max_epochs": 25,
+      "n_heads": 4,
+      "patch_len": 5,
+      "patience": 5,
+      "pred_len": 1,
+      "recurrent_hidden": 64,
+      "recurrent_layers": 2,
+      "residual_weight": 0.1,
+      "seq_len": 30,
+      "use_norm": 0,
+      "weight_decay": 0.0001
+    },
+    "contrasts": [
+      {
+        "backbone": "LSTM",
+        "first": "B3",
+        "role": "PRIMARY",
+        "second": "B2"
+      },
+      {
+        "backbone": "LSTM",
+        "first": "B3",
+        "role": "SECONDARY",
+        "second": "B1"
+      },
+      {
+        "backbone": "LSTM",
+        "first": "B3",
+        "role": "SECONDARY",
+        "second": "B0"
+      },
+      {
+        "backbone": "LSTM",
+        "first": "B1",
+        "role": "SECONDARY",
+        "second": "B0"
+      },
+      {
+        "backbone": "LSTM",
+        "first": "B2",
+        "role": "SECONDARY",
+        "second": "B0"
+      },
+      {
+        "backbone": "LSTM",
+        "first": "B3",
+        "role": "SECONDARY",
+        "second": "P0"
+      },
+      {
+        "backbone": "LSTM",
+        "first": "B3",
+        "role": "SECONDARY",
+        "second": "P1"
+      },
+      {
+        "backbone": "BiLSTM",
+        "first": "B3",
+        "role": "PRIMARY",
+        "second": "B2"
+      },
+      {
+        "backbone": "BiLSTM",
+        "first": "B3",
+        "role": "SECONDARY",
+        "second": "B1"
+      },
+      {
+        "backbone": "BiLSTM",
+        "first": "B3",
+        "role": "SECONDARY",
+        "second": "B0"
+      },
+      {
+        "backbone": "BiLSTM",
+        "first": "B1",
+        "role": "SECONDARY",
+        "second": "B0"
+      },
+      {
+        "backbone": "BiLSTM",
+        "first": "B2",
+        "role": "SECONDARY",
+        "second": "B0"
+      },
+      {
+        "backbone": "BiLSTM",
+        "first": "B3",
+        "role": "SECONDARY",
+        "second": "P0"
+      },
+      {
+        "backbone": "BiLSTM",
+        "first": "B3",
+        "role": "SECONDARY",
+        "second": "P1"
+      },
+      {
+        "backbone": "iTransformerStyle",
+        "first": "B3",
+        "role": "PRIMARY",
+        "second": "B2"
+      },
+      {
+        "backbone": "iTransformerStyle",
+        "first": "B3",
+        "role": "SECONDARY",
+        "second": "B1"
+      },
+      {
+        "backbone": "iTransformerStyle",
+        "first": "B3",
+        "role": "SECONDARY",
+        "second": "B0"
+      },
+      {
+        "backbone": "iTransformerStyle",
+        "first": "B1",
+        "role": "SECONDARY",
+        "second": "B0"
+      },
+      {
+        "backbone": "iTransformerStyle",
+        "first": "B2",
+        "role": "SECONDARY",
+        "second": "B0"
+      },
+      {
+        "backbone": "iTransformerStyle",
+        "first": "B3",
+        "role": "SECONDARY",
+        "second": "P0"
+      },
+      {
+        "backbone": "iTransformerStyle",
+        "first": "B3",
+        "role": "SECONDARY",
+        "second": "P1"
+      },
+      {
+        "backbone": "TimeXer",
+        "first": "B3",
+        "role": "PRIMARY",
+        "second": "B2"
+      },
+      {
+        "backbone": "TimeXer",
+        "first": "B3",
+        "role": "SECONDARY",
+        "second": "B1"
+      },
+      {
+        "backbone": "TimeXer",
+        "first": "B3",
+        "role": "SECONDARY",
+        "second": "B0"
+      },
+      {
+        "backbone": "TimeXer",
+        "first": "B1",
+        "role": "SECONDARY",
+        "second": "B0"
+      },
+      {
+        "backbone": "TimeXer",
+        "first": "B2",
+        "role": "SECONDARY",
+        "second": "B0"
+      },
+      {
+        "backbone": "TimeXer",
+        "first": "B3",
+        "role": "SECONDARY",
+        "second": "P0"
+      },
+      {
+        "backbone": "TimeXer",
+        "first": "B3",
+        "role": "SECONDARY",
+        "second": "P1"
+      },
+      {
+        "backbone": "LSTM",
+        "first": "B3",
+        "role": "SECONDARY_EXPLORATORY",
+        "second": "G1"
+      },
+      {
+        "backbone": "LSTM",
+        "first": "B3",
+        "role": "SECONDARY_EXPLORATORY",
+        "second": "G2"
+      },
+      {
+        "backbone": "LSTM",
+        "first": "B3",
+        "role": "SECONDARY_EXPLORATORY",
+        "second": "G3"
+      },
+      {
+        "backbone": "LSTM",
+        "first": "G4",
+        "role": "SECONDARY_EXPLORATORY",
+        "second": "B3"
+      },
+      {
+        "backbone": "LSTM",
+        "first": "G4",
+        "role": "SECONDARY_EXPLORATORY",
+        "second": "G5"
+      },
+      {
+        "backbone": "LSTM",
+        "first": "G5",
+        "role": "SECONDARY_EXPLORATORY",
+        "second": "B3"
+      },
+      {
+        "backbone": "LSTM",
+        "first": "S0",
+        "role": "SECONDARY_EXPLORATORY",
+        "second": "B3"
+      },
+      {
+        "backbone": "LSTM",
+        "first": "S0",
+        "role": "SECONDARY_EXPLORATORY",
+        "second": "G1"
+      },
+      {
+        "backbone": "LSTM",
+        "first": "S0",
+        "role": "SECONDARY_EXPLORATORY",
+        "second": "G2"
+      },
+      {
+        "backbone": "LSTM",
+        "first": "S0",
+        "role": "SECONDARY_EXPLORATORY",
+        "second": "G3"
+      },
+      {
+        "backbone": "TimeXer",
+        "first": "B3",
+        "role": "SECONDARY_EXPLORATORY",
+        "second": "G1"
+      },
+      {
+        "backbone": "TimeXer",
+        "first": "B3",
+        "role": "SECONDARY_EXPLORATORY",
+        "second": "G2"
+      },
+      {
+        "backbone": "TimeXer",
+        "first": "B3",
+        "role": "SECONDARY_EXPLORATORY",
+        "second": "G3"
+      },
+      {
+        "backbone": "TimeXer",
+        "first": "G4",
+        "role": "SECONDARY_EXPLORATORY",
+        "second": "B3"
+      },
+      {
+        "backbone": "TimeXer",
+        "first": "G4",
+        "role": "SECONDARY_EXPLORATORY",
+        "second": "G5"
+      },
+      {
+        "backbone": "TimeXer",
+        "first": "G5",
+        "role": "SECONDARY_EXPLORATORY",
+        "second": "B3"
+      },
+      {
+        "backbone": "TimeXer",
+        "first": "S0",
+        "role": "SECONDARY_EXPLORATORY",
+        "second": "B3"
+      },
+      {
+        "backbone": "TimeXer",
+        "first": "S0",
+        "role": "SECONDARY_EXPLORATORY",
+        "second": "G1"
+      },
+      {
+        "backbone": "TimeXer",
+        "first": "S0",
+        "role": "SECONDARY_EXPLORATORY",
+        "second": "G2"
+      },
+      {
+        "backbone": "TimeXer",
+        "first": "S0",
+        "role": "SECONDARY_EXPLORATORY",
+        "second": "G3"
+      }
+    ],
+    "data_sha256": "53227cef9325d1ae8535d89c067e40b3b6e68e70d3ad48ee3ed6c1a6ef70715f",
+    "dates": 365,
+    "deterministic_baselines": [
+      "P0",
+      "P1"
+    ],
+    "evaluation_code_sha256": "46bbe705a07969ce5f1195ae5007d191de0f69532e37e71d1a921d0be1b594f6",
+    "evaluation_label": "LOCKED_INDEPENDENT_TEMPORAL_HOLDOUT",
+    "exposure_declaration": "NO_PRIOR_DEVELOPMENT_USE",
+    "freeze_sha256": {
+      "16": "1fccaec3546a74b79aa26fd26fc86dcf8ee2ea26f347891e90ffe021902ac870",
+      "18": "37a320f09b0117bd15d8ab281c5713741379f74adb2862e0173313bc1b9813a3",
+      "19": "10a9ec160b9523528211689a446dcbca3b64ee5a4f84a68974a73fe4857af925"
+    },
+    "graph_cutoff": "2023-12-31",
+    "graph_sha256": "ec1f49b3f8c062b45462683a521c68dfffa989dae802b763ceb24780d32467af",
+    "graph_snapshot_index": 24,
+    "holdout_manifest_sha256": "86b361f6f7be87442626b76b2de0a680c1f94a951632031d0d697de08916040c",
+    "holdout_protocol_sha256": "8935bd7b5cb994098c786bceb8ecad02297cfa0f58ecf654facedf1a58fce1c5",
+    "holdout_status_sha256": "81db4fde775ca819847808df1dc3a598e672e941f192e5e5305e5c711ab880b6",
+    "horizon": 1,
+    "lookback": 30,
+    "metric_units": "MJ/m\u00b2/day",
+    "metrics": [
+      "MAE",
+      "RMSE"
+    ],
+    "no_selection": true,
+    "no_training": true,
+    "no_tuning": true,
+    "operational_availability_assessed": false,
+    "period": [
+      "2025-01-01",
+      "2025-12-31"
+    ],
+    "precision": "float32 neural inference; original ridge float64 coefficients; no clipping",
+    "protocol_sha256": {
+      "16": "a5e8a5f97bbb11aa8983426fea4c9d6e69ef0df697f5e07e0e7d5023fe83f4c4",
+      "18": "535b5bab28d8b5f16336b50d9b7644a2709d2522462d0e419bd9a81c220d036f",
+      "19": "92dc2bd5d6b4673f8eaed71182439852e041815a6d169ecc186c0d445d92826d"
+    },
+    "ridge_sha256": "835619e874a48e810c0f37bcef598ee6025833ac8cb7bf77a063966e4e3d9b56",
+    "rows": 8760,
+    "scaler_sha256": "2cdff96a0a403d717bb32f4adebb2055c4226e22ae90a036ec29932316f412df",
+    "sites": [
+      "LOC001",
+      "LOC002",
+      "LOC003",
+      "LOC004",
+      "LOC005",
+      "LOC006",
+      "LOC007",
+      "LOC008",
+      "LOC009",
+      "LOC010",
+      "LOC011",
+      "LOC012",
+      "LOC013",
+      "LOC014",
+      "LOC015",
+      "LOC016",
+      "LOC017",
+      "LOC018",
+      "LOC019",
+      "LOC020",
+      "LOC021",
+      "LOC022",
+      "LOC023",
+      "LOC024"
+    ],
+    "source_cells": {
+      "16": {
+        "cells": {
+          "10": "ff8585aec3f9824494cb786be04e3464f813e4f6f81018cb198120ffa145e87d",
+          "16": "6b065c2c48a840a79e61205c739c8ffe83f6dd7dc3e47bc71c1146f0bbbee50a",
+          "5": "df4860c0b4ed611e23343cfad1abd1732ed266d4f42933e00bc7baa821e6749d",
+          "6": "a8bc17e85e979fed366c966ecb306e90e49409d74fa68fb5311c081997929f6d",
+          "7": "d1ef282937ac0ccd246a3812b6809ab8949d6cbe0d362c9421be906d8177f1b6",
+          "9": "f81cfe39cacc0c6364e3b7ec2503052392a4bcf09b2d80ec27520b4228f56f5d"
+        },
+        "filename": "16_capacity_matched_controls_v1.0.ipynb"
+      },
+      "18": {
+        "cells": {
+          "11": "9a32d9d6a8ce4ae249899fdf9bfe9061df55bc30a24ba4c1d45b3b1260e8161e",
+          "17": "aafe83a658330c17f3ec870d9d2d710863703e6395b21a20a99248140c5b7c35",
+          "19": "6b065c2c48a840a79e61205c739c8ffe83f6dd7dc3e47bc71c1146f0bbbee50a"
+        },
+        "filename": "18_alternative_graph_and_forecasting_baselines_v1.0.ipynb"
+      },
+      "19": {
+        "cells": {
+          "12": "7318eada3f87b43a477ffa9685eecdd665004a73c25a87c88e61043ee62f7567",
+          "18": "6b065c2c48a840a79e61205c739c8ffe83f6dd7dc3e47bc71c1146f0bbbee50a"
+        },
+        "filename": "19_graph_hyperparameter_sensitivity_v1.0.ipynb"
+      }
+    },
+    "validation_replay": {
+      "max_abs_max": 0.05,
+      "mean_abs_max": 0.002
+    },
+    "version": "v1.0"
+  }
+}

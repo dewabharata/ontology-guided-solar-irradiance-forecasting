@@ -1,0 +1,7 @@
+{
+  "reasoning_profile": "OWL-RL diagnostic only, not complete OWL 2 DL",
+  "original_triples": 3644,
+  "closure_triples": 7265,
+  "explicit_contradictions": [],
+  "full_owl_dl_consistency": "NOT_TESTED"
+}

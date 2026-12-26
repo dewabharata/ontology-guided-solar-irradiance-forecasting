@@ -1,0 +1,32 @@
+{
+  "notebook": "07_ontology_knowledge_graph_feature_extraction_v1",
+  "input_ontology": "/content/drive/MyDrive/Colab Notebooks/Solar_Irradiance_Ontology_Forecasting/02_Ontology/v0.4/external_classification/indonesia_solar_domain_ontology_v04_external_classified_v4.ttl",
+  "input_ontology_sha256": "6b19424635be75bfc52736c9e3ba4cce521dc4ce21493cabe3f5e1ec6038589d",
+  "n_locations": 24,
+  "n_rdf_triples": 3644,
+  "shacl_conforms": true,
+  "owl_reasoning": "OWL-RL diagnostic only",
+  "owl_dl_consistency": "NOT_TESTED",
+  "bmkg_zom": "NOT_PERFORMED_IN_NOTEBOOK_07",
+  "koppen_methods": {
+    "COARSE_EXACT": 22,
+    "NEAREST_VALID_FINE_PIXEL_PROXY": 2
+  },
+  "temporal_features": "training-only 2022-2023",
+  "forecasting_training": "NOT_PERFORMED",
+  "outputs": [
+    "adjacency_distance_km_24_v07.csv",
+    "adjacency_hybrid_24_v07.csv",
+    "adjacency_koppen_similarity_24_v07.csv",
+    "adjacency_spatial_24_v07.csv",
+    "bmkg_status_07.json",
+    "features_geographic_24_v07.csv",
+    "features_ontology_knowledge_24_v07.csv",
+    "features_training_climatology_24_v07.csv",
+    "location_shapes_07.ttl",
+    "ontology_graph_edges_24_v07.csv",
+    "ontology_location_features_24_v07.csv",
+    "validation_OWL_RL_diagnostic.json",
+    "validation_SHACL_report.txt"
+  ]
+}

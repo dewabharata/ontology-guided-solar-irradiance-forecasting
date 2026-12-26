@@ -1,0 +1,17 @@
+{
+  "artifact_manifest_sha256": "c2ccc78ce2973275c0f37983741b8e53c4dedabc0cf3d63a34db2a200c2f156d",
+  "holdout_ci_rows": 384,
+  "inference_performed": false,
+  "lock_sha256": "8557f13ed723f8f8775a7b304fa827278232455a9a9601dc5531a0e305ebde35",
+  "model_selection_performed": false,
+  "primary_7day_favors_spatial": 8,
+  "primary_7day_rows": 8,
+  "run_id": "20261202T064107982752Z",
+  "source_eval_freeze_sha256": "7556a81d9a7ef057a7e35e072a7ffc76cda421c1b51da7e9957e905db5a3bca7",
+  "status": "COMPLETE",
+  "training_performed": false,
+  "validation_ci_rows": 480,
+  "verified_holdout_runs": 142,
+  "verified_validation_runs": 192,
+  "version": "v1.0"
+}

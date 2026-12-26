@@ -1,0 +1,15 @@
+{
+  "completed_runs": 142,
+  "deterministic_baselines": 2,
+  "evaluation_label": "LOCKED_INDEPENDENT_TEMPORAL_HOLDOUT",
+  "expected_runs": 142,
+  "lock_sha256": "8557f13ed723f8f8775a7b304fa827278232455a9a9601dc5531a0e305ebde35",
+  "neural_runs": 140,
+  "previous_exposure": "NO_PRIOR_DEVELOPMENT_USE",
+  "rows_per_run": 8760,
+  "sites": 24,
+  "status": "COMPLETE",
+  "target_days": 365,
+  "test_evaluated": true,
+  "training_performed": false
+}

@@ -1,0 +1,5 @@
+{
+  "verified_gis_candidates": [],
+  "spatial_join_status": "NOT_PERFORMED_IN_NOTEBOOK_07",
+  "meaning": "BMKG classes cannot be treated as verified without polygon source, CRS and attribute audit"
+}

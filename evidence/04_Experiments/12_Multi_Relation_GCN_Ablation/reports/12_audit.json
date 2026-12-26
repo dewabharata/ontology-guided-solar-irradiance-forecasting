@@ -1,0 +1,48 @@
+{
+  "notebook": "12",
+  "status": "POSTHOC_EXPLORATORY_COMPLETE",
+  "created_utc": "2026-10-14T08:32:22.453392+00:00",
+  "arms": [
+    "G10_spatial_koppen_gcn",
+    "G11_spatial_only_gcn"
+  ],
+  "seeds": [
+    42,
+    7,
+    123,
+    2024,
+    99
+  ],
+  "completed_arms": [
+    "G10_spatial_koppen_gcn",
+    "G11_spatial_only_gcn"
+  ],
+  "train": "2022-01-01/2023-12-31",
+  "validation": "2024-01-01/2024-06-30",
+  "prior_test": "2024-07-01/2024-12-31",
+  "pred_len": 1,
+  "seq_len": 30,
+  "archive_reference_10_10b": [
+    "G0",
+    "G2",
+    "G5",
+    "G7_spatial_typed",
+    "G8_no_clim"
+  ],
+  "reference_count": 25,
+  "data_sha256": "53227cef9325d1ae8535d89c067e40b3b6e68e70d3ad48ee3ed6c1a6ef70715f",
+  "graph_sha256": "ec1f49b3f8c062b45462683a521c68dfffa989dae802b763ceb24780d32467af",
+  "timexer_sha": "76011909357972bd55a27adba2e1be994d81b327",
+  "architecture": "TimeXer+two WeightedGCN relation channels",
+  "identical_g10_g11_parameter_counts": true,
+  "original_test_was_already_opened": true,
+  "posthoc_test_unlocked": true,
+  "independent_test_confirmation": false,
+  "limitations": [
+    "Post-hoc model design after reviewing Notebook 11 test; Jul-Dec 2024 cannot independently validate the new claim.",
+    "G2 uses one GCN branch and G8 uses GATv2: they are non-capacity-matched contextual controls.",
+    "G11 masks off-diagonal Koppen edges but keeps trainable self-loop-only Koppen branch.",
+    "OWL reasoning is offline graph validation, not differentiable reasoning during forecasting.",
+    "Original RDF and derived OWL2 DL view are not interchangeable."
+  ]
+}

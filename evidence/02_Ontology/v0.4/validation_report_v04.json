@@ -1,0 +1,14 @@
+{
+  "locations_with_1_training_profile": 24,
+  "training_profiles": 24,
+  "monthly_profiles": 288,
+  "no_2024_input_rows": true,
+  "all_profiles_have_12_months": true,
+  "turtle_roundtrip_triples": 3051,
+  "passed_structural_checks": true,
+  "shacl_engine": "NOT_RUN_pyshacl_unavailable",
+  "shacl_conforms": null,
+  "owl_reasoner": "NOT_RUN",
+  "external_koppen_geiger": "NOT_SAMPLED",
+  "elevation": "NOT_EXTRACTED"
+}

@@ -1,0 +1,25 @@
+location_id,city,era5_latitude,era5_longitude,koppen_raster_code,koppen_class,koppen_raster_name,koppen_reference_period,koppen_source_doi,evidence_status
+LOC001,Banda Aceh,5.5,95.25,1,Af,Beck_KG_V1_present_0p083.tif,1980-2016,https://doi.org/10.1038/sdata.2018.214,VERIFIED_OFFICIAL_RASTER_CODEBOOK
+LOC002,Medan,3.5,98.75,1,Af,Beck_KG_V1_present_0p083.tif,1980-2016,https://doi.org/10.1038/sdata.2018.214,VERIFIED_OFFICIAL_RASTER_CODEBOOK
+LOC003,Padang,-1.0,100.25,,,Beck_KG_V1_present_0p083.tif,1980-2016,https://doi.org/10.1038/sdata.2018.214,UNRESOLVED_PIXEL
+LOC004,Palembang,-3.0,104.75,1,Af,Beck_KG_V1_present_0p083.tif,1980-2016,https://doi.org/10.1038/sdata.2018.214,VERIFIED_OFFICIAL_RASTER_CODEBOOK
+LOC005,Bandar Lampung,-5.5,105.25,1,Af,Beck_KG_V1_present_0p083.tif,1980-2016,https://doi.org/10.1038/sdata.2018.214,VERIFIED_OFFICIAL_RASTER_CODEBOOK
+LOC006,Jakarta,-6.25,106.75,1,Af,Beck_KG_V1_present_0p083.tif,1980-2016,https://doi.org/10.1038/sdata.2018.214,VERIFIED_OFFICIAL_RASTER_CODEBOOK
+LOC007,Bandung,-7.0,107.5,1,Af,Beck_KG_V1_present_0p083.tif,1980-2016,https://doi.org/10.1038/sdata.2018.214,VERIFIED_OFFICIAL_RASTER_CODEBOOK
+LOC008,Semarang,-7.0,110.5,2,Am,Beck_KG_V1_present_0p083.tif,1980-2016,https://doi.org/10.1038/sdata.2018.214,VERIFIED_OFFICIAL_RASTER_CODEBOOK
+LOC009,Surabaya,-7.25,112.75,3,Aw,Beck_KG_V1_present_0p083.tif,1980-2016,https://doi.org/10.1038/sdata.2018.214,VERIFIED_OFFICIAL_RASTER_CODEBOOK
+LOC010,Denpasar,-8.5,115.25,1,Af,Beck_KG_V1_present_0p083.tif,1980-2016,https://doi.org/10.1038/sdata.2018.214,VERIFIED_OFFICIAL_RASTER_CODEBOOK
+LOC011,Mataram,-8.5,116.25,2,Am,Beck_KG_V1_present_0p083.tif,1980-2016,https://doi.org/10.1038/sdata.2018.214,VERIFIED_OFFICIAL_RASTER_CODEBOOK
+LOC012,Kupang,-10.25,123.5,3,Aw,Beck_KG_V1_present_0p083.tif,1980-2016,https://doi.org/10.1038/sdata.2018.214,VERIFIED_OFFICIAL_RASTER_CODEBOOK
+LOC013,Pontianak,0.0,109.25,1,Af,Beck_KG_V1_present_0p083.tif,1980-2016,https://doi.org/10.1038/sdata.2018.214,VERIFIED_OFFICIAL_RASTER_CODEBOOK
+LOC014,Palangka Raya,-2.25,114.0,1,Af,Beck_KG_V1_present_0p083.tif,1980-2016,https://doi.org/10.1038/sdata.2018.214,VERIFIED_OFFICIAL_RASTER_CODEBOOK
+LOC015,Banjarmasin,-3.25,114.5,1,Af,Beck_KG_V1_present_0p083.tif,1980-2016,https://doi.org/10.1038/sdata.2018.214,VERIFIED_OFFICIAL_RASTER_CODEBOOK
+LOC016,Balikpapan,-1.25,116.75,1,Af,Beck_KG_V1_present_0p083.tif,1980-2016,https://doi.org/10.1038/sdata.2018.214,VERIFIED_OFFICIAL_RASTER_CODEBOOK
+LOC017,Makassar,-5.25,119.5,2,Am,Beck_KG_V1_present_0p083.tif,1980-2016,https://doi.org/10.1038/sdata.2018.214,VERIFIED_OFFICIAL_RASTER_CODEBOOK
+LOC018,Palu,-1.0,119.75,1,Af,Beck_KG_V1_present_0p083.tif,1980-2016,https://doi.org/10.1038/sdata.2018.214,VERIFIED_OFFICIAL_RASTER_CODEBOOK
+LOC019,Manado,1.5,125.0,1,Af,Beck_KG_V1_present_0p083.tif,1980-2016,https://doi.org/10.1038/sdata.2018.214,VERIFIED_OFFICIAL_RASTER_CODEBOOK
+LOC020,Kendari,-4.0,122.5,1,Af,Beck_KG_V1_present_0p083.tif,1980-2016,https://doi.org/10.1038/sdata.2018.214,VERIFIED_OFFICIAL_RASTER_CODEBOOK
+LOC021,Ambon,-3.75,128.25,,,Beck_KG_V1_present_0p083.tif,1980-2016,https://doi.org/10.1038/sdata.2018.214,UNRESOLVED_PIXEL
+LOC022,Jayapura,-2.75,140.75,1,Af,Beck_KG_V1_present_0p083.tif,1980-2016,https://doi.org/10.1038/sdata.2018.214,VERIFIED_OFFICIAL_RASTER_CODEBOOK
+LOC023,Wamena,-4.0,139.0,15,Cfb,Beck_KG_V1_present_0p083.tif,1980-2016,https://doi.org/10.1038/sdata.2018.214,VERIFIED_OFFICIAL_RASTER_CODEBOOK
+LOC024,Merauke,-8.5,140.5,3,Aw,Beck_KG_V1_present_0p083.tif,1980-2016,https://doi.org/10.1038/sdata.2018.214,VERIFIED_OFFICIAL_RASTER_CODEBOOK

@@ -1,0 +1,33 @@
+{
+  "input_file": "/content/drive/MyDrive/Colab Notebooks/Solar_Irradiance_Ontology_Forecasting/04_Experiments/08e_OWL2DL_Temporal_SHACL_Validation/08e_owl2dl_reasoner_view.ttl",
+  "input_sha256": "571d8e6f0b68e578cf07fbe10be384661cf0bd0f1011ed6e0579a398388a2d17",
+  "java_available": true,
+  "maven_available": true,
+  "profile_status": "PASS",
+  "consistency_status": "CONSISTENT",
+  "unsatisfiable_class_status": "ZERO",
+  "runner": "OWLAPI/HermiT 1.4.3.517 via Maven",
+  "returncode": 0,
+  "reasoner_status": "COMPLETED",
+  "raw_fields": {
+    "ontology_loaded": "true",
+    "axioms": "7180",
+    "named_classes": "34",
+    "imports_declarations": "0",
+    "profile_in_owl2dl": "true",
+    "profile_violation_count": "0",
+    "reasoner_name": "HermiT",
+    "reasoner_version": "1.4.1.513",
+    "consistent": "true",
+    "unsatisfiable_named_class_count": "0",
+    "reasoner_status": "COMPLETED"
+  },
+  "ontology_loaded": true,
+  "profile_violation_count": "0",
+  "violation_type_counts": {},
+  "reasoner_error": null,
+  "ontology_path_passed_via": "OWL08E_ONTOLOGY_PATH environment variable",
+  "validation_target": "DERIVED_LOGICAL_VIEW_NOT_CANONICAL_RDF",
+  "canonical_original_profile_status": "FAIL",
+  "derived_view_manifest_sha256": "d2ae9c0a9efb10aebcd5fb1f47ee15dfb2063954f18e48ed19893ab4e89c61fd"
+}

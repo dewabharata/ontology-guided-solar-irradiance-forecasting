@@ -1,0 +1,95 @@
+{
+  "notebook": "10_gnn_timexer_robustness_ontology_contribution",
+  "status": "PRIMARY_COMPLETE",
+  "updated_utc": "2026-10-12T08:17:05.307714+00:00",
+  "seeds": [
+    42,
+    7,
+    123,
+    2024,
+    99
+  ],
+  "core_arms": [
+    "G0",
+    "G2",
+    "G5",
+    "G7_spatial_typed",
+    "G6_p0"
+  ],
+  "optional_placebos": [
+    "G6_p1",
+    "G6_p2"
+  ],
+  "selected_arms": [
+    "G0",
+    "G2",
+    "G5",
+    "G7_spatial_typed",
+    "G6_p0"
+  ],
+  "selected_seeds": [
+    42,
+    7,
+    123,
+    2024,
+    99
+  ],
+  "complete_five_seed_arms": [
+    "G0",
+    "G2",
+    "G5",
+    "G7_spatial_typed",
+    "G6_p0"
+  ],
+  "train_days": 700,
+  "validation_days": 182,
+  "validation_locations": 24,
+  "validation_pairs_per_run": 4368,
+  "model_config": {
+    "seq_len": 30,
+    "pred_len": 1,
+    "patch_len": 5,
+    "d_model": 64,
+    "n_heads": 4,
+    "e_layers": 2,
+    "d_ff": 128,
+    "dropout": 0.1,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "batch_days": 8,
+    "max_epochs": 25,
+    "patience": 5,
+    "fusion_hidden": 32,
+    "graph_hidden": 32,
+    "graph_heads": 2,
+    "residual_weight": 0.1,
+    "use_norm": 0
+  },
+  "timexer_commit": "76011909357972bd55a27adba2e1be994d81b327",
+  "graph_sha256": "ec1f49b3f8c062b45462683a521c68dfffa989dae802b763ceb24780d32467af",
+  "era5_csv_sha256": "53227cef9325d1ae8535d89c067e40b3b6e68e70d3ad48ee3ed6c1a6ef70715f",
+  "validation_frozen_cutoff": "2023-12-31",
+  "graph_relations": [
+    "spatial",
+    "climatology",
+    "koppen"
+  ],
+  "spatial_proxy_locations": [
+    "LOC003",
+    "LOC021"
+  ],
+  "core_capacity_control": "G5 vs G7_spatial_typed: same G5 architecture; climatology/koppen OFF-NODE edges disabled",
+  "placebo_control": "G5 vs G6: per-seed fixed graph-node permutation; targets and features not permuted",
+  "owl2dl": "Derived logical view consistent (08e); canonical RDF not OWL2 DL conformant",
+  "temporal_shacl": "25/25 passed in 08e",
+  "last_locked_test_date": "2024-12-31",
+  "test_unlocked": false,
+  "limitations": [
+    "Validation has been used for model selection and early stopping; confidence intervals are exploratory",
+    "G7 includes learnable self representations from the two disabled relation branches",
+    "G5/G7 equal architecture, whereas G2/G5 differ in network type/capacity",
+    "Batching is by synchronized daily window across 24 sites; global scaler fitted on entire training period",
+    "Static K\u00f6ppen classifications assumed externally known before forecast origin",
+    "HermiT applies only to normalized derived logical view from 08e, not the canonical RDF"
+  ]
+}

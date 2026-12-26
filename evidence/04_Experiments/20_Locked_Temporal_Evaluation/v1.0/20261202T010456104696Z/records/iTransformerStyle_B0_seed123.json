@@ -1,0 +1,18 @@
+{
+  "MAE": 2.7546980722309793,
+  "RMSE": 3.5570214643942033,
+  "backbone": "iTransformerStyle",
+  "checkpoint_sha256": "44a5f2c8973b05a5b6f742e37b44148cf5e6e04517ae050e28e9c7613c6757b7",
+  "evaluation": "LOCKED_INDEPENDENT_TEMPORAL_HOLDOUT",
+  "inference_device": "Tesla T4",
+  "lock_sha256": "8557f13ed723f8f8775a7b304fa827278232455a9a9601dc5531a0e305ebde35",
+  "n": 8760,
+  "parameters": 68993,
+  "pred_sha256": "753b9483e3173b631da09af0cd6c254a479ec9ff77e0c856f63ad48c3e28ddff",
+  "seed": 123,
+  "session": "20261202T010456134712Z",
+  "source_notebook": 16,
+  "status": "COMPLETE",
+  "tag": "iTransformerStyle_B0_seed123",
+  "variant": "B0"
+}

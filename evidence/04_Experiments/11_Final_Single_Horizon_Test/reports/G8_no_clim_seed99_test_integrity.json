@@ -1,0 +1,11 @@
+{
+  "arm": "G8_no_clim",
+  "seed": 99,
+  "protocol_sha256": "7a8482e2d6acba70e75937065fd6a3c94e646d760dc65eda5258b9300b800e49",
+  "checkpoint_sha256": "4ea4ecaf4a7d7f3e81fedda4277428d912411a16f82622c6f8be16a4374261bb",
+  "prediction_sha256": "0a8fbf629c8cda65cd9f44e1a5fb2090f7e105b5e333f68d6f2216c2d8deab73",
+  "rows": 4416,
+  "snapshot": 24,
+  "graph_cutoff": "2023-12-31",
+  "computed_utc": "2026-10-14T07:02:17.092401+00:00"
+}

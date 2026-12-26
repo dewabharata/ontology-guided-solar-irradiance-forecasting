@@ -1,0 +1,11 @@
+{
+  "arm": "G10_spatial_koppen_gcn",
+  "seed": 99,
+  "exploratory": true,
+  "independent_confirmation": false,
+  "freeze_sha256": "98f5f164085dd0b40ae00dac720c4e020eaa8dd50f2651858b93d86fe3f26821",
+  "checkpoint_sha256": "1d6e1a37023d0d186bc7c6503d51a411fcfaaa97f2e4438d2acd18955aa771a1",
+  "prediction_sha256": "b2d907d1a072c9d8401ed1d99aa0eb9d2ec064a45af973c13bbb59c78564b60b",
+  "rows": 4416,
+  "evaluated_utc": "2026-10-14T08:32:20.995290+00:00"
+}

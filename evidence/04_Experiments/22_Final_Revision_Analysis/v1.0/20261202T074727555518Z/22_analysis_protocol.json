@@ -1,0 +1,48 @@
+{
+  "comparison": "Original SHACL alone; RDF with shared procedural validation; independently assembled validated tabular records",
+  "no_inference": true,
+  "no_model_selection": true,
+  "no_training": true,
+  "numpy": "2.4.6",
+  "owl_reasoner_reexecuted": false,
+  "pandas": "2.2.3",
+  "pyshacl_version": "0.31.0",
+  "python": "3.13.18",
+  "rdf_version": "7.6.0",
+  "run_id": "20261202T074727555518Z",
+  "source_lock_sha256": "8557f13ed723f8f8775a7b304fa827278232455a9a9601dc5531a0e305ebde35",
+  "source_nb21_manifest_sha256": "c2ccc78ce2973275c0f37983741b8e53c4dedabc0cf3d63a34db2a200c2f156d",
+  "source_runs": {
+    "15": "04_Experiments/15_Revision_Comprehensive_Audit/v1.0/20261130T060722886519Z",
+    "16": "04_Experiments/16_Capacity_Matched_Controls/v1.0/20261130T092401157218Z",
+    "17": "04_Experiments/17_Independent_Temporal_Data/v1.0/20261201T112616795625Z",
+    "18": "04_Experiments/18_Alternative_Graph_and_Forecasting_Baselines/v1.0/20261201T174152526420Z",
+    "19": "04_Experiments/19_Graph_Hyperparameter_Sensitivity/v1.0/20261201T184353710945Z",
+    "20": "04_Experiments/20_Locked_Temporal_Evaluation/v1.0/20261202T010456104696Z",
+    "21": "04_Experiments/21_Revision_Statistical_Analysis/v1.0/20261202T064107982752Z"
+  },
+  "version": "v1.0",
+  "workflow_post_lock": true,
+  "workflow_scenarios": [
+    "clean",
+    "missing_provenance",
+    "weight_above_one",
+    "zero_weight",
+    "self_edge",
+    "unknown_endpoint",
+    "invalid_relation",
+    "relation_id_mismatch",
+    "cutoff_after_month",
+    "max_data_after_cutoff",
+    "wrong_node_count",
+    "duplicate_edge",
+    "asymmetric_weight",
+    "missing_snapshot_reference",
+    "blank_provenance"
+  ],
+  "workflow_snapshots": [
+    0,
+    3,
+    24
+  ]
+}
