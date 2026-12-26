@@ -54,7 +54,7 @@ The dataset contains meteorological input data and acquisition metadata. The rep
 
 ## Research artifacts (v1.1)
 
-The [evidence directory](evidence/) contains the versioned reproduction package corresponding to the revised manuscript v1.8 ([alignment record](docs/MANUSCRIPT_ALIGNMENT_v1.8.md)). The [original alignment record](https://github.com/dewabharata/ontology-guided-solar-irradiance-forecasting/blob/v1.1/docs/MANUSCRIPT_ALIGNMENT_v1.6.md) remains preserved at the frozen v1.1 tag. It includes 220 author-trained neural checkpoint instances, frozen evaluation records, ontology and SHACL files, 25 dated graph snapshots, preprocessing settings, per-seed predictions and statistical results.
+The [evidence directory](evidence/) contains the versioned reproduction package corresponding to the revised manuscript v1.8 ([alignment record](docs/MANUSCRIPT_ALIGNMENT_v1.8.md)). The [original alignment record](https://github.com/dewabharata/ontology-guided-solar-irradiance-forecasting/blob/v1.1/docs/MANUSCRIPT_ALIGNMENT_v1.6.md) remains preserved at the frozen v1.1 tag. The package includes 220 author-trained neural checkpoint instances, frozen evaluation records, ontology and SHACL files, 25 dated graph snapshots, preprocessing settings, per-seed predictions and statistical results.
 
 Of the 220 neural checkpoints, 140 were included in the original locked 2025 evaluation alongside two deterministic baselines. The remaining 80 are validation-only, including 30 post-holdout exploratory residual-weight runs. The 142 locked evaluation runs contain 1,243,920 prediction rows in total (8,760 site-days per run). Archived historical predictions fall outside the 2025 lock; the historical model checkpoints are not included or claimed to be verified.
 
